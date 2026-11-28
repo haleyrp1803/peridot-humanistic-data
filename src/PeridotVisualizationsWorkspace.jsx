@@ -8,7 +8,7 @@
  * Important relationships:
  * - `App.jsx` owns the current data, selected visualization, map stage, export handlers, and timeline state passed here.
  * - `PeridotChartsIIFoundation.jsx` owns the chart Catalogue, Builder, and chart-specific PNG exports.
- * - `timelinePlaybackComponents.jsx` renders the bottom scrubber used here.
+ * - `PeridotSharedChronologyAdapter.jsx` renders the bottom scrubber using `PeridotChronologyDock.jsx`.
  * 
  * Maintenance cautions:
  * - This is now a key workspace-coordination file. Keep behavior changes narrow and test maps, networks, charts, timeline, and export after edits.

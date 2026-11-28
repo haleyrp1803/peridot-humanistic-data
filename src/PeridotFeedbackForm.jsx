@@ -1,14 +1,14 @@
 /*
- * Persistent user-feedback control.
+ * Public feedback form with inline and retained trigger/dialog modes.
  *
- * This component owns the complete public feedback path: the fixed navigation
- * trigger, dialog state, form fields, multiple-select checkbox groups, client
+ * This component owns the complete public feedback path: inline presentation,
+ * optional trigger/dialog state, form fields, multiple-select checkbox groups, client
  * validation, and direct Formspree submission. It intentionally does not
  * collect uploaded datasets, filenames, browser fingerprints, or app state.
  *
- * Placement is supplied by `PeridotHamburgerMenu.jsx`, which keeps this control
- * directly beneath the persistent hamburger trigger everywhere that navigation
- * is visible. The endpoint is public by design; Formspree keeps the recipient
+ * The public About > Feedback page is supplied by `PeridotLearnMoreWorkspace.jsx`
+ * using inline mode. The trigger/dialog mode remains available for compatibility.
+ * The endpoint is public by design; Formspree keeps the recipient
  * email configuration outside the shipped Peridot bundle.
  */
 

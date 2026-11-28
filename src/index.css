@@ -357,7 +357,7 @@ textarea {
  * `peridot-appear-rise` wrapper. After the bar is in place, its visible
  * controls fade in one by one from left to right. The descendant selector is
  * deliberately scoped to the timeline sequence wrapper because the scrubber is
- * rendered by `timelinePlaybackComponents.jsx`, outside this workspace file.
+ * rendered by the shared chronology adapter and `PeridotChronologyDock.jsx`.
  */
 .peridot-visualization-timeline-sequence {
   opacity: 1;
