@@ -50,6 +50,7 @@ Use it before every implementation or documentation pass. It governs **how** wor
 | Identify the authoritative source file | [Source-of-truth decision tree](#source-of-truth-decision-tree) and [applied-file continuity](#applied-file-continuity-rule) |
 | Read and safely modify source code | [Full-file review and safe replacement](#13-full-file-review-and-safe-replacement) |
 | Discover necessary changes outside approved scope | [Unexpected scope-expansion procedure](#unexpected-scope-expansion-procedure) |
+| Manage intentionally temporary development files | [Temporary Development File Lifecycle](#15-temporary-development-file-lifecycle) |
 | Work in a fragile subsystem | [Fragile-zone preflight](#14-fragile-zone-preflight-requirement) |
 | Package and deliver replacements | [Delivery format](#delivery-format) |
 | Decide which build/test is useful | [Risk-based build checks](#risk-based-build-checks-during-consecutive-passes) |
@@ -66,9 +67,9 @@ This Charter owns mandatory process rules, source-of-truth continuity, delivery/
 Current synchronized checkpoint:
 
 ```text
-1203087 — Synchronize core documentation through Evidence Workspace completion
-Branch: main (newest commit in user-supplied author-date log, 2026-11-27)
-Status: Current local commit observed; last separately confirmed remote-ref alignment at 4bdab6c and clean working tree at 6c149e7.
+546fed0 — Standardize Git date reporting and documentation baseline conventions
+Branch: main (observed 2026-11-28; Git commit date not yet verified)
+Status: User-supplied Git status and log confirm HEAD, origin/main, and origin/HEAD aligned; working tree clean.
 ```
 
 For detailed milestone interpretation and full commit history, see [CHANGELOG.md](CHANGELOG.md). The exact Git date and self-referential documentation-baseline policy is governed by the [Core Documentation Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#111a-exact-git-dates-and-documentation-commit-baseline-lag-current-rule-2026-11-27); this embedded checkpoint is not a claim about future documentation commits.
@@ -361,6 +362,31 @@ Before making claims that a user-uploaded source file is stale, verify that the 
 Before touching a fragile zone, state the affected zone, what could break, what is deliberately out of scope, and how the result will be verified. The authoritative detailed fragile-zone regression matrix is in the Maintainer’s Guide; this Charter requires the preflight, not a duplicate technical inventory.
 
 High-risk examples include `App.jsx` orchestration, workspace routing, compact/full Inspector behavior, Search applied-data state, Timeline/Analytics coupling, upload/mapping behavior, export rendering, shared stylesheets, stylesheet import order, semantic theme roles, and map/chart portal layering.
+
+### 1.5 Temporary Development File Lifecycle
+
+**Intention:** Prevent temporary diagnostics, prototypes, backups, and other development artifacts from accumulating after their purpose has been served, without creating unnecessary paperwork or discarding useful regression coverage.
+
+**Origin / context:** The 2026-11-28 source cleanup review identified retained backup files and retired experimental components. Haley approved a lightweight lifecycle rule before undertaking cleanup; individual file records need not become core documentation.
+
+**Trigger:** Whenever a file is intentionally created for a temporary development purpose, establish its lifecycle at creation (or identify it explicitly when an existing temporary file is discovered).
+
+**Requirement:** Record, at a level proportionate to the task:
+
+- the file path, reason for creation, and intended use;
+- the retirement condition: when the file has served its purpose and can safely be removed;
+- the intended disposition: delete, archive, or deliberately retain as a permanent regression or maintenance resource;
+- the actual disposition or outstanding status when reviewed.
+
+Record these details in the development conversation or the relevant feature/development planning document, whichever is most useful. No separate inventory, tracking document, or routine core-document entry is required. Use core documentation only for the governing rule, significant historical decisions, or outstanding artifacts whose purpose and retirement conditions a future maintainer needs to know. Prefer keeping temporary diagnostics outside the tracked application source tree where practical.
+
+Review temporary files at the end of their associated pass and before milestone completion. If a file must persist across conversations, carry its path, purpose, retirement condition, and status into the handoff. Before deletion, check that it is no longer needed by the application, tests, build, packaging, or ongoing work; preserve meaningful regression tests and required historical or technical evidence. Follow the bounded-pass and recovery rules for any deletion or archival change.
+
+**Prohibited shortcut:** Do not treat a file's absence from the production bundle, its age, or completion of a development pass as sufficient proof that it is disposable. Do not turn the lifecycle rule into mandatory new paperwork.
+
+**If blocked or uncertain:** Identify the outstanding dependency or preservation question, retain the file pending resolution, and apply the Golden Rule where necessary.
+
+**Verification:** At completion, confirm that temporary artifacts whose retirement conditions have been met have been safely removed or otherwise deliberately dispositioned; explicitly carry forward those still needed or awaiting verification.
 
 ## 2. Delivery, Testing, and Commit Protocol
 
@@ -1505,13 +1531,14 @@ Each implementation pass should end with:
 - exact PowerShell extract/copy commands verified against the bundle's actual internal structure;
 - verification commands appropriate to the pass;
 - exact Git commands;
-- known residual risks.
+- known residual risks;
+- disposition of any temporary development files created or reviewed in the pass, if applicable (see [Temporary Development File Lifecycle](#15-temporary-development-file-lifecycle)).
 
 ### Fresh-chat handoff
 
 **Apply the Golden Rule:** When the prior session leaves genuinely material uncertainty about source authority or accepted scope, identify the exact missing fact and ask Haley; do not silently fill the gap with an old handoff note.
 
-A new chat should begin with the confirmed source-of-truth folder, active branch, and current synchronized checkpoint from the most recent clean sync ritual (see the single standardized checkpoint block near this document’s beginning). It should also receive the narrow current task, relevant current source files, and the applicable planning/contract documents. Each new conversation should begin by rereading the four core documents before any development work is done.
+A new chat should begin with the confirmed source-of-truth folder, active branch, and current synchronized checkpoint from the most recent clean sync ritual (see the single standardized checkpoint block near this document’s beginning). It should also receive the narrow current task, relevant current source files, and the applicable planning/contract documents. Each new conversation should begin by rereading the four core documents before any development work is done. Carry forward any outstanding temporary development files with their purpose, retirement condition, and status; use the existing conversation or planning record rather than creating a separate inventory.
 
 **Historical handoff snapshot (superseded, retained for provenance):** At the `ea7cda8` checkpoint, local development on the user's Windows machine was started with `npm.cmd run dev`; local Charts II changes then remained intentionally uncommitted. This does not describe the current `d5d7a1b` checkpoint.
 

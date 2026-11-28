@@ -40,10 +40,12 @@ This document owns the verified current checkpoint, reverse-chronological develo
 ## 1. Current Synchronized Checkpoint
 
 ```text
-1203087 — Synchronize core documentation through Evidence Workspace completion
-Branch: main (last observed commit in user-supplied dated Git log, 2026-11-27)
-Status: Local commit observed; remote-ref alignment and a clean working tree at this commit were not established by the dated log.
+546fed0 — Standardize Git date reporting and documentation baseline conventions
+Branch: main (observed 2026-11-28; Git commit date not yet verified)
+Status: User-supplied Git status and log confirm HEAD, origin/main, and origin/HEAD aligned; working tree clean.
 ```
+
+**Current evidence (2026-11-28):** The researcher supplied `git status` and `git log --oneline -5` confirming clean, synchronized `main` at `546fed0`, followed by `1203087`, `4bdab6c`, `6c149e7`, and `3c64813`. The oneline output does not establish the Git date of `546fed0`. No new production build, deployed-site check, or test run is implied.
 
 **Earlier verification (before `1203087`):** On 2026-11-27 the researcher supplied `git log --oneline -10` with `4bdab6c` tagged `HEAD -> main`, `origin/main`, and `origin/HEAD`, followed by `6c149e7`, `3c64813`, `1c310e8`, and `59ce6a7`. The preceding Inspector commit `6c149e7` also has an independently supplied clean `git status` and synchronized push confirmation. The new log confirms the test-fix commit and ref alignment, **not** a new clean-working-tree observation or a production-build/deployment result. `3c64813` captures earlier Evidence Workspace dossier, search and connected-place refinements; `6c149e7` consolidates the accepted expanded Inspector integration across the four visualizations; `4bdab6c` corrects a test expectation only. The assistant's reconstructed-source Node test run passed **217/217** following the correction; the user's local post-commit test run and full production build are not independently confirmed. See [Evidence Workspace milestone](#milestone-evidence-workspace-20261127) and [the historical Support milestone](#milestone-voluntary-support-20261125).
 
@@ -52,6 +54,8 @@ Status: Local commit observed; remote-ref alignment and a clean working tree at 
 **Checkpoint interpretation:** The date and hash written here are the last known baseline *when this revision was prepared*. A later documentation commit necessarily adds a new hash not knowable from the document before committing. A one-or-more-commit lag is expected; always inspect Git for actual current HEAD and worktree state. The governing date and lag policy is in the [Core Documentation Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#111a-exact-git-dates-and-documentation-commit-baseline-lag-current-rule-2026-11-27).
 
 The older repository-state snapshots are preserved in the [historical checkpoint evidence archive](#5-historical-checkpoint-evidence), rather than in this current-state introduction.
+
+**Documentation decision (2026-11-28; this revision, not yet committed at preparation):** Haley approved the [Temporary Development File Lifecycle](PROJECT_WORKFLOW_CHARTER.md#15-temporary-development-file-lifecycle) rule following a source cleanup review. Temporary-file purpose, retirement conditions, and disposition may be recorded in the conversation or relevant planning document; no additional formal inventory is required. A repository-level `git grep` for the seven initial obsolete-file candidates returned no matches outside `src`, core documentation, and planning documents. No source deletions have occurred in this documentation pass.
 
 ## 2. Find by Area and Period
 
@@ -91,6 +95,7 @@ A dash in the historical note means none was originally recorded; absence of a v
 
 | Date | Commit | Exact recorded message | Area (editorial) | Significance / detail |
 |---|---|---|---|---|
+| Date not independently established (confirmed 2026-11-28) | `546fed0` | Standardize Git date reporting and documentation baseline conventions | Documentation / governance | User-confirmed clean synchronized HEAD; exact commit date not supplied. |
 | <a id="history-2026-11"></a>2026-11-27 | `1203087` | Synchronize core documentation through Evidence Workspace completion | Documentation / evidence | Documentation-only synchronization following Inspector v25 and the grouped-lane test correction; hash and author date supplied by researcher on 2026-11-27. See this checkpoint and [Evidence Workspace milestone](#milestone-evidence-workspace-20261127). |
 | 2026-11-27 | `4bdab6c` | Update Timeline grouped-lane test to match priority semantics | Timeline / testing | Test-only correction: `Uncategorized` expectation replaced by `No priority category`, which is the intentional grouped-lane label. Reconstructed-source Node suite 217/217; user-local post-commit run not independently confirmed. [Details](#milestone-evidence-workspace-20261127) |
 | 2026-11-27 | `6c149e7` | Complete Evidence Workspace integration across visualizations | Inspector / evidence | Expanded shared dossier integration across Map, Network, Charts II, and Timeline II, with visualization-specific provenance and typed linked navigation. User screenshots accepted; 216/217 pre-fix Node tests and static source checks, production build not confirmed. [Details](#milestone-evidence-workspace-20261127) |
