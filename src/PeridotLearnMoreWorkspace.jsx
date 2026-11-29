@@ -33,6 +33,7 @@ const REPOSITORY_CHANGELOG_URL = `${PERIDOT_REPOSITORY_URL}/blob/main/core_docum
 
 const ABOUT_MODES = [
   { id: 'overview', label: 'About Peridot' },
+  { id: 'acknowledgments', label: 'Acknowledgments' },
   { id: 'creator', label: 'Creator' },
   { id: 'ai', label: 'AI Disclosure' },
   { id: 'source', label: 'Open Source' },
@@ -41,6 +42,13 @@ const ABOUT_MODES = [
 
 
 const ABOUT_PAGE_CORNERS = {
+  acknowledgments: [
+    {
+      src: cornerCelestialBl,
+      positionClassName: 'peridot-about-page-corner--bottom-left',
+      sizeClassName: 'peridot-about-page-corner--ai-bl peridot-about-page-corner--acknowledgments',
+    },
+  ],
   overview: [
     {
       src: cornerBlockLetterTl,
@@ -213,6 +221,449 @@ function AboutCreator() {
   );
 }
 
+
+// One ordered source; headings and the naming credit travel with their name.
+const ACKNOWLEDGMENT_GROUPS = [
+  [
+    {
+      "tag": "h2",
+      "text": "Dissertation Committee"
+    },
+    {
+      "tag": "p",
+      "text": "Caroline Castiglione"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Tara Nummedal"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Amy Remensnyder"
+    }
+  ],
+  [
+    {
+      "tag": "h2",
+      "text": "Brown University Libraries"
+    },
+    {
+      "tag": "h3",
+      "text": "Center for Digital Scholarship"
+    },
+    {
+      "tag": "p",
+      "text": "Cody Carvel"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Ashley Champagne"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Patrick Rashleigh"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Tarika Sankar"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Khanh Vo"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Elizabeth Yalkut"
+    }
+  ],
+  [
+    {
+      "tag": "h3",
+      "text": "Digital Publishing"
+    },
+    {
+      "tag": "p",
+      "text": "Cosette Bruhns Alonso"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Allison Levy"
+    }
+  ],
+  [
+    {
+      "tag": "h3",
+      "text": "Other Library Staff"
+    },
+    {
+      "tag": "p",
+      "text": "Micah Saxton"
+    }
+  ],
+  [
+    {
+      "tag": "h2",
+      "text": "Friends and Colleagues at Brown"
+    },
+    {
+      "tag": "p",
+      "text": "Paul Aste"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Evelyn Gonzales"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Sigi Macias"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Isaac Mensah"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Victor Naranjo"
+    },
+    {
+      "tag": "p",
+      "text": "With special thanks to Victor for helping come up with the name Peridot.",
+      "note": true
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Agata Nipitella"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "James Osorio"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Lia Robinson"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Cecilia Seilern und Aspang"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Georga-Kay Whyte"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Camille Wise"
+    }
+  ],
+  [
+    {
+      "tag": "h2",
+      "text": "Other Friends and Family"
+    },
+    {
+      "tag": "p",
+      "text": "Tucker Boyden"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Prishmi Nagarajan"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Brett Price"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Stacey Price"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Gnocchi, the cat"
+    }
+  ],
+  [
+    {
+      "tag": "h2",
+      "text": "Beta Testers"
+    },
+    {
+      "tag": "p",
+      "text": "Tucker Boyden"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Ashley Champagne"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Evelyn Gonzales"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Isaac Mensah"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Jeremy Mumford"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Victor Naranjo"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Agata Nipitella"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Tara Nummedal"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Lia Robinson"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Khanh Vo"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Georga-Kay Whyte"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Camille Wise"
+    }
+  ],
+  [
+    {
+      "tag": "p",
+      "text": "Elizabeth Yalkut"
+    }
+  ]
+];
+
+// Conservative right-edge envelope of the supplied celestial PNG, sampled
+// in 24 horizontal bands (including all nontransparent pixels). The existing
+// artwork remains independent of the text, as on About Peridot.
+const ACK_SUN_EDGE = [.030,.044,.070,.104,.124,.140,.172,.206,.222,.250,.268,.290,.392,.428,.458,.488,.508,.556,.680,.724,.794,.904,.964,1];
+
+function AcknowledgmentGroup({ group, inset = 0, entranceStart = null }) {
+  return <div className="peridot-about-acknowledgments-group" style={inset ? {paddingLeft: inset} : undefined}>{group.map((item, index) => {
+    const Tag = item.tag;
+    const entranceStyle = entranceStart === null ? undefined : {
+      '--ack-line-delay': `${entranceStart + index * 55}ms`,
+    };
+    return <Tag key={index} style={entranceStyle} className={item.note ? 'peridot-about-acknowledgments-name-note' : undefined}>{item.text}</Tag>;
+  })}</div>;
+}
+
+// Contiguous partitions preserve the single editorial reading order. Only
+// the first column's candidate heights include the local artwork exclusion.
+function balanceAcknowledgments(heights, count, firstPrefix) {
+  const n = heights.length;
+  const sums = [0];
+  heights.forEach(h => sums.push(sums[sums.length - 1] + h));
+  const costs = Array.from({length: count + 1}, () => Array(n + 1).fill(Infinity));
+  const cuts = Array.from({length: count + 1}, () => Array(n + 1).fill(0));
+  costs[0][0] = 0;
+  for (let c = 1; c <= count; c++) {
+    for (let end = c; end <= n; end++) {
+      for (let start = c - 1; start < end; start++) {
+        const height = c === 1 && firstPrefix ? firstPrefix[end] : sums[end] - sums[start];
+        const cost = Math.max(costs[c - 1][start], height);
+        if (cost < costs[c][end]) { costs[c][end] = cost; cuts[c][end] = start; }
+      }
+    }
+  }
+  const columns = [];
+  let end = n;
+  for (let c = count; c > 0; c--) {
+    const start = cuts[c][end];
+    columns.unshift(ACKNOWLEDGMENT_GROUPS.slice(start, end));
+    end = start;
+  }
+  return {columns, height: costs[count][n]};
+}
+
+function AboutAcknowledgments() {
+  const layoutRef = useRef(null);
+  const measureRef = useRef(null);
+  const [result, setResult] = useState({columns: [ACKNOWLEDGMENT_GROUPS], insets: []});
+  React.useLayoutEffect(() => {
+    const layout = layoutRef.current;
+    const measure = measureRef.current;
+    const content = layout?.closest('.peridot-about-content');
+    const stage = content?.closest('.peridot-about-page-stage');
+    const corner = stage?.querySelector('.peridot-about-page-corner--acknowledgments');
+    const image = corner?.querySelector('img');
+    if (!layout || !measure || !content || !corner || !image) return;
+    let disposed = false;
+    // When the text itself needs scrolling, anchor the sun to the bottom of
+    // the reading surface instead of keeping it over moving text. The corner
+    // remains out of flow and cannot create a second page of empty parchment.
+    const placeCorner = () => {
+      if (disposed) return;
+      const remaining = Math.max(0, content.scrollHeight - content.clientHeight - content.scrollTop);
+      corner.style.transform = `translateY(${remaining}px)`;
+    };
+    const update = () => {
+      if (disposed) return;
+      const count = Number(getComputedStyle(layout).getPropertyValue('--ack-column-count')) || 1;
+      const width = (layout.clientWidth - 20 * (count - 1)) / count;
+      if (width <= 0) return;
+      const nodes = Array.from(measure.children);
+      measure.style.width = `${width}px`;
+      nodes.forEach(node => {node.style.paddingLeft = '';});
+      const heights = nodes.map(node => node.getBoundingClientRect().height);
+      const baseline = balanceAcknowledgments(heights, count);
+      const box = layout.getBoundingClientRect();
+      const owner = content.getBoundingClientRect();
+      const offset = box.top - owner.top + content.scrollTop;
+      // Retain the shared corner size unless it would invade the next
+      // column. A single-column layout must always retain usable text width.
+      const cornerLeft = corner.getBoundingClientRect().left;
+      const minimumText = Math.min(120, width / 2);
+      corner.style.maxWidth = `${Math.max(0, box.left + width - cornerLeft - (count === 1 ? minimumText : 0) - 18)}px`;
+      const artWidth = corner.getBoundingClientRect().width;
+      const artHeight = artWidth * (image.naturalHeight && image.naturalWidth ? image.naturalHeight / image.naturalWidth : 435 / 500);
+      const paddingBottom = parseFloat(getComputedStyle(content).paddingBottom) || 0;
+      // A longer wrapped layout can only move the bottom-anchored artwork
+      // farther down, so the unwrapped baseline is a conservative exclusion.
+      const bottom = Math.max(content.clientHeight, offset + baseline.height + paddingBottom);
+      const artTop = bottom - artHeight;
+      const insets = [];
+      const prefix = [0];
+      let y = offset;
+      nodes.forEach((node, i) => {
+        let h = heights[i];
+        let inset = 0;
+        // Increasing the inset may wrap a heading or name. Re-measure until
+        // the entire group clears the diagonal, not only its first line.
+        let fits = true;
+        for (let k = 0; k <= ACK_SUN_EDGE.length; k++) {
+          const end = y + h + 8; // vertical clearance
+          const band = Math.min(23, Math.max(0, Math.floor((end - artTop) / Math.max(1, artHeight) * 24)));
+          const right = end <= artTop || !artWidth ? cornerLeft : cornerLeft + artWidth * ACK_SUN_EDGE[band] + 18;
+          const next = Math.max(inset, Math.ceil(right - box.left), 0);
+          if (count > 1 && next > width - minimumText) { fits = false; break; }
+          if (next === inset) break;
+          inset = next;
+          node.style.paddingLeft = `${inset}px`;
+          h = node.getBoundingClientRect().height;
+        }
+        insets.push(inset);
+        y += h;
+        prefix.push(fits ? prefix[prefix.length - 1] + h : Infinity);
+      });
+      nodes.forEach(node => {node.style.paddingLeft = '';});
+      const next = balanceAcknowledgments(heights, count, prefix).columns;
+      setResult(previous => previous.columns.length === next.length && previous.columns.every((col, i) => col.length === next[i].length) && previous.insets.length === insets.length && previous.insets.every((v,i) => v === insets[i]) ? previous : {columns: next, insets});
+      placeCorner();
+    };
+    update();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    observer?.observe(layout);
+    observer?.observe(measure);
+    observer?.observe(content);
+    window.addEventListener('resize', update);
+    content.addEventListener('scroll', placeCorner, {passive:true});
+    image.addEventListener('load', update);
+    document.fonts?.ready.then(update);
+    return () => { disposed = true; observer?.disconnect(); window.removeEventListener('resize', update); content.removeEventListener('scroll', placeCorner); image.removeEventListener('load', update); corner.style.maxWidth = ''; corner.style.transform = ''; };
+  }, []);
+  return (
+    <div className="peridot-about-reading-column peridot-about-reading-column-wide peridot-about-acknowledgments-page">
+      <header className="peridot-about-page-heading">
+        <h1>Acknowledgments</h1>
+        <p className="peridot-about-lede">While I am the developer and maintainer of Peridot, the tool has been profoundly shaped by mentors, colleagues, friends, family, and beta testers. Special thanks to the following people for their time, expertise, advice, mentorship, encouragement, care, and friendship. I am deeply grateful. - Haley Price</p>
+      </header>
+      <div className="peridot-about-acknowledgments-layout" ref={layoutRef}>
+        <div className="peridot-about-acknowledgments-measure" ref={measureRef} aria-hidden="true">
+          {ACKNOWLEDGMENT_GROUPS.map((group, i) => <AcknowledgmentGroup key={i} group={group} />)}
+        </div>
+        <div className="peridot-about-acknowledgments-flow">
+          {result.columns.map((column, i) => <div className="peridot-about-acknowledgments-column" key={i}>
+            {column.map((group, groupIndex) => {
+              const index = ACKNOWLEDGMENT_GROUPS.indexOf(group);
+              const precedingLines = column.slice(0, groupIndex).reduce((sum, previous) => sum + previous.length, 0);
+              // Stagger within each column, overlapping the existing column reveal.
+              const entranceStart = [470, 650, 820][i] + Math.min(1100, precedingLines * 55);
+              return <AcknowledgmentGroup key={index} group={group} inset={i === 0 ? result.insets[index] : 0} entranceStart={entranceStart} />;
+            })}
+          </div>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function AboutOpenSource() {
   return (
     <div className="peridot-about-reading-column peridot-about-reading-column-wide">
@@ -321,6 +772,7 @@ export function PeridotLearnMoreWorkspace() {
           <div className="peridot-about-content-body">
             <AboutCornerWrapGuides mode={activeMode} />
             {activeMode === 'overview' ? <AboutOverview /> : null}
+            {activeMode === 'acknowledgments' ? <AboutAcknowledgments /> : null}
             {activeMode === 'creator' ? <AboutCreator /> : null}
             {activeMode === 'ai' ? <PeridotAIDisclosure /> : null}
             {activeMode === 'source' ? <AboutOpenSource /> : null}

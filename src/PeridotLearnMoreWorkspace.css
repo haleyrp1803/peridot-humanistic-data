@@ -342,6 +342,7 @@
   color: rgba(255, 243, 189, 0.78);
 }
 
+
 @media (max-width: 900px) {
   .peridot-about-principle-grid,
   .peridot-about-disclosure-grid {
@@ -903,7 +904,8 @@
 /* The other structured destinations retain their grids and do not acquire
  * the float created for the Creator biography. */
 .peridot-about-content--ai .peridot-about-disclosure-grid,
-.peridot-about-content--source .peridot-about-source-list {
+.peridot-about-content--source .peridot-about-source-list,
+.peridot-about-content--acknowledgments .peridot-about-acknowledgments-flow {
   clear: none;
 }
 
@@ -1153,6 +1155,7 @@
   .peridot-about-content--source .peridot-about-source-list {
     padding-bottom: clamp(6rem, 18vw, 9rem);
   }
+
 }
 
 
@@ -1517,5 +1520,41 @@
     animation: none !important;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Acknowledgments v07: independently balanced columns with a local,
+ * geometry-aware exclusion in the first column. Artwork is out of flow. */
+.peridot-about-content--acknowledgments { width: 100%; padding-bottom: 1rem; }
+.peridot-about-content--acknowledgments .peridot-about-content-body { min-height: 100%; display: flex; }
+.peridot-about-acknowledgments-page { display: flex; flex-direction: column; min-width: 0; position: relative; }
+.peridot-about-content--acknowledgments .peridot-about-page-heading { width: min(100%, 84rem); }
+.peridot-about-acknowledgments-layout { --ack-column-count: 3; width: 70%; margin-inline: auto; position: relative; }
+.peridot-about-acknowledgments-flow { display: grid; grid-template-columns: repeat(var(--ack-column-count), minmax(0, 1fr)); gap: 20px; }
+.peridot-about-acknowledgments-column { display: flow-root; min-width: 0; position: relative; }
+.peridot-about-acknowledgments-column + .peridot-about-acknowledgments-column::before { content: ''; position: absolute; left: -10px; top: 0; bottom: 0; border-left: 1px solid #c6b59a; }
+.peridot-about-acknowledgments-measure { position: absolute; visibility: hidden; pointer-events: none; inset: 0 auto auto 0; height: 0; overflow: hidden; }
+.peridot-about-acknowledgments-group { display: flow-root; box-sizing: border-box; overflow-wrap: break-word; }
+.peridot-about-acknowledgments-group h2 { margin: 1.1rem 0 .48rem; color: #203b31; font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: clamp(1.15rem, 1.45vw, 1.35rem); font-weight: 400; line-height: 1.18; }
+.peridot-about-acknowledgments-group h3 { margin: .65rem 0 .34rem; color: #6f5730; font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: .8rem; font-weight: 700; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; }
+.peridot-about-acknowledgments-group p { margin: 0 0 .18rem; color: #334a3e; font-size: .95rem; line-height: 1.55; }
+.peridot-about-acknowledgments-group .peridot-about-acknowledgments-name-note { margin: .15rem 0 .5rem; font-size: .83rem; font-style: italic; line-height: 1.45; }
+
+.peridot-about-acknowledgments-column { animation: peridot-about-manuscript-fade 1050ms cubic-bezier(.19, 1, .22, 1) 470ms both; }
+.peridot-about-acknowledgments-column:nth-child(2) { animation-delay: 650ms; }
+.peridot-about-acknowledgments-column:nth-child(3) { animation-delay: 820ms; }
+@media (max-width: 1050px) { .peridot-about-acknowledgments-layout { --ack-column-count: 2; width: 82%; } }
+@media (max-width: 700px) { .peridot-about-acknowledgments-layout { --ack-column-count: 1; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .peridot-about-acknowledgments-column { animation: none; } }
+
+/* Acknowledgments v08: stagger individual headings and names within each
+ * existing column reveal. Opacity alone preserves the measured art clearance;
+ * the hidden measurement copy is deliberately excluded. */
+.peridot-about-acknowledgments-flow .peridot-about-acknowledgments-group > :is(h2, h3, p) {
+  animation: peridot-about-manuscript-fade 850ms cubic-bezier(.19, 1, .22, 1) var(--ack-line-delay, 0ms) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .peridot-about-acknowledgments-flow .peridot-about-acknowledgments-group > :is(h2, h3, p) {
+    animation: none;
   }
 }
