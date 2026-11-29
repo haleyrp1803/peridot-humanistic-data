@@ -3,6 +3,7 @@
 import React from 'react';
 import './PeridotAIDisclosure.css';
 import transcript from './peridotAIDisclosureTranscript.json';
+import PeridotDisclosureNarration from './PeridotDisclosureNarration.jsx';
 import dividerAsset from '../assets/AI_Disclosure_Divider.png';
 
 const COLORS = {
@@ -235,7 +236,7 @@ function ParagraphBlock({ block, passageId }) {
       {noteIds.map(id => (
         <aside key={id} className="peridot-ai-margin-notes" aria-label={`Marginal note ${id}`} data-note-id={id}>
           <div id={`ai-margin-note-${id}`} className="peridot-ai-margin-note">
-            <strong>{id}.</strong>{' '}<MarginalNoteText note={transcript.notes[id]} />
+            <strong data-narration-ignore>{id}.</strong><span data-narration-ignore> </span><MarginalNoteText note={transcript.notes[id]} />
           </div>
         </aside>
       ))}
@@ -258,7 +259,7 @@ function TranscriptBlocks({ blocks, turnId }) {
                 {b.rows[0].map((cell, c) => (
                   <th scope="col" key={c} style={styles.th}>
                     {cell.map((p, k) => (
-                      <ParagraphBlock key={k} block={p} />
+                      <ParagraphBlock key={k} block={p} passageId={`ai-passage-${turnId}-${i}-row-0-${c}-${k}`} />
                     ))}
                   </th>
                 ))}
@@ -270,7 +271,7 @@ function TranscriptBlocks({ blocks, turnId }) {
                   {row.map((cell, c) => (
                     <td key={c} style={styles.td}>
                       {cell.map((p, k) => (
-                        <ParagraphBlock key={k} block={p} />
+                        <ParagraphBlock key={k} block={p} passageId={`ai-passage-${turnId}-${i}-row-${r + 1}-${c}-${k}`} />
                       ))}
                     </td>
                   ))}
@@ -288,7 +289,7 @@ function TranscriptBlocks({ blocks, turnId }) {
       elements.push(
         <List key={start} style={styles.list}>
           {items.map((item, k) => (
-            <li key={k} style={styles.listItem}>
+            <li key={k} id={`ai-passage-${turnId}-${start + k}`} style={styles.listItem}>
               <TextRuns runs={item.runs} />
             </li>
           ))}
@@ -748,6 +749,7 @@ function DisclosureNavigation() {
       <FindingAidPanel title="Topical index" initiallyOpen={false}>
         <TopicalIndex />
       </FindingAidPanel>
+      <PeridotDisclosureNarration transcript={transcript} />
     </nav>
   );
 }

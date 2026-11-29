@@ -1,0 +1,89 @@
+/* Article-local player. Match the finding-aid palette without changing the
+   article's grid, sticky rail, or other finding-aid panels. */
+.peridot-ai-navigation .peridot-ai-narration { color: #29443a; }
+.peridot-ai-navigation .peridot-ai-narration-heading { font-size: 1.06rem; }
+.peridot-ai-narration-transport { display: flex; align-items: center; justify-content: center; gap: .65rem; padding: .15rem .65rem .55rem; flex: 0 0 auto; }
+.peridot-ai-narration .peridot-ai-narration-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex: 0 0 auto; border: 1px solid #ad9877; border-radius: 50%; background: #f8efdf; color: #29443a; cursor: pointer; }
+.peridot-ai-narration .peridot-ai-narration-icon.primary { background: #842e32; border-color: #842e32; color: #fff9ee; }
+.peridot-ai-narration-icon svg { width: 1.15rem; height: 1.15rem; }
+.peridot-ai-narration .peridot-ai-narration-icon:hover:not(:disabled) { background: #29443a; color: #fff9ee; border-color: #29443a; }
+.peridot-ai-narration-rate { font-size: .82rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.peridot-ai-narration-progress { display: flex; align-items: center; gap: .5rem; padding: 0 .75rem .55rem; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.peridot-ai-narration-progress progress { appearance: none; flex: 1; min-width: 0; height: .3rem; border: 0; border-radius: 1rem; background: #c9b895; overflow: hidden; accent-color: #842e32; }
+.peridot-ai-narration-progress progress::-webkit-progress-bar { background: #c9b895; }
+.peridot-ai-narration-progress progress::-webkit-progress-value { background: #842e32; }
+.peridot-ai-narration-progress progress::-moz-progress-bar { background: #842e32; }
+.peridot-ai-narration-description { font-size: .73rem; line-height: 1.45; margin: 0; }
+.peridot-ai-narration .peridot-ai-narration-secondary { border: 1px solid #ad9877; border-radius: .2rem; color: #29443a; background: #f8efdf; padding: .35rem .45rem; font-size: .78rem; cursor: pointer; }
+.peridot-ai-narration .peridot-ai-narration-secondary:hover:not(:disabled) { color: #842e32; border-color: #842e32; }
+.peridot-ai-narration button:disabled { opacity: .48; cursor: default; }
+.peridot-ai-narration :is(button,select,input):focus-visible { outline: 2px solid #842e32; outline-offset: 2px; }
+
+/* Compact transport and contextual controls. Popovers overlay the finding aid
+   rather than consuming its scrollable height or altering article geometry. */
+.peridot-ai-navigation .peridot-ai-narration { position: relative; overflow: visible; padding: .65rem; gap: .55rem; z-index: 2; }
+.peridot-ai-navigation .peridot-ai-narration-heading { padding: 0; margin: 0; font-size: 1.06rem; line-height: 1.25; }
+.peridot-ai-narration-transport { gap: .35rem; padding: 0; justify-content: space-between; }
+.peridot-ai-narration .peridot-ai-narration-icon { width: clamp(1.65rem, 2.4cqi, 2.15rem); height: clamp(1.65rem, 2.4cqi, 2.15rem); }
+.peridot-ai-narration .peridot-ai-narration-icon.primary:disabled { opacity: 1; }
+.peridot-ai-narration .peridot-ai-narration-rate { border: 1px solid #ad9877; background: #f8efdf; color: #29443a; border-radius: .25rem; padding: .3rem .25rem; white-space: nowrap; cursor: pointer; font-size: .75rem; }
+.peridot-ai-narration-progress { padding: .15rem 0; }
+.peridot-ai-narration-tools { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; }
+.peridot-ai-narration-tools button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; min-width: 0; border: 1px solid #ad9877; border-radius: .25rem; padding: .35rem .1rem; background: #f8efdf; color: #29443a; font: 500 .69rem/1.2 system-ui,sans-serif; cursor: pointer; }
+.peridot-ai-narration-tools svg { width: 1.15rem; height: 1.15rem; }
+.peridot-ai-narration :is(.peridot-ai-narration-tools button,.peridot-ai-narration-rate):is(:hover,[aria-expanded="true"]) { color: #fff9ee; background: #29443a; border-color: #29443a; }
+.peridot-ai-narration-popover { position: absolute; top: calc(100% + .45rem); left: -.75rem; width: 100%; z-index: 5; display: flex; flex-direction: column; gap: .55rem; box-sizing: border-box; max-height: 40vh; overflow-y: auto; background: #f8efdf; border: 1px solid #ad9877; border-radius: .3rem; padding: .7rem; box-shadow: 0 3px 12px #3b291d30; font-size: .8rem; }
+.peridot-ai-narration-popover[hidden] { display: none; }
+.peridot-ai-narration-popover label { display: block; font-size: .79rem; font-weight: 600; }
+.peridot-ai-narration-popover select { display: block; box-sizing: border-box; width: 100%; min-width: 0; margin-top: .25rem; padding: .35rem .4rem; font: 400 .78rem/1.3 system-ui,sans-serif; color: #29443a; background: #fff9ee; border: 1px solid #ad9877; border-radius: .2rem; }
+.peridot-ai-narration-popover input[type="range"] { display: block; width: 100%; margin: .3rem 0 0; accent-color: #842e32; cursor: pointer; }
+.peridot-ai-narration-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.peridot-ai-narration-error { color: #842e32; font-size: .73rem; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+
+/* Below-player preference popovers, with viewport-aware above fallback. */
+.peridot-ai-narration-popover[data-above="true"] { top: auto; bottom: calc(100% + .45rem); }
+.peridot-ai-narration-progress input[type="range"] { flex: 1; min-width: 0; width: 100%; margin: 0; accent-color: #842e32; cursor: pointer; }
+.peridot-ai-narration-progress span { min-width: 3ch; text-align: end; }
+
+/* Persistent listening cue is independent of the temporary topical-index glow.
+   Transitions belong to the base passage selectors so both adding and removing
+   the current class fade smoothly, without reflowing text or marginalia. */
+.peridot-ai-reading-column :is([id^="ai-passage-"], [id^="ai-"][id$="-speaker"]) {
+  transition: background-color 180ms ease-in-out, box-shadow 180ms ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .peridot-ai-reading-column :is([id^="ai-passage-"], [id^="ai-"][id$="-speaker"]) {
+    transition: none;
+  }
+}
+.peridot-ai-reading-column .peridot-ai-narration-current {
+  background-color: #e8d6a9;
+  box-shadow: 0 0 0 4px #e8d6a9;
+  border-radius: 2px;
+}
+.peridot-ai-narration-popover .peridot-ai-narration-check {
+  display: flex; align-items: flex-start; gap: .45rem; font-weight: 500;
+}
+.peridot-ai-narration-check input { accent-color: #842e32; flex: 0 0 auto; margin-top: .2rem; }
+/* A translucent viewport-clipped cue leaves original text and layout intact. */
+.peridot-ai-narration-line-cue {
+  position: fixed; pointer-events: none; z-index: 4; border-radius: 2px;
+  background: rgba(200, 158, 66, .29); opacity: 0;
+  transition: opacity 180ms ease-in-out;
+}
+.peridot-ai-narration-line-cue.visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .peridot-ai-narration-line-cue { transition: none; }
+}
+
+/* Multiply the gold cue rather than washing out the glyphs beneath it. */
+.peridot-ai-narration-line-cue { mix-blend-mode: multiply; }
+::highlight(peridot-narration-text) { color: #000; }
+.peridot-ai-reading-column .peridot-ai-narration-current,
+.peridot-ai-reading-column .peridot-ai-narration-current *:not(.peridot-ai-note-marker) { color: #000; }
+
+/* Reader-directed selection is transient and does not alter prose markup. */
+.peridot-ai-narration-select { display:flex; align-items:center; justify-content:center; gap:.4rem; width:100%; border:1px solid #ad9877; border-radius:.25rem; background:#f8efdf; color:#29443a; padding:.4rem; font:500 .78rem/1.2 system-ui,sans-serif; cursor:pointer; }
+.peridot-ai-narration-select:is(:hover,[aria-pressed="true"]) { background:#29443a; color:#fff9ee; border-color:#29443a; }
+.peridot-ai-narration-selecting :is([id^="ai-passage-"],[id$="-speaker"]) { cursor:crosshair; }
+.peridot-ai-narration-selection-cue { position:fixed; pointer-events:none; z-index:4; background:rgba(86,118,95,.23); border:1px solid #55745d; border-radius:2px; box-sizing:border-box; mix-blend-mode:multiply; }
