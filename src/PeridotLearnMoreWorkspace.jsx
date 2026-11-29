@@ -12,6 +12,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import priceHeadshot from '../assets/img_2026_price_headshot.jpg';
 import priceCvUrl from '../assets/Price_CV.pdf?url';
 import { PeridotFeedbackForm } from './PeridotFeedbackForm';
+import { PeridotAIDisclosure } from './PeridotAIDisclosure';
 
 import cornerBlockLetterTl from '../assets/corner_block_letter_TL.png';
 import cornerAlchemyTr from '../assets/corner_alchemy_TR.png';
@@ -109,27 +110,6 @@ const githubDestinations = [
     href: REPOSITORY_CHANGELOG_URL,
   },
 ];
-
-function ExpandableDisclosure({ title, children }) {
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  return (
-    <article className="peridot-about-disclosure">
-      <h3>{title}</h3>
-      <div className={`peridot-about-disclosure-copy${isExpanded ? ' is-expanded' : ''}`}>
-        {children}
-      </div>
-      <button
-        type="button"
-        className="peridot-about-text-button"
-        onClick={() => setIsExpanded((currentValue) => !currentValue)}
-        aria-expanded={isExpanded}
-      >
-        {isExpanded ? 'Show less' : 'Read more'}
-      </button>
-    </article>
-  );
-}
 
 function AboutOverview() {
   return (
@@ -229,39 +209,6 @@ function AboutCreator() {
           </div>
         </div>
       </section>
-    </div>
-  );
-}
-
-function AboutAI() {
-  return (
-    <div className="peridot-about-reading-column peridot-about-reading-column-wide">
-      <header className="peridot-about-page-heading">
-        <h1>How AI was used in Peridot</h1>
-        <p className="peridot-about-lede">
-          Peridot&apos;s development involved an ongoing human–AI collaboration. These companion statements distinguish Price&apos;s account of the project from ChatGPT&apos;s account of its role.
-        </p>
-      </header>
-
-      <div className="peridot-about-disclosure-grid">
-        <ExpandableDisclosure title="Price’s Perspective">
-          <p>[text here]</p>
-        </ExpandableDisclosure>
-        <ExpandableDisclosure title="ChatGPT’s Perspective">
-          <p>
-            I assisted Haley Price with implementation-oriented work across Peridot’s development: interpreting her specifications, proposing and revising code, helping trace defects, drafting technical documentation, and translating detailed design direction into interface changes. I did not independently establish Peridot’s scholarly purpose, determine its research claims, choose its datasets, validate its historical interpretations, or decide which work should be accepted into the project.
-          </p>
-          <p>
-            Price directed the collaboration at a granular level. She supplied the project’s audience, purpose, ethical framing, aesthetic priorities, interface goals, accessibility constraints, and public-facing materials. She set concrete requirements for palette, contrast, typography, information hierarchy, animation pacing, export policy, and the behavior of individual research workflows. She regularly identified problems through direct testing in the running application and determined whether a proposed change met the project’s goals.
-          </p>
-          <p>
-            Price also established the working method used for this collaboration. She required that current source files be read before changes were proposed, that ambiguous requirements be clarified rather than guessed, that potentially fragile behavior be kept within bounded passes, and that implementation handoffs use reviewable individual files and explicit Git practices. She retained authority over every decision to apply, reject, revise, or roll back changes. My outputs were therefore responsive to constraints she supplied rather than autonomous decisions about the project.
-          </p>
-          <p>
-            This disclosure should not be read as a claim that AI-generated suggestions are inherently accurate, neutral, or scholarly. They require testing, critical evaluation, and responsible human judgment. The accountability for Peridot’s research values, public claims, and final form remains with its human creator and maintainer, Haley Price.
-          </p>
-        </ExpandableDisclosure>
-      </div>
     </div>
   );
 }
@@ -375,7 +322,7 @@ export function PeridotLearnMoreWorkspace() {
             <AboutCornerWrapGuides mode={activeMode} />
             {activeMode === 'overview' ? <AboutOverview /> : null}
             {activeMode === 'creator' ? <AboutCreator /> : null}
-            {activeMode === 'ai' ? <AboutAI /> : null}
+            {activeMode === 'ai' ? <PeridotAIDisclosure /> : null}
             {activeMode === 'source' ? <AboutOpenSource /> : null}
             {activeMode === 'feedback' ? <AboutFeedback /> : null}
           </div>

@@ -1,0 +1,556 @@
+/* AI Disclosure only. The About content element owns scrolling; the rail
+ * sticks within that existing scroll container, not the browser viewport. */
+.peridot-ai-layout-container {
+  container: peridot-ai-disclosure / inline-size;
+  width: 100%;
+}
+.peridot-ai-layout {
+  --ai-rail: 14rem;
+  --ai-gap: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  max-width: 100%;
+}
+.peridot-ai-layout .peridot-ai-reading-column {
+  min-width: 0;
+  width: 100%;
+  justify-self: center;
+}
+.peridot-ai-navigation {
+  min-width: 0;
+  width: 100%;
+  max-width: 76ch;
+  justify-self: center;
+  margin-bottom: 1rem;
+  color: #29443a;
+}
+.peridot-ai-desktop-contents { display: none; }
+.peridot-ai-compact-contents {
+  padding: .65rem .8rem;
+  border: 1px solid rgba(126,55,46,.24);
+  background: #f8efdc;
+}
+.peridot-ai-compact-contents summary { cursor: pointer; font-weight: 700; }
+.peridot-ai-navigation h2 {
+  font: 700 1.12rem/1.3 Georgia, Palatino, serif;
+  margin: 0 0 .65rem;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid rgba(126,55,46,.24);
+}
+.peridot-ai-contents-list { list-style: none; margin: 0; padding: 0; }
+.peridot-ai-contents-list li { margin: .15rem 0; }
+.peridot-ai-contents-list a {
+  display: block;
+  padding: .4rem .2rem;
+  color: #29443a;
+  font-size: .88rem;
+  line-height: 1.45;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.peridot-ai-contents-list a:hover, .peridot-ai-contents-list a:focus-visible {
+  color: #842e32;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.peridot-ai-contents-list a:focus-visible { outline: 2px solid #842e32; outline-offset: 2px; }
+/* On compact layouts notes follow their source paragraph, so a nonlinked
+ * marker never leaves the reader without nearby note text. */
+.peridot-ai-note-marker {
+  color: #842e32;
+  font-weight: 700;
+  font-size: .85rem;
+  padding-inline: .18rem;
+}
+.peridot-ai-note-marker:focus-visible { outline: 2px solid #842e32; }
+.peridot-ai-margin-notes {
+  margin: 0 0 1rem;
+  padding: .35rem .75rem;
+  border-left: 1px solid rgba(126,55,46,.40);
+  color: #425548;
+  font-size: .82rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.peridot-ai-margin-note strong { color: #842e32; }
+.peridot-ai-page-jumps {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.peridot-ai-page-jumps button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #a18d6d;
+  border-radius: 50%;
+  background: #faf4e7;
+  color: #29443a;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(41,68,58,.12);
+}
+.peridot-ai-page-jumps button:hover { color: #842e32; background: #fff9ee; }
+.peridot-ai-page-jumps button:focus-visible { outline: 2px solid #842e32; outline-offset: 2px; }
+.peridot-ai-page-end { height: 1px; }
+
+/* Three lanes only when the actual available About content can support them.
+ * Equal outer lanes keep the reading column centered. The annotated paragraph
+ * borrows precisely one gap and right rail; normal text stays in its own lane. */
+@container peridot-ai-disclosure (min-width: 73rem) {
+  .peridot-ai-layout {
+    /* Give the dialogue the majority of the available width while keeping
+     * equal outer lanes and matching the borrowed marginal-note track. */
+    --ai-gap: clamp(2rem, 2.5cqi, 2.75rem);
+    --ai-rail: clamp(13rem, 18cqi, 17rem);
+    grid-template-columns: var(--ai-rail) minmax(0, 1fr) var(--ai-rail);
+    column-gap: var(--ai-gap);
+  }
+  .peridot-ai-navigation {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: .75rem;
+    align-self: start;
+    margin: 0;
+    max-height: calc(100vh - 11rem);
+    overflow-y: auto;
+    padding: .75rem .85rem;
+    background: #f8efdc;
+    border: 1px solid rgba(126,55,46,.20);
+    border-radius: .25rem;
+    z-index: 1;
+  }
+  .peridot-ai-desktop-contents { display: block; }
+  .peridot-ai-compact-contents { display: none; }
+  .peridot-ai-reading-column {
+    grid-column: 2;
+    grid-row: 1;
+    /* Override the component's inline compact-reading width only here. */
+    max-width: none !important;
+  }
+  .peridot-ai-annotated-paragraph {
+    display: grid;
+    width: calc(100% + var(--ai-gap) + var(--ai-rail));
+    grid-template-columns: minmax(0, 1fr) var(--ai-rail);
+    column-gap: var(--ai-gap);
+    align-items: start;
+  }
+  .peridot-ai-margin-notes {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: .2rem .2rem .6rem .75rem;
+    border-left: 1px solid rgba(126,55,46,.40);
+    color: #425548;
+    font-size: .82rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .peridot-ai-margin-note strong { color: #842e32; }
+  .peridot-ai-margin-note + .peridot-ai-margin-note { margin-top: .65rem; }
+}
+
+/* Editorial hierarchy only; full contents styling is deferred. */
+.peridot-ai-theme-heading {
+  text-align: center;
+  margin: 1.65rem 0 .75rem;
+  font: 700 1.4rem/1.25 Georgia, Palatino, serif;
+  color: #29443a;
+  scroll-margin-top: .75rem;
+}
+.peridot-ai-contents-list .peridot-ai-contents-list { padding-left: .8rem; }
+.peridot-ai-reading-time { font-size: .76rem; color: #526456; }
+.peridot-ai-contents-list a[aria-current="location"] { color: #842e32; font-weight: 700; }
+
+/* The subject index shares the contents rail; its links target source passages. */
+.peridot-ai-topical-index { margin-top: 1.15rem; border-top: 1px solid rgba(126,55,46,.24); padding-top: .9rem; }
+.peridot-ai-topical-index p { font-size: .78rem; line-height: 1.5; margin: 0 0 .65rem; }
+.peridot-ai-topical-index summary { cursor: pointer; font-size: .88rem; font-weight: 600; line-height: 1.45; padding: .35rem .1rem; }
+.peridot-ai-topical-index .peridot-ai-contents-list { padding-left: .8rem; }
+.peridot-ai-reading-column [id^="ai-passage-"] { scroll-margin-top: .75rem; }
+
+/* Brief location cue for topical-index jumps, not an editorial annotation.
+ * A shadow extends the highlight slightly without changing text layout. */
+.peridot-ai-reading-column .peridot-ai-passage-highlight {
+  animation: peridot-ai-passage-glow 3s ease-out both;
+}
+@keyframes peridot-ai-passage-glow {
+  0%, 45% { background-color: rgba(211, 167, 67, .48); box-shadow: 0 0 0 5px rgba(211, 167, 67, .48); }
+  100% { background-color: transparent; box-shadow: 0 0 0 5px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peridot-ai-reading-column .peridot-ai-passage-highlight {
+    animation: peridot-ai-passage-glow-reduced 3s steps(1, end) both;
+  }
+}
+@keyframes peridot-ai-passage-glow-reduced {
+  from { background-color: rgba(211, 167, 67, .48); box-shadow: 0 0 0 5px rgba(211, 167, 67, .48); }
+  to { background-color: transparent; box-shadow: 0 0 0 5px transparent; }
+}
+
+/* Finding-aid presentation, scoped to navigation. Preserve grid and scroll ownership. */
+.peridot-ai-navigation { scrollbar-width: thin; scrollbar-color: #ad9877 transparent; }
+.peridot-ai-navigation h2 { font-size: 1.27rem; margin-bottom: .5rem; padding-bottom: .5rem; border-bottom-color: rgba(126,55,46,.32); }
+.peridot-ai-navigation .peridot-ai-contents-list li { margin: 0; }
+.peridot-ai-navigation .peridot-ai-contents-list a { padding: .35rem .4rem; border-inline-start: 2px solid transparent; border-radius: 0 .2rem .2rem 0; line-height: 1.35; overflow-wrap: break-word; }
+.peridot-ai-desktop-contents > .peridot-ai-contents-list > li > a,
+.peridot-ai-compact-contents > .peridot-ai-contents-list > li > a { font-weight: 700; padding-block: .45rem; }
+.peridot-ai-navigation .peridot-ai-contents-list .peridot-ai-contents-list { margin: .1rem 0 .35rem .35rem; padding-left: .35rem; border-inline-start: 1px solid rgba(126,55,46,.22); }
+.peridot-ai-navigation .peridot-ai-reading-time { display: block; font-size: .73rem; font-weight: 400; color: #526456; line-height: 1.25; margin-top: .12rem; }
+.peridot-ai-navigation .peridot-ai-contents-list a:hover { background: rgba(126,55,46,.055); color: #842e32; }
+.peridot-ai-navigation .peridot-ai-contents-list a[aria-current="location"] { color: #842e32; font-weight: 700; border-inline-start-color: #842e32; background: rgba(126,55,46,.09); }
+.peridot-ai-topical-index { margin-top: .95rem; padding-top: .8rem; border-top: 2px solid rgba(126,55,46,.23); }
+.peridot-ai-topical-index p { color: #526456; margin-bottom: .55rem; }
+.peridot-ai-topical-index details + details { border-top: 1px solid rgba(126,55,46,.13); }
+.peridot-ai-topical-index summary { color: #29443a; font-weight: 650; padding: .42rem .2rem; overflow-wrap: break-word; }
+.peridot-ai-topical-index summary::marker { color: #842e32; }
+.peridot-ai-topical-index details[open] > summary { color: #842e32; background: rgba(126,55,46,.055); }
+.peridot-ai-topical-index summary:hover { color: #842e32; }
+.peridot-ai-topical-index summary:focus-visible { outline: 2px solid #842e32; outline-offset: 2px; }
+.peridot-ai-topical-index .peridot-ai-contents-list { margin: .1rem 0 .35rem .45rem; padding-left: .4rem; border-inline-start: 1px solid rgba(126,55,46,.22); }
+.peridot-ai-topical-index .peridot-ai-contents-list a { font-size: .83rem; }
+
+
+/* Opening statements are excerpts of complete source answers, with equal
+ * visual prominence but natural, potentially unequal lengths. */
+.peridot-ai-statement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.peridot-ai-statement {
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(126,55,46,.24);
+  border-top: 3px solid #214c36;
+  border-radius: .25rem;
+  background: rgba(250,245,233,.72);
+}
+.peridot-ai-statement[data-speaker="ChatGPT"] { border-top-color: #842e32; }
+.peridot-ai-statement-paragraph {
+  margin: 0 0 .8rem;
+  font-size: .96rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.peridot-ai-statement-link { color: #842e32; text-decoration: underline; text-underline-offset: .16em; font-weight: 600; }
+.peridot-ai-statement-link:focus-visible { outline: 2px solid #842e32; outline-offset: 2px; }
+
+/* Independent finding-aid panels. Only navigation owns these scroll surfaces. */
+.peridot-ai-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+}
+.peridot-ai-finding-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: #f8efdc;
+  border: 1px solid rgba(126,55,46,.20);
+  border-radius: .25rem;
+  overflow: hidden;
+}
+.peridot-ai-finding-panel[data-expanded="false"] { flex: 0 0 auto; }
+.peridot-ai-navigation .peridot-ai-finding-heading {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.peridot-ai-finding-heading button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  padding: .65rem .8rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.peridot-ai-finding-heading button:focus-visible,
+.peridot-ai-group-toggle:focus-visible { outline: 2px solid #842e32; outline-offset: -2px; }
+.peridot-ai-finding-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: .4rem .7rem .65rem;
+  border-top: 1px solid rgba(126,55,46,.24);
+  scrollbar-width: thin;
+  scrollbar-color: #ad9877 transparent;
+}
+.peridot-ai-finding-body[hidden] { display: none; }
+.peridot-ai-contents-row { display: flex; align-items: flex-start; min-width: 0; }
+.peridot-ai-contents-row > a { flex: 1; min-width: 0; }
+.peridot-ai-group-toggle {
+  flex: 0 0 1.15rem;
+  padding: .35rem 0;
+  color: #842e32;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.peridot-ai-finding-body > .peridot-ai-contents-list > li > .peridot-ai-contents-row > a { font-weight: 700; }
+.peridot-ai-finding-body .peridot-ai-topical-index { margin: 0; padding: 0; border: 0; }
+@container peridot-ai-disclosure (min-width: 73rem) {
+  .peridot-ai-navigation:has(.peridot-ai-finding-panel[data-expanded="true"]) { height: calc(100vh - 11rem); max-height: calc(100vh - 11rem); }
+  .peridot-ai-finding-panel[data-expanded="true"] { flex: 1 1 0; }
+}
+@container peridot-ai-disclosure (max-width: 72.999rem) {
+  .peridot-ai-finding-body { max-height: min(40vh, 22rem); }
+}
+
+/* v19 — publication foundation. The About scroll owner and all navigation
+ * interactions remain intact. Warm outer paper, a quiet central reading field,
+ * and a bounded prose measure replace the application-style full-width cards. */
+.peridot-about-page-stage:has(.peridot-about-content--ai) {
+  background: transparent;
+}
+.peridot-ai-layout {
+  --ai-ink: #292e27;
+  --ai-paper: #f8efdf;
+  --ai-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  max-width: 83rem;
+  margin-inline: auto;
+  padding-top: 1.1rem;
+}
+.peridot-ai-layout .peridot-ai-reading-column {
+  max-width: 43rem !important;
+  background: var(--ai-paper);
+  box-shadow: 0 0 0 1rem var(--ai-paper);
+  font-family: var(--ai-serif);
+  color: var(--ai-ink) !important;
+}
+.peridot-ai-reading-column p:not(.peridot-about-lede),
+.peridot-ai-reading-column article li {
+  font-size: 1.15rem !important;
+  line-height: 1.72 !important;
+  color: var(--ai-ink) !important;
+  overflow-wrap: break-word !important;
+}
+.peridot-ai-reading-column article p { margin-bottom: 1.05rem !important; }
+.peridot-ai-reading-column .peridot-about-page-heading {
+  text-align: center;
+  border: 0;
+  padding: 1.6rem 0 1.25rem;
+  margin-bottom: 1.8rem !important;
+}
+.peridot-ai-reading-column .peridot-about-page-heading h1 {
+  font: 700 clamp(2.15rem, 3vw, 3.1rem)/1.12 var(--ai-serif);
+  letter-spacing: -.025em;
+  color: #29443a;
+  margin: 0 auto 1rem;
+  max-width: 17em;
+}
+.peridot-ai-reading-column .peridot-about-page-heading .peridot-about-lede {
+  font: italic 1.12rem/1.55 var(--ai-serif);
+  color: #5d6554;
+  margin: 0 auto 1.5rem;
+  max-width: 33em;
+}
+.peridot-ai-reading-column .peridot-about-page-heading > p:not(.peridot-about-lede) { text-align: left; }
+.peridot-ai-reading-column > section > h2 {
+  font: 700 2rem/1.2 var(--ai-serif) !important;
+  text-align: center;
+  color: #29443a !important;
+  margin: 1.6rem 0 1rem !important;
+}
+.peridot-ai-reading-column .peridot-ai-statements > h2 { font-size: 1.55rem !important; line-height: 1.35 !important; }
+.peridot-ai-reading-column > section > p,
+.peridot-ai-reading-column details > p,
+.peridot-ai-reading-column figcaption {
+  font-family: var(--ai-serif);
+  font-size: .98rem !important;
+  line-height: 1.55 !important;
+  color: #605d4d !important;
+}
+.peridot-ai-reading-column > section > p { text-align: center; }
+.peridot-ai-reading-column .peridot-ai-theme-heading {
+  font: 700 1.65rem/1.25 var(--ai-serif);
+  margin: 2.7rem 0 1.4rem;
+}
+.peridot-ai-reading-column article > h3:not(.peridot-ai-theme-heading) {
+  font-family: system-ui, sans-serif;
+  font-size: 1.22rem !important;
+  letter-spacing: .06em !important;
+  font-weight: 800 !important;
+  margin-bottom: .9rem !important;
+}
+.peridot-ai-reading-column article h4 {
+  font: 700 1.32rem/1.35 var(--ai-serif) !important;
+  margin: 1.5rem 0 .75rem !important;
+}
+.peridot-ai-reading-column table p { font-size: .98rem !important; line-height: 1.5 !important; margin: 0 !important; }
+.peridot-ai-reading-column table h4 { font-size: 1rem !important; margin: 0 !important; }
+.peridot-ai-reading-column .peridot-ai-margin-notes {
+  font: .88rem/1.6 var(--ai-serif);
+  color: #514c40;
+  border-left-color: #ad9877;
+}
+.peridot-ai-statement-grid { grid-template-columns: 1fr; gap: 2rem; margin-top: 1.7rem; }
+.peridot-ai-statement {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid #355f4d;
+  border-radius: 0;
+  padding: .9rem 0 0;
+}
+.peridot-ai-statement[data-speaker="ChatGPT"] { border-top-color: #842e32; }
+.peridot-ai-reading-column .peridot-ai-statement-paragraph { font-size: 1.08rem !important; line-height: 1.65 !important; }
+.peridot-ai-statement-link { font: 600 .82rem/1.5 system-ui, sans-serif; }
+.peridot-ai-navigation { font-family: system-ui, sans-serif; }
+.peridot-ai-finding-panel { background: transparent; border: 0; border-radius: 0; }
+.peridot-ai-finding-heading button { padding: .55rem .2rem; }
+.peridot-ai-finding-body { padding: .45rem .25rem .65rem; border-top-color: #b9a585; }
+.peridot-ai-navigation .peridot-ai-finding-heading { font-size: 1.3rem; }
+.peridot-ai-navigation .peridot-ai-contents-list a { font-size: .85rem; }
+.peridot-ai-navigation .peridot-ai-reading-time { font-size: .72rem; }
+@container peridot-ai-disclosure (min-width: 73rem) {
+  .peridot-ai-layout {
+    --ai-rail: clamp(12rem, 16cqi, 15rem);
+    --ai-gap: clamp(2.5rem, 3.2cqi, 3.5rem);
+    grid-template-columns: var(--ai-rail) minmax(0, 43rem) var(--ai-rail);
+    justify-content: center;
+  }
+  .peridot-ai-layout .peridot-ai-reading-column { max-width: 43rem !important; }
+  .peridot-ai-statement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
+  .peridot-ai-navigation:has(.peridot-ai-finding-panel[data-expanded="true"]) { height: auto; }
+  .peridot-ai-finding-panel[data-expanded="true"] { flex: 0 1 auto; }
+}
+@container peridot-ai-disclosure (max-width: 72.999rem) {
+  .peridot-ai-layout { padding-inline: .5rem; }
+  .peridot-ai-layout .peridot-ai-reading-column { box-shadow: 0 0 0 .5rem var(--ai-paper); }
+}
+
+/* v20 — preserve the publication typography; recover Peridot's parchment,
+ * expand the reading measure and give the interactive rail its own surface. */
+.peridot-about-page-stage:has(.peridot-about-content--ai) .peridot-about-page-corners {
+  display: none;
+}
+.peridot-ai-layout { max-width: 92rem; --ai-paper-pad: clamp(1rem, 1.7cqi, 1.65rem); }
+.peridot-ai-layout .peridot-ai-reading-column {
+  box-sizing: border-box;
+  max-width: 54rem !important;
+  padding-inline: var(--ai-paper-pad);
+  box-shadow: none;
+}
+.peridot-ai-finding-panel {
+  background: #e9d8b6;
+  border: 1px solid #b9a17c;
+  border-radius: .2rem;
+}
+.peridot-ai-finding-heading button { padding: .7rem .75rem; }
+.peridot-ai-finding-body { padding: .5rem .65rem .75rem; }
+.peridot-ai-statement-toggle {
+  display: block;
+  margin-top: .8rem;
+  color: #842e32;
+  font: 600 .88rem/1.5 system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: .35rem 0;
+}
+.peridot-ai-statement-toggle:focus-visible { outline: 2px solid #842e32; outline-offset: 3px; }
+.peridot-ai-statement [hidden] { display: none !important; }
+@container peridot-ai-disclosure (min-width: 73rem) {
+  .peridot-ai-layout {
+    --ai-left: clamp(12rem, 16cqi, 15rem);
+    --ai-rail: clamp(10rem, 12cqi, 12rem);
+    --ai-gap: clamp(1.5rem, 2cqi, 2.5rem);
+    grid-template-columns: var(--ai-left) minmax(0, 54rem) var(--ai-rail);
+  }
+  .peridot-ai-layout .peridot-ai-reading-column { max-width: 54rem !important; }
+  .peridot-ai-annotated-paragraph {
+    width: calc(100% + var(--ai-paper-pad) + var(--ai-gap) + var(--ai-rail));
+    column-gap: calc(var(--ai-paper-pad) + var(--ai-gap));
+  }
+  .peridot-ai-navigation { gap: .85rem; }
+}
+
+/* v21 — direct article opening, with out-of-flow desktop marginalia. */
+.peridot-ai-reading-column .peridot-about-page-heading {
+  padding-bottom: .5rem;
+  margin-bottom: .5rem !important;
+}
+.peridot-ai-reading-column .peridot-ai-article-date {
+  text-align: center;
+  font-size: .95rem !important;
+  color: #605d4d !important;
+  margin: 0 0 1rem;
+}
+.peridot-ai-direct-dialogue .peridot-ai-theme-heading:first-child { margin-top: 1.5rem; }
+.peridot-ai-overview > summary { margin-bottom: .9rem; }
+@container peridot-ai-disclosure (min-width: 73rem) {
+  .peridot-ai-annotated-paragraph {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+  .peridot-ai-annotated-paragraph > .peridot-ai-margin-notes {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--ai-paper-pad) + var(--ai-gap));
+    width: var(--ai-rail);
+    box-sizing: border-box;
+  }
+}
+
+/* v23 — centered publication date; override the generic header paragraph rule. */
+.peridot-ai-reading-column .peridot-about-page-heading > p.peridot-ai-article-date { text-align: center; }
+
+
+/* v25 — section titles become editorial marginalia, with unchanged in-flow
+ * navigation anchors. Compact layouts restore centered article headings. */
+.peridot-ai-theme-anchor { display: flow-root; scroll-margin-top: .75rem; }
+.peridot-ai-theme-number { display: none; }
+.peridot-ai-direct-dialogue .peridot-ai-theme-anchor .peridot-ai-theme-heading {
+  margin: 2.7rem 0 1.4rem;
+}
+@container peridot-ai-disclosure (min-width: 73rem) {
+  .peridot-ai-theme-anchor { position: relative; height: 0; }
+  .peridot-ai-reading-column .peridot-ai-theme-anchor .peridot-ai-theme-heading {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--ai-paper-pad) + var(--ai-gap));
+    width: var(--ai-rail);
+    box-sizing: border-box;
+    margin: 0;
+    padding: .65rem 0 0;
+    border-top: 2px solid #842e32;
+    text-align: left;
+    font: 700 1.3rem/1.28 var(--ai-serif);
+    overflow-wrap: break-word;
+    transform: translateY(var(--ai-margin-shift, 0px));
+  }
+  .peridot-ai-theme-number {
+    display: block;
+    font: 700 .72rem/1.4 system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #842e32;
+    margin-bottom: .55rem;
+  }
+  .peridot-ai-annotated-paragraph > .peridot-ai-margin-notes {
+    transform: translateY(var(--ai-margin-shift, 0px));
+  }
+}
