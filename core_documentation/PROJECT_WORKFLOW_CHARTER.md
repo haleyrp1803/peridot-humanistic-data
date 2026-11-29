@@ -67,7 +67,7 @@ This Charter owns mandatory process rules, source-of-truth continuity, delivery/
 Current synchronized checkpoint:
 
 ```text
-d305450 — Replace AI disclosure with annotated reflective dialogue and scholarly reading interface
+1c482fa — update celestial corner decal with slight crop
 Branch: main (Git committer date 2026-11-29)
 Status: User-supplied push, git status and dated log confirm local main synchronized with origin/main; working tree clean.
 ```
@@ -1106,7 +1106,7 @@ Preserve worker/fallback/reduced-motion behavior, the exact Forest Study design,
 - Data mapping is a full-page Data workspace, not a modal/wizard shell. Its local section navigation is directly accessible. A first Relations/Time/Places mapping-UI redesign was committed at `f3cf4fb`; other stages and shared Identity presentation still require follow-up.
 - The Cartographic Editorial Home and its three-column informational banner originated at `4e6fb11` and were refined at `7280e30`, `2117659`, and `60b8643`; these two Home actions were subsequently superseded in `ee4c3ff` by one Get Started action leading to the four-tab Data entry surface. Further Home interaction changes must not be smuggled into unrelated data-model passes.
 - Tutorials is now a first-class navigation destination, but substantive tutorial revision remains deferred; do not restore the old floating invitation.
-- About is the scholarly project-information destination and contains About Peridot, Creator, AI Disclosure, Open Source, and Feedback.
+- About is the scholarly project-information destination and contains About Peridot, Acknowledgments, Creator, AI Disclosure, Open Source, and Feedback.
 - MapLibre migrated-overlay work is archived. Active `main` continues the D3/SVG path.
 
 #### AI Disclosure editorial and publication governance (2026-11-29)
@@ -1119,6 +1119,17 @@ Preserve worker/fallback/reduced-motion behavior, the exact Forest Study design,
 - **Rejected alternative:** Publishing all preparatory/editorial discussion, repeated concluding extracts at the beginning, or retrospectively smoothing the exchange to remove errors and disagreement.
 - **Reason:** Provide a legible scholarly publication without obscuring the actual collaboration or burdening readers with the entire production record. The human creator retains responsibility; disclosure does not constitute independent certification or settle wider AI ethical questions.
 - **Maintenance consequence:** Do not rewrite speaker text, restore removed supplementary material or silently revise citation/credit without appropriate review and authorization. Keep current design/technical details in the Guide and milestone evidence in the Changelog. Backup completeness and accessibility are separate verification questions.
+
+#### Disclosure reading assistance and Acknowledgments editorial design (2026-11-29)
+
+**Status:** Current — accepted at `084cc37` and `3ff6988`. **Related authority:** [Narration](MAINTAINERS_GUIDE.md#contract-disclosure-narration), [Acknowledgments](MAINTAINERS_GUIDE.md#contract-acknowledgments), [development record](CHANGELOG.md#milestone-reading-acknowledgments-20261129).
+
+- **Decision:** Offer optional synthetic narration rather than anthropomorphic reenactment; recognize human contributors in a separate editorial page.
+- **Context:** The long written disclosure benefits from reading assistance; the researcher wanted a continuous newspaper-like acknowledgment composition with artwork-aware wrapping.
+- **Chosen approach:** Browser-native speech and explicit user controls; centered independent columns populated from one ordered source, with localized clearance around static artwork.
+- **Rejected alternative:** Restart-on-pause, paragraph-centered highlighting, per-line jumpy motion, rectangular whole-body displacement, fragmented shaped floats and a separate artwork footer.
+- **Reason:** Preserve the written nature of the disclosure, reader agency, coherent editorial flow and readable text without unnecessary scrolling.
+- **Maintenance consequence:** Keep narration separate from research data and transcript authorship; preserve the researcher's exact signed statement, name order and credits. Revalidate geometry after artwork edits. See the Guide for implementation and regression detail; do not infer complete accessibility from these features.
 
 #### Voluntary support without financial access conditions (2026-11-25)
 

@@ -62,12 +62,12 @@ The guide is organized into three levels. **You do not need to read it straight 
 ## Current Synchronized Checkpoint
 
 ```text
-d305450 — Replace AI disclosure with annotated reflective dialogue and scholarly reading interface
+1c482fa — update celestial corner decal with slight crop
 Branch: main (Git committer date 2026-11-29)
 Status: User-supplied push, git status and dated log confirm local main synchronized with origin/main; working tree clean.
 ```
 
-The latest user-confirmed clean synchronized revision is `d305450` (Git committer date 2026-11-29). The researcher reported the final local disclosure build passed; the post-cleanup reconstructed Node suite passed 217/217 before disclosure integration. The [Changelog](CHANGELOG.md#1-current-synchronized-checkpoint) owns detailed evidence and verification limits. A documentation baseline normally precedes the commit introducing that revision. No comprehensive accessibility or deployed-site verification is established.
+The latest user-confirmed clean synchronized revision is `1c482fa` (Git committer date 2026-11-29). The researcher reported all final Node tests and the production build passed; exact totals were not supplied. The [Changelog](CHANGELOG.md#1-current-synchronized-checkpoint) owns detailed evidence and verification limits. A documentation baseline normally precedes the commit introducing that revision. No comprehensive accessibility or deployed-site verification is established.
 
 <a id="1-current-architecture-snapshot"></a>
 
@@ -271,9 +271,41 @@ Peridot uses a workspace-first route model with a **persistent global header**. 
 - **Invariants:** Preserve 12-turn sequence, speaker attribution, approved wording, precise editorial question emphasis, six sequential note markers and matching notes, exact citations/credits, stable passage IDs and finding-aid links. Maintain uninterrupted central prose without note-induced paragraph gaps. Keep note references associated with their markers and avoid marginal overlap with headings. No corner art or supplemental production transcript in this article; preserve parchment and other About pages' existing art.
 - **Fragile dependencies:** About scroll ownership, sticky navigation and active-section tracking; CSS responsive layout, fonts and measured line wrapping; absolute marginalia and compact fallback; target IDs and note relationships; reduced-motion highlighting and keyboard focus. Do not restore retired intro/extract/Parts I–III layouts or old notes section inadvertently.
 - **Verification:** Browser screenshots and user approval of final design and notes, including resized desktop window; user reported final production build passed. For future changes check every section/index target, marker/note pair, overlap, scrolling, viewport transitions, link formatting, keyboard/focus and reduced motion. No full screen-reader or accessibility audit, mobile matrix, committed-blob check or deployed-site confirmation established.
-- **Known limitations / deferred work:** Accessibility/screen-reader discussion and acknowledgments page separate and not implemented. Archive backup completeness not independently verified. Reading duration is an estimate, not measured user time.
+- **Known limitations / deferred work:** Narration reading assistance and Acknowledgments are implemented (see supplementary contracts below); comprehensive assistive-technology validation remains outstanding. Archive backup completeness not independently verified. Reading duration is an estimate, not measured user time.
 - **Historical context and related planning documents:** [Disclosure milestone](CHANGELOG.md#milestone-ai-disclosure-20261129); raw/copyedited transcript working documents and versioned handoffs were used in development, not asserted to be tracked planning files.
 
+
+<a id="contract-disclosure-narration"></a>
+
+##### Disclosure narration and reading assistance (accepted at `084cc37`)
+
+- **Purpose and scope:** Optional browser synthetic read-aloud for the fixed written disclosure; independent of research data and not a screen-reader substitute.
+- **Module ownership:** `PeridotDisclosureNarration.jsx` / `.css` own player, controls and reading cue; `peridotDisclosureNarration.mjs` owns ordered speech passages, voice configuration and playback lifecycle; `peridotDisclosureReadingLine.mjs` and `peridotDisclosureReadingMotion.mjs` own reading-line geometry and motion. Focused tests reside in `peridotDisclosureNarration.test.mjs` and `peridotDisclosureReadingMotion.test.mjs`. `PeridotAIDisclosure.jsx` mounts the player and supplies passage/marker geometry.
+- **Inputs and data contracts:** The approved transcript and optional marginal notes, browser SpeechSynthesis/utterance APIs, available voices, speech progress and rendered passage ranges. Do not edit the transcript to support narration.
+- **Outputs and consumers:** Speech, character-based progress, selected passage/line, visual cue and optional scroll following. No dataset coupling.
+- **Behavior and interaction:** Compact player beneath topical index; separate play/pause/stop, seek, rate, voice, volume, settings and Listen from… controls. Native pause/resume; explicit seek and text selection; configurable single/distinct voices and note reading. Mark preferred when installed, Google US English excluded after observed failure; voice availability is browser-dependent. Display rate 0.125–4× maps to native rate twice the displayed value. Highlighting and following default on; active visual line is targeted near the upper third, with smooth motion at three-line intervals. Preserve black text contrast and independent settings.
+- **Invariants:** No autoplay, preserve approved wording and speaker order, do not equate synthesis with original oral recording. Guard stale callbacks and cleanup on unmount; preserve pause/resume/seek semantics, user-selected position, native voice limitations, reduced motion and independent topical-index highlighting. No research data passed to speech services; online browser voices may use external speech processing.
+- **Fragile dependencies:** Speech boundary callbacks vary by browser/voice; rendered text ranges, note markers, fonts, sticky rails, About scroll container and resize measurements; entrance animation must not disturb reading geometry. CSS Custom Highlight API availability varies.
+- **Verification:** Researcher accepted iterative playback, seek, progress, settings and reading-motion tests, plus final local Node suite/build. Retest play/pause/stop, completion/replay, seek while playing/paused, voice/rate/volume changes, notes, Listen from…, navigation cleanup, resize, reduced motion and unsupported speech API. Browser-specific speech support and comprehensive AT testing are not verified.
+- **Known limitations / deferred work:** Device/browser voice availability and boundary quality vary; no comprehensive accessibility or deployment verification. Exact final suite count not supplied.
+- **Historical context and related planning documents:** [Narration and Acknowledgments milestone](CHANGELOG.md#milestone-reading-acknowledgments-20261129).
+
+<a id="contract-acknowledgments"></a>
+
+##### Acknowledgments editorial layout (accepted at `3ff6988`)
+
+- **Purpose and scope:** Recognize the human community behind Peridot independently of the AI disclosure; preserve the researcher's signed statement and ordered names.
+- **Module ownership:** `PeridotLearnMoreWorkspace.jsx` and `.css`; existing `corner_celestial_BL.png` asset and shared About corner layer. No new dependency.
+- **Inputs and data contracts:** Single ordered acknowledgment content source, headings/subheadings, names and naming note; measured group heights, column and stage geometry, artwork transparency profile. Committee order is intentional; other categories use surname order as approved, with intentional repeated beta testers.
+- **Outputs and consumers:** Second About tab; responsive three/two/one-column reading body, centered approximately 70% on desktop with 20px gutters, muted rules, static bottom-left sun and staggered entrance.
+- **Behavior and interaction:** Independent column formatting contexts with measured automatic distribution; keep heading with first name and Victor's naming note with his entry. Localized first-column group offsets follow the artwork's 24-band transparency profile; ResizeObserver-driven remeasurement. No hardcoded column assignment. Individual name/heading fades overlap at 55ms intervals; reduced-motion alternative.
+- **Invariants:** Preserve complete ordered content and researcher-authored statement; no float fragmentation into later columns, no artwork footer creating extra scrolling, no artwork overlap or pomegranate on this page. Shared corner artwork remains page-anchored and static; narrow sizes may reduce artwork to maintain readability.
+- **Fragile dependencies:** Shared About CSS and corner dimensions, actual asset alpha geometry, column widths/fonts, scroll surface sizing, measurement copies and animation timing. Artwork edits require clearance revalidation; `1c482fa` crop was not independently remeasured.
+- **Verification:** v07 isolated Chromium harness reported zero collisions and all 41 entries at six sizes/two scroll endpoints; user accepted v07 screenshots and v08 animation. Final local suite/build passed per researcher. Retest at wide/narrow sizes, scroll endpoints, resizing and content additions; inspect order, heading/name grouping, overlap and unnecessary scrolling.
+- **Known limitations / deferred work:** Post-crop geometry and deployed-site verification not established; isolated harness is not integrated E2E coverage.
+- **Historical context and related planning documents:** [Narration and Acknowledgments milestone](CHANGELOG.md#milestone-reading-acknowledgments-20261129).
+
+**Current About entrance contract:** Static illustrated corners supersede the historical animated-corner treatment. Creator uses the short muted heading rule and additional CV spacing. Disclosure entrance uses rendered vertical positions for visible groups across all three columns, with opacity-only animation for geometry-sensitive groups, interaction completion and reduced-motion handling (`15201b4`). Protect article navigation, marginalia and narration geometry. Acknowledgments uses its own staggered name cascade; see contract above.
 
 ##### First-time tutorial contract
 
@@ -336,7 +368,7 @@ The following tracked planning documents remain relevant maintenance references:
 
 Peridot is a Vite/React/Tailwind research application organized around a workspace-first, multimodal exploration environment. `src/App.jsx` remains the top-level orchestration boundary, while dedicated workspaces and pure/helper modules own most UI, import, visualization, theme, search, Inspector, export, and generalized mapping behavior.
 
-The active public workflow now uses a persistent site-wide header rather than a hamburger-first route model. The Peridot logo returns to Home; **Data**, **Visualize**, and **Explore** occupy the primary task group; **Tutorials** and **About** occupy the project/help group. The header persists across public pages, and page navigation does not intentionally unload the active dataset or reset accepted workspace state. Visualize owns Map, Network, the sole active Timeline (implemented in `PeridotTimelineII.jsx`), Charts, and Export; Explore owns Browse, Advanced Query, and Refine; Data owns project start/edit plus the full-page mapping workspace; About owns About Peridot, Creator, AI Disclosure, Open Source, and Feedback. Themes and Accessibility remains implemented as an internal compatibility/development route but is not a public header destination. The historical Home tutorial placeholder remains retired; the active Home now has one Get Started entry action. Substantive guided Tutorials remain deferred.
+The active public workflow now uses a persistent site-wide header rather than a hamburger-first route model. The Peridot logo returns to Home; **Data**, **Visualize**, and **Explore** occupy the primary task group; **Tutorials** and **About** occupy the project/help group. The header persists across public pages, and page navigation does not intentionally unload the active dataset or reset accepted workspace state. Visualize owns Map, Network, the sole active Timeline (implemented in `PeridotTimelineII.jsx`), Charts, and Export; Explore owns Browse, Advanced Query, and Refine; Data owns project start/edit plus the full-page mapping workspace; About owns About Peridot, Acknowledgments, Creator, AI Disclosure, Open Source, and Feedback. Themes and Accessibility remains implemented as an internal compatibility/development route but is not a public header destination. The historical Home tutorial placeholder remains retired; the active Home now has one Get Started entry action. Substantive guided Tutorials remain deferred.
 
 
 [Back to Quick Navigation](#quick-navigation) · [Level 1 overview](#level-1--architecture-at-a-glance) · [Module ownership register](#module-ownership-register)
@@ -1047,7 +1079,7 @@ import './PeridotFeedbackForm.css';
 | `AnalyticsPanel.css` | active Charts II Builder and renderer chrome (historical filename retained) | controls, dropdown layering, reduced motion | chart switch, menus, export |
 | `PeridotSearchWorkspace.css` | Explore workspace | three-mode local navigation, query/facet/result layout, scroll containment | Browse/Advanced Query/Refine switching; expanded criteria/facets/results |
 | `PeridotColumnMappingModal.css` | full-page role-mapping workspace (historical filename) | mapping header/section rail, page containment, step transitions, footer actions | table/workbook mapping flow; direct section navigation; Cancel/Back/Next |
-| `PeridotLearnMoreWorkspace.css` | About reading surface | local About navigation, title scale, portrait/text flow, page scrolling | About Peridot, Creator, AI Disclosure, Open Source, Feedback |
+| `PeridotLearnMoreWorkspace.css` | About reading surface | local About navigation, title scale, portrait/text flow, page scrolling | About Peridot, Acknowledgments, Creator, AI Disclosure, Open Source, Feedback |
 | `PeridotFeedbackForm.css` | Feedback form in inline and compatibility-modal modes | form layout, inline embedding, compatibility overlay behavior | About Feedback page; modal compatibility path |
 
 **Current editorial styling layers (verified through the accepted homepage replacement and tracked development artifacts):** `src/styles/workspaces/home.css` owns the Home composition; `src/styles/components/buttons.css` and `src/styles/components/panels.css` provide shared component styling; `src/styles/workspaces/data.css` was a historical styling path and was retired at `e5dac4d`; inspect current Data styles before editing. The accepted work also includes `planning_documents/Peridot_Sitewide_Button_Inventory_20261017_v1.md` and Visualize component-ownership notes. These are not substitutes for inspecting the actual import graph when touching a style: several historical rules remain in the Home stylesheet, and cascade order still matters. Primary/secondary buttons are shared variants; do not add ad-hoc component-specific button color rules that compete with them.
@@ -1396,7 +1428,7 @@ Compatibility routing boundary for the old Explore workspace. Current Explore en
 #### `src/PeridotLearnMoreWorkspace.jsx`
 
 - **Module / path:** `src/PeridotLearnMoreWorkspace.jsx`
-- **Responsibility:** Public **About** workspace with local destinations **About Peridot / Creator / AI Disclosure / Open Source / Feedback**.
+- **Responsibility:** Public **About** workspace with local destinations **About Peridot / Acknowledgments / Creator / AI Disclosure / Open Source / Feedback**.
 - **Principal exports / components:** Not verified (inspect exact current module before editing).
 - **Dependencies and consumers:** See the source-preserved notes below and [current subsystem contract](#contract-application-shell-and-navigation); exact import graph not verified.
 - **State ownership / data transformation:** See source-preserved notes below; not independently source-audited.
@@ -1407,7 +1439,7 @@ Compatibility routing boundary for the old Explore workspace. Current Explore en
 **Detailed implementation notes (source-preserved):**
 
 
-Public **About** workspace with local destinations **About Peridot / Creator / AI Disclosure / Open Source / Feedback**. The old Project Information Hub / Return to visualizations framing is superseded. The current presentation is intentionally flat and scholarly: restrained rules/spacing, reduced page-title scale, and a workspace-owned vertical scrollbar when content exceeds the viewport. Creator keeps the portrait and expandable biography; AI Disclosure now publishes the speaker-attributed annotated dialogue (see [current contract](#contract-ai-disclosure)); Open Source exposes repository/core-documentation references; Feedback is rendered inline as a normal About page.
+Public **About** workspace with local destinations **About Peridot / Acknowledgments / Creator / AI Disclosure / Open Source / Feedback**. The old Project Information Hub / Return to visualizations framing is superseded. The current presentation is intentionally flat and scholarly: restrained rules/spacing, reduced page-title scale, and a workspace-owned vertical scrollbar when content exceeds the viewport. Creator keeps the portrait and expandable biography; AI Disclosure now publishes the speaker-attributed annotated dialogue (see [current contract](#contract-ai-disclosure)); Open Source exposes repository/core-documentation references; Feedback is rendered inline as a normal About page.
 
 
 #### `src/PeridotFeedbackForm.jsx`
@@ -3017,7 +3049,7 @@ These areas still deserve narrow, explicit passes:
 
 ### Active technical backlog
 
-**Current priorities (2026-11-29):** Source cleanup and the AI disclosure are complete through `d305450`. Next discussion: screen-reader/accessibility approach, then a proposed formal acknowledgments page. Neither is implemented or fully specified. Other agreed follow-ups remain separately bounded:
+**Current priorities (2026-11-29):** Source cleanup, AI disclosure, narration and Acknowledgments are complete through `1c482fa`. Final local tests and build passed per researcher; deployed-site and comprehensive accessibility checks, including post-crop artwork clearance, remain separate. Other agreed follow-ups remain separately bounded:
 
 - Timeline: provide an option to show categorized events only (hide events with no category memberships). Secondary-only membership is still categorized; do not equate it with the Grouped `No priority category` lane. The researcher declined event-density/coincident-event feature work and a dedicated multi-orientation/large-dataset feature pass in this cycle; ordinary risk-based regression remains necessary. Event-to-event arcs remain deferred.
 - Visualization entry: choose the first well-supported visualization for a newly loaded dataset rather than defaulting blindly to Map; retain all visualization destinations and explain absent capabilities contextually with sample-data and mapping-review routes as appropriate. Preserve chosen mode on ordinary navigation. Selection rules and exact UI remain to be designed.

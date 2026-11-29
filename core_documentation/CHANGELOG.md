@@ -40,12 +40,12 @@ This document owns the verified current checkpoint, reverse-chronological develo
 ## 1. Current Synchronized Checkpoint
 
 ```text
-d305450 — Replace AI disclosure with annotated reflective dialogue and scholarly reading interface
+1c482fa — update celestial corner decal with slight crop
 Branch: main (Git committer date 2026-11-29)
 Status: User-supplied push, git status and dated log confirm local main synchronized with origin/main; working tree clean.
 ```
 
-**Current evidence (2026-11-29):** The researcher supplied successful `git push` from `08efb8b` to `d305450`, a clean `git status` with local `main` up to date with `origin/main`, and `git log -5 --format="%h | %cd | %s" --date=short`. This establishes the exact committer dates of the five newest displayed commits. An earlier dated log also establishes `546fed0` as 2026-11-27. The latest local production build was reported passed by the researcher; browser screenshots and explicit approvals establish the disclosure's visual acceptance. Deployment and comprehensive accessibility verification are not established. The cleanup reconstruction passed 217/217 Node tests before disclosure integration; this is not a post-disclosure suite result.
+**Current evidence (2026-11-29):** Researcher-supplied clean `git status` and dated `git log -5 --format="%h | %cd | %s" --date=short` establish `1c482fa` on main synchronized with origin/main and the five latest exact commit subjects/dates. Earlier supplied dated log establishes `560f1b3`. After this checkpoint the researcher reported all tests and the production build passed; numerical test totals were not supplied. Local browser acceptance was reported for narration, About refinements and Acknowledgments before the final artwork crop. Deployed-site verification and comprehensive assistive-technology testing are not established. Post-crop artwork clearance has not been independently remeasured.
 
 **Checkpoint interpretation:** This is the last confirmed baseline when this revision was prepared, not the unknown hash of its subsequent documentation commit. See the [Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#111a-exact-git-dates-and-documentation-commit-baseline-lag-current-rule-2026-11-27). Earlier observations are retained in [historical checkpoint evidence](#5-historical-checkpoint-evidence).
 
@@ -63,7 +63,7 @@ This index points to **detailed milestone narratives**, not a second history or 
 | Map / Network | [CARTO map and exports](#milestone-carto-map); [generalized Network](#milestone-generalized-network); [Map and Timeline interaction](#milestone-timeline-map) |
 | Data import / canonical model | [Workbook and normalization](#milestone-workbook); [generalized mapping foundations](#milestone-mapping-foundation); [canonical normalization](#milestone-canonical) |
 | Search / Inspector | [Expanded Evidence Workspace](#milestone-evidence-workspace-20261127); [Compact Inspector and chart provenance](#milestone-compact-inspector-20261125); [Generalized Search](#milestone-search); [Inspector / Identity](#milestone-inspector) |
-| Interface / design / About | [Annotated AI disclosure](#milestone-ai-disclosure-20261129); [Voluntary support](#milestone-voluntary-support-20261125); [About animations](#milestone-about-animations); [public gateways](#milestone-gateways); [Cartographic Editorial foundation](#milestone-editorial) |
+| Interface / design / About | [Narration and Acknowledgments](#milestone-reading-acknowledgments-20261129); [Annotated AI disclosure](#milestone-ai-disclosure-20261129); [Voluntary support](#milestone-voluntary-support-20261125); [About animations](#milestone-about-animations); [public gateways](#milestone-gateways); [Cartographic Editorial foundation](#milestone-editorial) |
 | Infrastructure / documentation / testing | [Source cleanup and temporary-file lifecycle](#milestone-source-cleanup-20261128); [Evidence Workspace regression and Timeline test correction](#milestone-evidence-workspace-20261127); [Documentation architecture and governance revision](#milestone-documentation-reorganization); [Loader and first Map mount](#milestone-loader); [deployment and dependency maintenance](#milestone-dependencies); [earlier documentation governance](#milestone-governance) |
 
 The area labels in the commit-history table are **editorial finding aids**, not original Git metadata or assertions of implementation scope. The recorded subjects and historical notes remain unchanged.
@@ -81,12 +81,18 @@ The area labels in the commit-history table are **editorial finding aids**, not 
 
 **Start here.** The register below preserves the original v01 Changelog register (619 rows) and includes later user-confirmed documentation commits, newest first. Exact recorded date strings, commit hashes, messages, area labels, historical notes, and independently recorded verification qualifiers have been retained. The first four columns facilitate scanning; the last provides the original historical note, any documented verification, and a **Details** link where the commit is discussed in the milestone archive. The **Area** labels are editorial, not original Git metadata.
 
-A dash in the historical note means none was originally recorded; absence of a verification qualifier does **not** imply that a commit was untested. Historical branch annotations are not present-day Git status. Some dates remain explicitly unverified. Six newest dated entries through `d305450` use researcher-provided **committer-date** output (`%cd`). Ten earlier verified dates come from researcher-provided Git **author-date** output (`%ad`), not independently checked committer dates (`%cd`); older dated entries retain their original provenance unless checked. The current convention prefers the committer date when established and labels author-date fallbacks. This register has not been checked against a fresh full-repository `git log`.
+A dash in the historical note means none was originally recorded; absence of a verification qualifier does **not** imply that a commit was untested. Historical branch annotations are not present-day Git status. Some dates remain explicitly unverified. The newest six added entries through `1c482fa` and the previously verified six entries through `d305450` use researcher-provided **committer-date** output (`%cd`). Ten earlier verified dates come from researcher-provided Git **author-date** output (`%ad`), not independently checked committer dates (`%cd`); older dated entries retain their original provenance unless checked. The current convention prefers the committer date when established and labels author-date fallbacks. This register has not been checked against a fresh full-repository `git log`.
 
 </details>
 
 | Date | Commit | Exact recorded message | Area (editorial) | Significance / detail |
 |---|---|---|---|---|
+| 2026-11-29 | `1c482fa` | update celestial corner decal with slight crop | Assets / design | Researcher’s independent asset edit; post-crop clearance not independently remeasured. [Details](#milestone-reading-acknowledgments-20261129) |
+| 2026-11-29 | `3ff6988` | Add Acknowledgments page with responsive editorial columns and cascading animations | Interface / design | Accepted v08; geometry-aware responsive layout and individual name cascade. [Details](#milestone-reading-acknowledgments-20261129) |
+| 2026-11-29 | `15201b4` | Implement spatially coordinated AI disclosure entrance animations | Interface / design | Accepted viewport-aware cascade across three columns. [Details](#milestone-reading-acknowledgments-20261129) |
+| 2026-11-29 | `7ae74f3` | Refine About page corner decorations and Creator page layout | Interface / design | Static corner artwork, shorter muted rule, CV spacing. [Details](#milestone-reading-acknowledgments-20261129) |
+| 2026-11-29 | `084cc37` | Implement configurable AI disclosure narration and synchronized reading assistance | Interface / reading assistance | Accepted synthetic narration, controls, synchronized line reading and playback audit. [Details](#milestone-reading-acknowledgments-20261129) |
+| 2026-11-29 | `560f1b3` | Synchronize core documentation through source cleanup and AI disclosure publication | Documentation / planning | Prior documentation synchronization; exact dated log supplied. [Details](#milestone-reading-acknowledgments-20261129) |
 | 2026-11-29 | `d305450` | Replace AI disclosure with annotated reflective dialogue and scholarly reading interface | Interface / scholarly disclosure | Researcher-approved publication and local build passed; clean synchronized push. [Details](#milestone-ai-disclosure-20261129) |
 | 2026-11-28 | `08efb8b` | Retire experimental audit modules and clarify regression test ownership | Structural cleanup / testing | Six experimental audit/fixture modules removed, three regression tests renamed, three comment-only replacements; reconstructed suite 217/217. [Details](#milestone-source-cleanup-20261128) |
 | 2026-11-28 | `e5dac4d` | Remove obsolete interface components and stylesheets | Structural cleanup | Five obsolete tracked source/style files removed and two untracked backups retired. [Details](#milestone-source-cleanup-20261128) |
@@ -727,6 +733,25 @@ A dash in the historical note means none was originally recorded; absence of a v
 | 2026-04-17 | `eb3ba4b` | Initial rebuilt app baseline | Other / general | — |
 
 ## 4. Detailed Milestone Archive
+
+<details>
+<summary><a id="milestone-reading-acknowledgments-20261129"></a><strong>Narration, About refinements and Acknowledgments — 2026-11-29</strong></summary>
+
+### Narration, About refinements and Acknowledgments
+
+**Baseline:** `560f1b3` synchronized the previous documentation through disclosure publication. Subsequent accepted implementation was committed at `084cc37`, `7ae74f3`, `15201b4`, and `3ff6988`; the researcher separately cropped the celestial decal at `1c482fa`. See the register for exact subjects. Prior checkpoint evidence is retained below.
+
+**Narration decisions and iterations (`084cc37`):** The researcher requested read-aloud assistance for the long written disclosure, not a reconstruction of an oral interview or a general screen-reader replacement. Browser-native synthetic speech was chosen to avoid anthropomorphic presentation, new dependencies and paid services. The compact player sits below the topical index, with play/pause/stop, seek, speed, voice, volume, settings and Listen from… selection. Native pause/resume replaced the rejected restart-on-pause behavior. Google US English was excluded after a local failure; Microsoft Mark is preferred when available, with browser-dependent alternatives. Displayed 1× corresponds to native rate 2; display range 0.125–4×. Single voice is default, distinct speaker voices optional; marginal-note reading is configurable. No autoplay. Local voices are preferred; browser online voices may use remote speech services. The user tested combinations of controls, increasing progress, and playback transitions. The playback audit and final pass preceded the checkpoint.
+
+**Reading assistance:** Paragraph highlighting and centering were rejected in favor of active-line highlighting and upper-third reading alignment. Initial per-line scrolling felt jumpy/fast; tweened movement at three-line intervals was accepted, with stronger black text contrast. Automatic following defaults on and can be disabled; highlighting is separately configurable. Listen from… lets readers choose the starting position in the text. These are reading aids for the fixed disclosure, not research-data interpretation. See the current [technical contract](MAINTAINERS_GUIDE.md#contract-ai-disclosure).
+
+**About presentation (`7ae74f3`, `15201b4`):** Corner decorations now appear statically; Creator retains one short muted divider, removes the second rule and increases CV-button spacing. Disclosure v01/v02 fades were insufficiently cascading; v03 uses rendered vertical positions to coordinate independent visible groups across the columns. Geometry-sensitive groups use opacity-only animation; interactions complete the entrance and reduced motion is respected. Researcher accepted the result.
+
+**Acknowledgments (`3ff6988`):** The researcher supplied categories, names, committee order, the exact signed introductory statement and naming credit for Victor Naranjo. The assistant developed the editorial layout in consultation with the researcher. Local navigation places Acknowledgments second, before Creator. The approved continuous reading order uses centered responsive columns (approximately 70% width, 20px gutters), distinct library subheadings and static full-size bottom-left celestial artwork. The pomegranate was removed at the researcher's request. Early native multicolumn layouts lost visible content or displaced the entire composition; v05's shaped float fragmented into another column and mispositioned/scaled the decal. v06 independent measured column distribution improved text flow but the artwork footer caused excessive scrolling. v07 restored shared corner anchoring and used a 24-band transparency profile and localized group offsets with automatic balancing; isolated Chromium checks reported 41/41 entries and no collisions at six viewport sizes, both scroll endpoints. The researcher accepted actual application screenshots at different widths. v08 added individually staggered heading/name fades; researcher accepted the final result. The subsequent slight crop was the researcher's own asset change, not part of the assistant's layout implementation; no post-crop silhouette measurement is established.
+
+**Verification boundary:** User reports final full Node test suite and production build passed at the committed checkpoint; exact totals not supplied. Earlier assistant checks were focused/static or isolated browser harness checks, not full application end-to-end testing. Deployment, comprehensive screen-reader accessibility and post-crop clearance remain unverified. No source changes were made during this documentation synchronization.
+
+</details>
 
 <details>
 <summary><a id="milestone-ai-disclosure-20261129"></a><strong>Annotated reflective dialogue and scholarly reading interface — 2026-11-28 to 2026-11-29</strong></summary>
@@ -1964,6 +1989,8 @@ The following milestone narratives are retained as historical records. They rema
 </details>
 
 ## 5. Historical Checkpoint Evidence
+
+**Historical evidence at `d305450` (2026-11-29):** The researcher supplied successful `git push` from `08efb8b` to `d305450`, a clean `git status` with local `main` up to date with `origin/main`, and `git log -5 --format="%h | %cd | %s" --date=short`. This establishes the exact committer dates of the five newest displayed commits. An earlier dated log also establishes `546fed0` as 2026-11-27. The latest local production build was reported passed by the researcher; browser screenshots and explicit approvals establish the disclosure's visual acceptance. Deployment and comprehensive accessibility verification are not established. The cleanup reconstruction passed 217/217 Node tests before disclosure integration; this is not a post-disclosure suite result.
 
 <details>
 <summary><strong>November 27–28 checkpoint observations preceding cleanup</strong></summary>
