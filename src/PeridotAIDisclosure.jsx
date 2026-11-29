@@ -304,7 +304,7 @@ function TranscriptBlocks({ blocks, turnId }) {
 
 function Divider() {
   return (
-    <div style={styles.dividerWrap} aria-hidden="true">
+    <div className="peridot-ai-dialogue-divider" style={styles.dividerWrap} aria-hidden="true">
       <img src={dividerAsset} alt="" style={styles.divider} />
     </div>
   );
@@ -824,11 +824,82 @@ function useMarginaliaLayout(rootRef) {
   }, [rootRef]);
 }
 
+// One opening cascade across the three columns. Measure after marginalia
+// layout, animate visible groups only, and never animate a shared ancestor's
+// opacity or transform: doing so would couple the separate reading elements.
+function useDisclosureEntrance(rootRef, readingRef) {
+  React.useLayoutEffect(() => {
+    const root = rootRef.current;
+    const reading = readingRef.current;
+    if (!root || !reading || typeof root.animate !== 'function') return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (preference.matches) return;
+    let owner = root.parentElement;
+    while (owner && !/(auto|scroll)/.test(getComputedStyle(owner).overflowY)) owner = owner.parentElement;
+    const bounds = owner?.getBoundingClientRect();
+    const top = Math.max(0, bounds?.top ?? 0);
+    const bottom = Math.min(window.innerHeight, bounds?.bottom ?? window.innerHeight);
+    const height = Math.max(1, bottom - top);
+    const selectors = [
+      '.peridot-ai-navigation > .peridot-ai-finding-panel',
+      '.peridot-ai-reading-column > header > h1',
+      '.peridot-ai-article-date',
+      '.peridot-ai-theme-heading',
+      '.peridot-ai-direct-dialogue article > h3:not(.peridot-ai-theme-heading)',
+      '.peridot-ai-direct-dialogue article > p',
+      '.peridot-ai-direct-dialogue article > h4',
+      '.peridot-ai-annotated-paragraph > p',
+      '.peridot-ai-margin-notes',
+      '.peridot-ai-dialogue-divider',
+      '.peridot-ai-direct-dialogue article > ul',
+      '.peridot-ai-direct-dialogue article > ol',
+      '.peridot-ai-direct-dialogue article > div:has(> table)',
+      '.peridot-ai-page-jumps',
+    ];
+    const groups = [...root.querySelectorAll(selectors.join(','))]
+      .map(element => ({ element, rect: element.getBoundingClientRect() }))
+      .filter(({ rect }) => rect.width > 0 && rect.height > 0 && rect.bottom > top && rect.top < bottom)
+      .sort((a, b) => a.rect.top - b.rect.top);
+    const animations = [];
+    const animate = (element, frames, delay, duration = 1050) => {
+      animations.push(element.animate(frames, {
+        delay, duration, easing: 'cubic-bezier(.19, 1, .22, 1)', fill: 'backwards',
+      }));
+    };
+    // Reveal the reading paper independently of its contents.
+    if (reading.getBoundingClientRect().bottom > top && reading.getBoundingClientRect().top < bottom) {
+      animate(reading, [{ backgroundColor: 'transparent' }, { backgroundColor: getComputedStyle(reading).backgroundColor }], 0, 650);
+    }
+    for (const { element, rect } of groups) {
+      const delay = 80 + Math.round(Math.max(0, Math.min(1, (rect.top - top) / height)) * 1550);
+      // Gentle lift on independent prose/title/divider groups only. Never
+      // translate annotated prose, rail panels or positioned marginalia.
+      const lift = element.matches('header > h1, article > h3:not(.peridot-ai-theme-heading), article > p, article > h4, .peridot-ai-dialogue-divider');
+      animate(element, lift
+        ? [{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'translateY(0)' }]
+        : [{ opacity: 0 }, { opacity: 1 }], delay);
+    }
+    // Any deliberate interaction ends the decorative entrance before the
+    // player, navigation or selection code measures or moves the article.
+    const events = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'focusin'];
+    const finish = () => {
+      animations.forEach(animation => animation.cancel());
+      events.forEach(type => root.removeEventListener(type, finish, true));
+      preference.removeEventListener?.('change', finish);
+    };
+    events.forEach(type => root.addEventListener(type, finish, true));
+    preference.addEventListener?.('change', finish);
+    return finish;
+  }, [rootRef, readingRef]);
+}
+
 export function PeridotAIDisclosure() {
   const readingRef = React.useRef(null);
+  const entranceRef = React.useRef(null);
   useMarginaliaLayout(readingRef);
+  useDisclosureEntrance(entranceRef, readingRef);
   return (
-    <div className="peridot-ai-layout-container">
+    <div ref={entranceRef} className="peridot-ai-layout-container">
       <div className="peridot-ai-page-jumps" role="group" aria-label="Disclosure page navigation">
         <button type="button" onClick={() => jumpTo('ai-page-top', 'start')} aria-label="Go to top of disclosure" title="Go to top">↑</button>
         <button type="button" onClick={() => jumpTo('ai-page-bottom', 'end')} aria-label="Go to bottom of disclosure" title="Go to bottom">↓</button>
