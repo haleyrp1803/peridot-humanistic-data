@@ -955,9 +955,8 @@
   }
 }
 
-/* Divider endpoints respect the manuscript reveals. The Creator heading rule
- * ends before the upper-right alchemical leaf, and the overview principles
- * rule begins beyond the narrow tail of the upper-left illumination. */
+/* Creator retains a short muted heading rule, without a second biography rule.
+ * The overview principles rule still respects the manuscript reveal. */
 .peridot-about-content--creator .peridot-about-page-heading {
   border-bottom: 0;
   position: relative;
@@ -966,9 +965,15 @@
   content: '';
   position: absolute;
   left: 0;
-  right: clamp(17rem, 27vw, 28rem);
   bottom: 0;
+  width: min(35rem, 100%);
   border-bottom: 1px solid #c6b59a;
+}
+.peridot-about-content--creator .peridot-about-creator {
+  border-top: 0;
+}
+.peridot-about-content--creator .peridot-about-inline-actions {
+  margin-top: 2.25rem;
 }
 .peridot-about-content--overview .peridot-about-principles {
   border-top: 0;
@@ -1393,7 +1398,7 @@
 
 /* About manuscript-page entrances — Feedback-section refinement v04 (2026-11-05).
  * The local navigation and parchment stage remain fixed. Every local About
- * destination mounts its own reading body and corner art; the animations thus
+ * destination mounts its own reading body and corner art; the content animations
  * replay on page changes without route state, timeouts, or a loading overlay.
  * Only opacity and small composited translations change: no layout geometry,
  * wrapping guides, portrait float, form controls, or scrolling is altered.
@@ -1408,46 +1413,8 @@
   to { opacity: 1; }
 }
 
-@keyframes peridot-about-manuscript-corner {
-  from { opacity: 0; transform: translate3d(var(--about-corner-in-x, 0px), var(--about-corner-in-y, 0px), 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-/* Corner artwork belongs to the manuscript, not an independently moving
- * illustration. It settles once and never loops or moves with scrolling.
- * Decorative corners now arrive as the final compositional beat, after the
- * main reading content has already begun to establish the page. */
-.peridot-about-page-corner {
-  --about-corner-in-x: 5px;
-  --about-corner-in-y: 5px;
-  animation: peridot-about-manuscript-corner 1200ms cubic-bezier(.19, 1, .22, 1) both;
-  animation-delay: 1120ms;
-}
-.peridot-about-page-corner--top-right { --about-corner-in-x: -5px; }
-.peridot-about-page-corner--bottom-left { --about-corner-in-y: -5px; }
-.peridot-about-page-corner--bottom-right {
-  --about-corner-in-x: -5px;
-  --about-corner-in-y: -5px;
-}
-/* Single-corner pages use a late reveal tailored to their own content rhythm.
- * Feedback's upper-left and lower-right corners intentionally enter together
- * as one final framing gesture. */
-.peridot-about-page-stage:has(.peridot-about-content--overview) .peridot-about-page-corner {
-  animation-delay: 1140ms;
-}
-.peridot-about-page-stage:has(.peridot-about-content--creator) .peridot-about-page-corner {
-  animation-delay: 1160ms;
-}
-.peridot-about-page-stage:has(.peridot-about-content--ai) .peridot-about-page-corner {
-  animation-delay: 900ms;
-}
-.peridot-about-page-stage:has(.peridot-about-content--source) .peridot-about-page-corner {
-  animation-delay: 1180ms;
-}
-.peridot-about-page-stage:has(.peridot-about-content--feedback) .peridot-about-page-corner {
-  /* Both corners frame the completed entrance together, after the form groups. */
-  animation-delay: 1490ms;
-}
+/* Corner artwork is part of the static manuscript frame. It is visible
+ * immediately when the page mounts, before the reading-content entrances. */
 
 /* Typography leads the page. Text remains selectable and interactive while
  * the entrance plays; the established About heading/divider geometry survives. */
@@ -1534,7 +1501,6 @@
 /* Motion preference is authoritative for every About surface and subpage.
  * Explicit final states avoid hidden content on disabled animation. */
 @media (prefers-reduced-motion: reduce) {
-  .peridot-about-page-corner,
   .peridot-about-content .peridot-about-page-heading h1,
   .peridot-about-content .peridot-about-page-heading .peridot-about-lede,
   .peridot-about-content .peridot-about-page-heading .peridot-section-label,
