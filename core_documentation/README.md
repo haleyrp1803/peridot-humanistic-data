@@ -45,7 +45,7 @@ The dated notes and screenshots are retained because Peridot is an evolving rese
 
 This is Peridot's public-facing orientation and usage guide. It documents the researcher workflow, accepted input formats, basic local installation, limitations, screenshots, and attribution. It does not replace the [Maintainer's Guide](MAINTAINERS_GUIDE.md) (technical contracts), [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md) (development process), or [Changelog](CHANGELOG.md) (project history).
 
-**Last documented Git baseline:** `546fed0` (observed November 28, 2026; exact Git commit date not yet verified), confirmed by the researcher’s clean working-tree status and aligned `HEAD`, `origin/main`, and `origin/HEAD`. A documentation commit necessarily follows the baseline it can name, so the embedded reference is historical rather than a live HEAD indicator. See the [Changelog checkpoint](CHANGELOG.md#1-current-synchronized-checkpoint).
+**Last documented Git baseline:** `d305450` (Git committer date November 29, 2026), confirmed by the researcher’s successful push, clean working-tree status and local `main` synchronized with `origin/main`. A documentation commit necessarily follows the baseline it can name, so the embedded reference is historical rather than a live HEAD indicator. See the [Changelog checkpoint](CHANGELOG.md#1-current-synchronized-checkpoint).
 
 ## 1. Welcome to Peridot
 
@@ -234,6 +234,8 @@ The Visualizations header provides SVG and PNG export for map/network views and 
 **Voluntary support:** Peridot remains free and open source. The Support button in the persistent header opens a small panel with two optional external contribution routes: [GitHub Sponsors](https://github.com/sponsors/haleyrp1803) and [Ko-fi](https://ko-fi.com/peridot_humanistic_data). Each opens its hosted page in a new tab. Contributions do not change access to features or confer preferential treatment. Peridot does not process payments or send research data to the funding services. The links are enabled in the committed source as of November 25, 2026; deployment verification is separate.
 
 **About** is a first-class scholarly project section with local pages for **About Peridot**, **Creator**, **AI Disclosure**, **Open Source**, and **Feedback**. The public Feedback page supports questions, bug reports, issue reports, feature suggestions, and other feedback, with optional context and email fields; submission continues through the project’s Formspree integration. The feedback component retains its modal-capable implementation path for compatibility, but the normal public destination is the inline About subpage.
+
+**AI Disclosure:** Read *How AI was used in Peridot*, a reflective dialogue between Haley Price and ChatGPT dated November 28, 2026 (approximately 70 minutes). The article addresses how the project developed, intellectual contributions, care, ethics, and human collaborators. Its Contents and expandable Topical index allow readers to navigate by section or subject; marginal notes provide editorial context, citations and acknowledgments. The original assistant responses remain unchanged and Price reviewed and approved light edits to her own responses. AI was involved in developing Peridot; it is not the mechanism that interprets users' research data. The disclosure's local build and desktop presentation were accepted, but comprehensive screen-reader accessibility and deployed-site verification have not been established.
 
 **Tutorials:** The Tutorials destination now states that tutorials are coming soon; it does not present an operational guided-tutorial launch button. The previous experimental tutorial implementation is retained in source, not a currently offered user walkthrough.
 
@@ -790,13 +792,13 @@ The current Data entry screen uses four tabs—**Get Started / Sample Datasets /
 
 The repository contains a larger catalog of cartographic, parchment, manuscript, botanical, alchemical, and gemstone ornaments. These are optional visual resources, not active decorations on every page. The experimental later 44-label/frame collection was not accepted into the committed assets. Current image paths follow descriptive role-based filenames with directional corner suffixes and numbers, where needed, at the end of the filename. Asset provenance and redistribution review remain separate from Git synchronization.
 
-### About manuscript pages and laptop Data presentation (2026-10-30)
+### Historical About manuscript pages and laptop Data presentation (2026-10-30; AI Disclosure superseded November 29)
 
 The five **About** pages now resemble individual leaves of an illustrated manuscript. Decorative torn-paper corners reveal manuscript, alchemical, botanical, and celestial motifs; they are attached to the page edges rather than floating inside content blocks. The surrounding writing and appropriate form fields follow the irregular art with comfortable separation, and dividing rules avoid the illustrated areas. **About Peridot** uses an illuminated initial at upper left; **Creator** has upper-right alchemical imagery and a red four-corner frame surrounding the profile photograph; **AI Disclosure** uses a lower-left celestial corner; **Open Source** uses a lower-right botanical/pomegranate corner; **Feedback** uses alchemical corners at upper left and lower right. These illustrations are visual framing, not interactive features.
 
 The **Feedback** page retains its two-column reporting form and emphasizes a large, left-aligned **Send feedback** button. The message and contextual fields remain usable at narrower laptop widths and clear the decorative lower-right corner. Data's Sample Datasets layout has also been compressed vertically for laptop screens while preserving legible text and the persistent active-dataset/no-data status panel near the bottom, with a small bottom margin. This treatment was accepted and committed as `5e785ed`; the preceding documentation checkpoint is `7df38d0`.
 
-### About manuscript entrance animations (accepted 2026-11-05)
+### Historical About manuscript entrance animations (accepted 2026-11-05; AI Disclosure subsequently redesigned)
 
 All five About pages now reveal their titles and reading content in gentle, overlapping stages that match Peridot's editorial animation language. Page-specific illuminated-manuscript corners arrive last, and Feedback's two corners appear together after the form's sections have entered in readable groups. The parchment and About navigation remain steady; the animation is decorative, does not interrupt navigation or form submission, and respects reduced-motion preferences. The user accepted the final sequence, committed as `71833b3`.
 

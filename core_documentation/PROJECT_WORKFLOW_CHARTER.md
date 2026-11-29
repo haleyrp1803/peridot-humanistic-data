@@ -67,9 +67,9 @@ This Charter owns mandatory process rules, source-of-truth continuity, delivery/
 Current synchronized checkpoint:
 
 ```text
-546fed0 — Standardize Git date reporting and documentation baseline conventions
-Branch: main (observed 2026-11-28; Git commit date not yet verified)
-Status: User-supplied Git status and log confirm HEAD, origin/main, and origin/HEAD aligned; working tree clean.
+d305450 — Replace AI disclosure with annotated reflective dialogue and scholarly reading interface
+Branch: main (Git committer date 2026-11-29)
+Status: User-supplied push, git status and dated log confirm local main synchronized with origin/main; working tree clean.
 ```
 
 For detailed milestone interpretation and full commit history, see [CHANGELOG.md](CHANGELOG.md). The exact Git date and self-referential documentation-baseline policy is governed by the [Core Documentation Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#111a-exact-git-dates-and-documentation-commit-baseline-lag-current-rule-2026-11-27); this embedded checkpoint is not a claim about future documentation commits.
@@ -1108,6 +1108,17 @@ Preserve worker/fallback/reduced-motion behavior, the exact Forest Study design,
 - Tutorials is now a first-class navigation destination, but substantive tutorial revision remains deferred; do not restore the old floating invitation.
 - About is the scholarly project-information destination and contains About Peridot, Creator, AI Disclosure, Open Source, and Feedback.
 - MapLibre migrated-overlay work is archived. Active `main` continues the D3/SVG path.
+
+#### AI Disclosure editorial and publication governance (2026-11-29)
+
+**Status:** Current — accepted at `d305450`. **Related authority:** [Disclosure contract](MAINTAINERS_GUIDE.md#contract-ai-disclosure); [historical milestone](CHANGELOG.md#milestone-ai-disclosure-20261129).
+
+- **Decision:** Publish the reflective dialogue itself, with transparent speaker attribution and editorial annotations, rather than a generated replacement account or the complete production conversation.
+- **Context:** The disclosure evolved from a proposed revision of separate accounts into a genuine reciprocal interview, including disagreements and corrections about authorship, labor, care and the provenance of ideas.
+- **Chosen approach:** Preserve ChatGPT's original responses; Price's light spelling, grammar, punctuation and proper-name edits require her direct item-by-item review and approval. Distinguish editorial navigation, emphasis, notes and citations from spoken text. Keep uncertainty visible when earlier factual claims cannot be verified. Preserve the preparatory and editorial record separately in conversation history and backups as agreed.
+- **Rejected alternative:** Publishing all preparatory/editorial discussion, repeated concluding extracts at the beginning, or retrospectively smoothing the exchange to remove errors and disagreement.
+- **Reason:** Provide a legible scholarly publication without obscuring the actual collaboration or burdening readers with the entire production record. The human creator retains responsibility; disclosure does not constitute independent certification or settle wider AI ethical questions.
+- **Maintenance consequence:** Do not rewrite speaker text, restore removed supplementary material or silently revise citation/credit without appropriate review and authorization. Keep current design/technical details in the Guide and milestone evidence in the Changelog. Backup completeness and accessibility are separate verification questions.
 
 #### Voluntary support without financial access conditions (2026-11-25)
 
