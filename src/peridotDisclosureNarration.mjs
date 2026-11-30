@@ -19,6 +19,11 @@ export function buildDisclosureNarration(transcript, includeNotes = false) {
       passages.push({text: 'Returning to dialogue.', id: `${id}-return`, optionalNote: true});
     }
   };
+  // Front matter is authored separately from the original interview. Its
+  // passages use Price's voice and stable DOM IDs without inserting a turn.
+  (transcript.introduction ?? []).forEach((text, index) => {
+    add(text, `ai-introduction-${index}`, 'Price');
+  });
   for (const turn of transcript.turns) {
     add(`${turn.speaker}.`, `ai-${turn.id}-speaker`, turn.speaker);
     turn.blocks.forEach((block, index) => {

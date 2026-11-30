@@ -6,6 +6,14 @@ import transcript from './peridotAIDisclosureTranscript.json';
 import PeridotDisclosureNarration from './PeridotDisclosureNarration.jsx';
 import dividerAsset from '../assets/AI_Disclosure_Divider.png';
 
+// Price's separately authored introduction (2026-11-30), reproduced verbatim.
+// This is editorial front matter, not a turn in the November 28 interview.
+const DISCLOSURE_INTRODUCTION = [
+  "The following interview is a discussion between me (Haley Price) and ChatGPT reflecting on the process of developing Peridot together. I feel strongly that I should be upfront that I used an LLM to make Peridot, and that the lines quickly blurred from “using” the AI to “collaborating with” the AI in a way that is profoundly different from my other scholarly work. Intentionally so.",
+  "In the following discussion, I ask us to consider what that collaboration looks like in practice. Where did my work on Peridot end and ChatGPT’s begin, and why has that question become so difficult to answer? How does scholarly ownership of Peridot, and responsibility for it, work if it was only partially human-made? Where do human interlocutors fit into my own experience making the tool? I raise the issue of care work as integral to Peridot; what does that mean for the project, the humans involved in it (or absent from it), and the scholars I hope will benefit from using Peridot in their own work?"
+];
+const narrationTranscript = { ...transcript, introduction: DISCLOSURE_INTRODUCTION };
+
 const COLORS = {
   text: '#29443a',
   muted: 'rgba(41, 68, 58, 0.78)',
@@ -407,7 +415,7 @@ const DISCLOSURE_THEMES = [
     "minutes": 4
   }
 ];
-const DISCLOSURE_CONTENTS = DISCLOSURE_THEMES;
+const DISCLOSURE_CONTENTS = [{ id: 'ai-introduction', label: 'Introduction' }, ...DISCLOSURE_THEMES];
 
 function ContentsLinks({ activeId }) {
   return (
@@ -749,7 +757,7 @@ function DisclosureNavigation() {
       <FindingAidPanel title="Topical index" initiallyOpen={false}>
         <TopicalIndex />
       </FindingAidPanel>
-      <PeridotDisclosureNarration transcript={transcript} />
+      <PeridotDisclosureNarration transcript={narrationTranscript} />
     </nav>
   );
 }
@@ -762,7 +770,7 @@ function useMarginaliaLayout(rootRef) {
     if (!root) return;
     const items = [...root.querySelectorAll('.peridot-ai-theme-heading, .peridot-ai-margin-notes')];
     const firstHeading = root.querySelector('#ai-theme-origins .peridot-ai-theme-heading');
-    const date = root.querySelector('.peridot-ai-article-date');
+    const firstSpeaker = root.querySelector('#ai-t09-speaker');
     const tail = root.querySelector('.peridot-ai-margin-tail');
     const notes = items.filter(item => item.classList.contains('peridot-ai-margin-notes')).map(item => ({
       item,
@@ -777,10 +785,10 @@ function useMarginaliaLayout(rootRef) {
       notes.forEach(({ item }) => item.style.removeProperty('top'));
       if (tail) tail.style.height = '0px';
       if (!items.length || getComputedStyle(items[0]).position !== 'absolute') return;
-      // Align the first marginal rule with the publication date without
-      // moving its in-flow navigation anchor or the central dialogue.
-      if (firstHeading && date) {
-        const offset = date.getBoundingClientRect().top - firstHeading.getBoundingClientRect().top;
+      // Align the first marginal rule with the beginning of the interview,
+      // not the separately authored introduction above it.
+      if (firstHeading && firstSpeaker) {
+        const offset = firstSpeaker.getBoundingClientRect().top - firstHeading.getBoundingClientRect().top;
         firstHeading.style.top = `${offset}px`;
       }
       // Use the rendered superscript, not the beginning of its paragraph.
@@ -805,7 +813,7 @@ function useMarginaliaLayout(rootRef) {
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const observer = new ResizeObserver(schedule);
     observer.observe(root);
-    if (date) observer.observe(date);
+    if (firstSpeaker) observer.observe(firstSpeaker);
     items.forEach(item => observer.observe(item));
     notes.forEach(({ paragraph }) => { if (paragraph) observer.observe(paragraph); });
     document.fonts?.addEventListener?.('loadingdone', schedule);
@@ -844,6 +852,8 @@ function useDisclosureEntrance(rootRef, readingRef) {
       '.peridot-ai-navigation > .peridot-ai-finding-panel',
       '.peridot-ai-reading-column > header > h1',
       '.peridot-ai-article-date',
+      '.peridot-ai-introduction > h2',
+      '.peridot-ai-introduction > p',
       '.peridot-ai-theme-heading',
       '.peridot-ai-direct-dialogue article > h3:not(.peridot-ai-theme-heading)',
       '.peridot-ai-direct-dialogue article > p',
@@ -915,6 +925,15 @@ export function PeridotAIDisclosure() {
         <h1>How AI was used in Peridot</h1>
         <p className="peridot-ai-article-date">November 28, 2026 · Approximately 70 min read</p>
       </header>
+
+      <div id="ai-introduction" tabIndex={-1} role="region" aria-labelledby="ai-introduction-heading"
+        className="peridot-ai-introduction" style={{ margin: '1.5rem 0 2rem', scrollMarginTop: '.75rem' }}>
+        <h2 id="ai-introduction-heading" style={styles.headingParagraph}>Introduction</h2>
+        {DISCLOSURE_INTRODUCTION.map((text, index) => (
+          <p key={index} id={`ai-introduction-${index}`} tabIndex={-1} style={styles.paragraph}>{text}</p>
+        ))}
+      </div>
+      <Divider />
 
       <section aria-label="A reflective dialogue" className="peridot-ai-direct-dialogue">
         <TranscriptPart />

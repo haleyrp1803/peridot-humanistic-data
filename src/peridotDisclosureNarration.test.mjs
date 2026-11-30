@@ -232,3 +232,15 @@ test('rapid transport commands retire previous utterances and keep one current s
   const before=states.at(-1); next.onend(); next.onerror({error:'late'}); spoken[0].onend();
   assert.equal(states.at(-1),before); assert.equal(spoken.length,3); assert.equal(spoken.at(-1).text,'first');
 });
+
+
+test('separate authorial introduction precedes the unchanged interview in both narration modes', () => {
+  const introduction = ['First introduction paragraph.', 'Second introduction paragraph.'];
+  for (const includeNotes of [false, true]) {
+    const original = buildDisclosureNarration(transcript, includeNotes);
+    const result = buildDisclosureNarration({ ...transcript, introduction }, includeNotes);
+    assert.deepEqual(result.slice(0, 2), introduction.map((text, index) => ({ text, id: `ai-introduction-${index}`, speaker: 'Price' })));
+    assert.deepEqual(result.slice(2), original);
+    assert.equal(new Set(result.map(p => p.id)).size, result.length);
+  }
+});
