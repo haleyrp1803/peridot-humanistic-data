@@ -554,3 +554,10 @@
     transform: translateY(var(--ai-margin-shift, 0px));
   }
 }
+
+/* The introduction already has an in-flow heading. Show its additional
+ * section label only when the existing marginal rail is available. */
+.peridot-ai-introduction > .peridot-ai-theme-anchor { display: none; }
+@container peridot-ai-disclosure (min-width: 73rem) {
+  .peridot-ai-introduction > .peridot-ai-theme-anchor { display: flow-root; }
+}

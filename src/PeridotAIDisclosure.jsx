@@ -318,10 +318,11 @@ function Divider() {
   );
 }
 
-function ThemeHeading({ theme }) {
-  const numeral = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][DISCLOSURE_THEMES.indexOf(theme)];
+function ThemeHeading({ theme, marginalOnly = false }) {
+  const numeral = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][DISCLOSURE_CONTENTS.findIndex(item => item.id === theme.id)];
   return (
-    <div id={theme.id} tabIndex={-1} className="peridot-ai-theme-anchor">
+    <div id={marginalOnly ? undefined : theme.id} tabIndex={marginalOnly ? undefined : -1}
+      aria-hidden={marginalOnly ? true : undefined} className="peridot-ai-theme-anchor">
       <h3 className="peridot-ai-theme-heading">
         <span className="peridot-ai-theme-number" aria-hidden="true">Section {numeral}</span>
         {theme.label}
@@ -785,8 +786,8 @@ function useMarginaliaLayout(rootRef) {
       notes.forEach(({ item }) => item.style.removeProperty('top'));
       if (tail) tail.style.height = '0px';
       if (!items.length || getComputedStyle(items[0]).position !== 'absolute') return;
-      // Align the first marginal rule with the beginning of the interview,
-      // not the separately authored introduction above it.
+      // Align the interview’s opening marginal rule (Section II) with its
+      // speaker label. Section I uses the introduction’s own in-flow anchor.
       if (firstHeading && firstSpeaker) {
         const offset = firstSpeaker.getBoundingClientRect().top - firstHeading.getBoundingClientRect().top;
         firstHeading.style.top = `${offset}px`;
@@ -928,6 +929,9 @@ export function PeridotAIDisclosure() {
 
       <div id="ai-introduction" tabIndex={-1} role="region" aria-labelledby="ai-introduction-heading"
         className="peridot-ai-introduction" style={{ margin: '1.5rem 0 2rem', scrollMarginTop: '.75rem' }}>
+        {/* The introduction retains its single in-flow heading. The desktop
+            marginal label shares the section numbering without a second target. */}
+        <ThemeHeading theme={DISCLOSURE_CONTENTS[0]} marginalOnly />
         <h2 id="ai-introduction-heading" style={styles.headingParagraph}>Introduction</h2>
         {DISCLOSURE_INTRODUCTION.map((text, index) => (
           <p key={index} id={`ai-introduction-${index}`} tabIndex={-1} style={styles.paragraph}>{text}</p>
