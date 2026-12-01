@@ -31,11 +31,15 @@ const REPOSITORY_MAINTAINERS_GUIDE_URL = `${PERIDOT_REPOSITORY_URL}/blob/main/co
 const REPOSITORY_WORKFLOW_CHARTER_URL = `${PERIDOT_REPOSITORY_URL}/blob/main/core_documentation/PROJECT_WORKFLOW_CHARTER.md`;
 const REPOSITORY_CHANGELOG_URL = `${PERIDOT_REPOSITORY_URL}/blob/main/core_documentation/CHANGELOG.md`;
 
+// Temporary publication switch: retain the disclosure source and restore
+// its About destination by changing this value to true.
+const SHOW_AI_DISCLOSURE = false;
+
 const ABOUT_MODES = [
   { id: 'overview', label: 'About Peridot' },
   { id: 'acknowledgments', label: 'Acknowledgments' },
   { id: 'creator', label: 'Creator' },
-  { id: 'ai', label: 'AI Disclosure' },
+  ...(SHOW_AI_DISCLOSURE ? [{ id: 'ai', label: 'AI Disclosure' }] : []),
   { id: 'source', label: 'Open Source' },
   { id: 'feedback', label: 'Feedback' },
 ];
@@ -739,7 +743,8 @@ function AboutPageCorners({ mode }) {
 }
 
 export function PeridotLearnMoreWorkspace() {
-  const [activeMode, setActiveMode] = useState('overview');
+  const [selectedMode, setActiveMode] = useState('overview');
+  const activeMode = !SHOW_AI_DISCLOSURE && selectedMode === 'ai' ? 'overview' : selectedMode;
   const contentRef = useRef(null);
 
   // Each About destination is a distinct reading page; do not inherit the prior
@@ -774,7 +779,7 @@ export function PeridotLearnMoreWorkspace() {
             {activeMode === 'overview' ? <AboutOverview /> : null}
             {activeMode === 'acknowledgments' ? <AboutAcknowledgments /> : null}
             {activeMode === 'creator' ? <AboutCreator /> : null}
-            {activeMode === 'ai' ? <PeridotAIDisclosure /> : null}
+            {SHOW_AI_DISCLOSURE && activeMode === 'ai' ? <PeridotAIDisclosure /> : null}
             {activeMode === 'source' ? <AboutOpenSource /> : null}
             {activeMode === 'feedback' ? <AboutFeedback /> : null}
           </div>
