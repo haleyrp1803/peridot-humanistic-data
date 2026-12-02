@@ -430,6 +430,7 @@ export function PeridotTimelineII({
   const [center,setCenter] = useState(() => initialChronologySession?.center ?? null);
   const [showPoints,setShowPoints] = useState(() => initialChronologySession?.showPoints ?? true);
   const [showPeriods,setShowPeriods] = useState(() => initialChronologySession?.showPeriods ?? true);
+  const [hideUncategorized,setHideUncategorized] = useState(() => initialChronologySession?.hideUncategorized ?? false);
   const [showRelationships,setShowRelationships] = useState(() => initialChronologySession?.showRelationships ?? true);
   // Category choices are researcher-selected presentation, not Evidence edits.
   // The dataset-keyed parent session saves them across public page navigation.
@@ -482,12 +483,12 @@ export function PeridotTimelineII({
   const mountedDatasetRevisionRef = useRef(datasetSessionKey);
   const savedSessionRef = useRef(null);
   savedSessionRef.current = {
-    direction, laneMode, requestedVisibleDays, center, showPoints, showPeriods,
+    direction, laneMode, requestedVisibleDays, center, showPoints, showPeriods, hideUncategorized,
     showRelationships, categoryConfiguration, playhead, playbackSpeed, playbackMode, playbackStarted,
   };
   useEffect(() => {
     sessionChangeRef.current?.(savedSessionRef.current, mountedDatasetRevisionRef.current);
-  }, [direction, laneMode, requestedVisibleDays, center, showPoints, showPeriods,
+  }, [direction, laneMode, requestedVisibleDays, center, showPoints, showPeriods, hideUncategorized,
       showRelationships, categoryConfiguration, playhead, playbackSpeed, playbackMode, playbackStarted]);
   // Also flush the last committed state when the visualization unmounts.
   useEffect(() => () => sessionChangeRef.current?.(savedSessionRef.current, mountedDatasetRevisionRef.current), []);
@@ -504,7 +505,7 @@ export function PeridotTimelineII({
   // the horizontal/vertical chronology boundaries or a saved viewport.
   const domainAll = useMemo(() => eventRows(domainEvents), [domainEvents]);
   // Use the complete dataset inventory: Search narrowing never drops a field
-  // or a category choice from the editor. No category choice filters events.
+  // or a category choice from the editor, even when uncategorized marks are hidden.
   const categoryFields = useMemo(() => [
     ...buildPeridotTimelineCategoryFields(domainEvents),
     ...buildPeridotGeneralizedCategoryFields(domainEvents),
@@ -514,7 +515,8 @@ export function PeridotTimelineII({
     [categoryConfiguration, categoryFields]);
   // Pass 3: project selected, exact Evidence identities onto displayed events.
   // Search, playback, packing and dataset bounds remain independently owned;
-  // category selection changes visual encoding only and never hides a mark.
+  // category selection defines visual encoding; the separate visibility option
+  // can then exclude events without any active category membership.
   const useCategoryEditorEvents = useMemo(()=>projectPeridotGeneralizedCategoryEvents(
     domainEvents, categoryFields, activeCategoryConfiguration),
     [domainEvents, categoryFields, activeCategoryConfiguration]);
@@ -524,7 +526,12 @@ export function PeridotTimelineII({
     [categorizedEvents,categoryFields,activeCategoryConfiguration]);
   const categoriesById = useMemo(()=>new Map(resolvedCategories.categories.map(category=>[category.id,category])),[resolvedCategories]);
   const eventCategoriesById = useMemo(()=>new Map(resolvedCategories.eventCategories.map(entry=>[entry.eventId,entry])),[resolvedCategories]);
-  const filtered = useMemo(()=>all.filter(item=>item.period?showPeriods:showPoints),[all,showPoints,showPeriods]);
+  // Membership, not starred priority, determines whether a mark is categorized.
+  // Keep the dataset domain and full category-editor inventory unfiltered.
+  const categoryVisible = useMemo(() => hideUncategorized
+    ? all.filter(item => eventCategoriesById.get(item.event.id)?.uncategorized === false)
+    : all, [all, hideUncategorized, eventCategoriesById]);
+  const filtered = useMemo(()=>categoryVisible.filter(item=>item.period?showPeriods:showPoints),[categoryVisible,showPoints,showPeriods]);
   const timelineConnections = useMemo(() => {
     const t0 = TIMELINE_II_PROFILE_ENABLED ? performance.now() : 0;
     const result = buildPeridotTimelineConnections(events, relationshipRows);
@@ -672,11 +679,18 @@ export function PeridotTimelineII({
   const packed = inWindow.map((item,index)=>({
     ...item,lane:lanes[index],plotStart:footprintItems[index].start,plotFinish:footprintItems[index].finish,
   }));
-  const selected = all.find(item=>item.event.id === (selectedEventId || localSelected));
-  const hovered = all.find(item=>item.event.id === hoveredId);
+  const selected = categoryVisible.find(item=>item.event.id === (selectedEventId || localSelected));
+  const hovered = categoryVisible.find(item=>item.event.id === hoveredId);
+  // Hidden marks must not leave a hover dossier or a stale hover guide.
+  useEffect(() => {
+    if (hideUncategorized && hoveredId && !hovered) {
+      setHoveredId('');
+      setHoverPosition(null);
+    }
+  }, [hideUncategorized, hoveredId, hovered]);
   // One temporary reading aid at a time. A hover/focus takes precedence over
   // selection, and playback-hidden events must not leave phantom guide lines.
-  const guideItem = packed.find(item => item.event.id === (hoveredId || (selectedEventId || localSelected)));
+  const guideItem = packed.find(item => item.event.id === (hovered?.event.id || selected?.event.id));
   const ticksStartedAt = TIMELINE_II_PROFILE_ENABLED ? performance.now() : 0;
   const ticks = rulerTicks(lower,upper,length,!horizontal);
   timelineIIPerf.record('detailed grid', performance.now()-ticksStartedAt, {tickCount:ticks.length,zoomDays:visibleDays});
@@ -694,7 +708,7 @@ export function PeridotTimelineII({
     revealInitialIdsRef.current = new Set(playbackItems.map(item => String(item.event.id)));
   }
 
-  const activeConnectionEventId = hoveredId || (selectedEventId || localSelected);
+  const activeConnectionEventId = hovered?.event.id || selected?.event.id || '';
   // Overview positions always use the full dataset domain; detailed ticks
   // continue to use the current visible chronology.
   const overviewSpan = Math.max(1, paddedMax - paddedMin);
@@ -1009,6 +1023,7 @@ export function PeridotTimelineII({
       <div className="flex items-center gap-2"><button type="button" aria-label="Zoom out" disabled={visibleDays >= maximumVisibleDays} onClick={()=>zoomBy(2)} className="rounded border border-[#b4a087] px-2 py-1 disabled:opacity-40">−</button><span className="min-w-[72px] text-center">{spanCaption(visibleDays)}</span><button type="button" aria-label="Zoom in" disabled={visibleDays <= MIN_DAYS} onClick={()=>zoomBy(0.5)} className="rounded border border-[#b4a087] px-2 py-1 disabled:opacity-40">+</button></div>
       <label className="flex items-center gap-1"><input type="checkbox" checked={showPoints} onChange={e=>{stopEntranceOnNavigation();setShowPoints(e.target.checked);}}/>Dates</label>
       <label className="flex items-center gap-1"><input type="checkbox" checked={showPeriods} onChange={e=>{stopEntranceOnNavigation();setShowPeriods(e.target.checked);}}/>Periods</label>
+      <label className="flex items-center gap-1 whitespace-nowrap"><input type="checkbox" checked={hideUncategorized} onChange={e=>{stopEntranceOnNavigation();setHideUncategorized(e.target.checked);}}/>Hide uncategorized events</label>
       {timelineConnections.length ? <label className="flex items-center gap-1"><input type="checkbox" checked={showRelationships} onChange={e=>{stopEntranceOnNavigation();setShowRelationships(e.target.checked);}}/>Relationships</label> : null}
       {/* Display preference changes visual annotations only. Category membership,
           Search scope, event positions and chronology remain unchanged. */}
