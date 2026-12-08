@@ -28,6 +28,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { MAP_CLUSTERING_DEFAULTS, MAP_CLUSTERING_DISTANCE_RANGE, normalizeMapClustering } from './peridotMapClustering.mjs';
 import { GRAPH_APPEARANCE_DEFAULTS, GRAPH_APPEARANCE_GROUPS, normalizeGraphAppearance } from './peridotGraphAppearance.mjs';
 
 import { PeridotChartsIIFoundation } from './PeridotChartsIIFoundation.jsx';
@@ -181,6 +182,7 @@ function GeographicMapSettingsPanel({ controls }) {
   const [geographicAnchorsOpen, setGeographicAnchorsOpen] = useState(false);
   const [relationshipLinesOpen, setRelationshipLinesOpen] = useState(false);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const [clusteringOpen, setClusteringOpen] = useState(false);
 
   const safeControls = controls || {};
 
@@ -242,7 +244,9 @@ function GeographicMapSettingsPanel({ controls }) {
   const semanticDirty = JSON.stringify(normalizeComparableSettings(draftSettings)) !== JSON.stringify(normalizeComparableSettings(appliedSettings));
   const appearanceDraft = normalizeGraphAppearance(safeControls.appearanceDraft);
   const appearanceDirty = JSON.stringify(appearanceDraft) !== JSON.stringify(normalizeGraphAppearance(safeControls.appearance));
-  const isDirty = semanticDirty || appearanceDirty;
+  const clusteringDraft = normalizeMapClustering(safeControls.clusteringDraft);
+  const clusteringDirty = JSON.stringify(clusteringDraft) !== JSON.stringify(normalizeMapClustering(safeControls.clustering));
+  const isDirty = semanticDirty || appearanceDirty || clusteringDirty;
 
   const updateDraft = (updates) => {
     setDraftSettings((current) => ({ ...current, ...updates }));
@@ -258,9 +262,11 @@ function GeographicMapSettingsPanel({ controls }) {
   const resetDraft = () => {
     setDraftSettings(defaultSettings);
     safeControls.onAppearancePreview?.(GRAPH_APPEARANCE_DEFAULTS);
+    safeControls.onClusteringPreview?.(MAP_CLUSTERING_DEFAULTS);
   };
   const applyDraft = () => {
     if (appearanceDirty) safeControls.onAppearanceApply?.();
+    if (clusteringDirty) safeControls.onClusteringApply?.();
     if (semanticDirty) safeControls.onApply?.({
       selectedRoles: Array.from(new Set(draftSettings.selectedRoles || [])),
       includeMostFrequent: Boolean(draftSettings.includeMostFrequent),
@@ -286,6 +292,7 @@ function GeographicMapSettingsPanel({ controls }) {
             setGeographicAnchorsOpen(false);
             setRelationshipLinesOpen(false);
             setAppearanceOpen(false);
+            setClusteringOpen(false);
           }
           setIsOpen(!isOpen);
         }}
@@ -313,7 +320,7 @@ function GeographicMapSettingsPanel({ controls }) {
                 Map settings
               </h3>
               <p className="mt-0.5 text-[9px] leading-[1.35] text-[var(--peridot-color-hex-6f6554)]">
-                Appearance previews live. Apply commits all changes.
+                Appearance and clustering preview live. Apply commits all changes.
               </p>
             </div>
             <button
@@ -525,6 +532,30 @@ function GeographicMapSettingsPanel({ controls }) {
               ) : null}
             </section>
             ) : null}
+
+            <section className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
+              <button type="button" onClick={() => setClusteringOpen(value => !value)}
+                className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-0.5 text-left focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
+                aria-expanded={clusteringOpen}>
+                <span className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">Clustering</span>
+                <span aria-hidden="true" className="text-sm text-[var(--peridot-color-hex-6f6554)]">{clusteringOpen ? '⌃' : '⌄'}</span>
+              </button>
+              <p className="px-1 text-[10px] text-[var(--peridot-color-hex-6f6554)]">Group nearby geographic points.</p>
+              {clusteringOpen ? (
+                <div className="mt-1.5 rounded-lg border border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
+                  <label className="flex items-center gap-2 text-[13px] font-semibold">
+                    <input type="checkbox" checked={clusteringDraft.enabled} onChange={event => safeControls.onClusteringPreview?.({ ...clusteringDraft, enabled: event.target.checked })} />
+                    <span>Cluster nearby nodes</span>
+                  </label>
+                  <label className="mt-2 block text-[12px]">
+                    <span className="flex justify-between gap-2"><span>Clustering distance</span><span className="tabular-nums">{clusteringDraft.distance} px</span></span>
+                    <input type="range" className="block w-full accent-[#345B46] disabled:opacity-40" aria-label="Clustering distance" {...MAP_CLUSTERING_DISTANCE_RANGE} disabled={!clusteringDraft.enabled} value={clusteringDraft.distance} onChange={event => safeControls.onClusteringPreview?.({ ...clusteringDraft, distance: Number(event.target.value) })} />
+                  </label>
+                  <p className="mt-2 text-[10px] leading-snug text-[var(--peridot-color-hex-6f6554)]">Higher distances group more nearby points. This changes cluster membership, not symbol size or geographic positions. Coincident points may overlap when clustering is off.</p>
+                  <button type="button" className="mt-2 rounded-full border px-2 py-1 text-[10px]" onClick={() => safeControls.onClusteringPreview?.(MAP_CLUSTERING_DEFAULTS)}>Reset clustering</button>
+                </div>
+              ) : null}
+            </section>
 
             <section className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
               <button

@@ -133,7 +133,11 @@ function calculateVolumeClusterRadius(cluster, maxClusterDegree, clusterSingular
   return minRadius + contrastedScore * (maxRadius - minRadius);
 }
 
-export function buildClusteredNodes(nodes, thresholdPx, clusterSingularLabel, clusterPluralLabel) {
+export function buildClusteredNodes(nodes, thresholdPx, clusterSingularLabel, clusterPluralLabel, enabled = true) {
+  if (!enabled) {
+    // Even exactly coincident nodes must remain individual when clustering is off.
+    return nodes.map(node => ({ ...node, clusterSize: 1, isCluster: false, memberLabels: [node.label] }));
+  }
   const clusters = [];
 
   nodes.forEach((node) => {

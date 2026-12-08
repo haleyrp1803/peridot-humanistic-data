@@ -20,6 +20,7 @@
 // Core React hooks used throughout the app.
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './PeridotEvidenceWorkspace.css';
+import { MAP_CLUSTERING_DEFAULTS, normalizeMapClustering, mapClusteringTuning } from './peridotMapClustering.mjs';
 import { GRAPH_APPEARANCE_DEFAULTS, graphAppearanceTuning, graphScreenRadius, normalizeGraphAppearance } from './peridotGraphAppearance.mjs';
 import { getPeridotResearchTrailLabel } from './peridotResearchTrailLabels.mjs';
 import { geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo';
@@ -2801,12 +2802,12 @@ function SvgMap({
 
   const clusteredNodes = useMemo(() => {
     const began = performance.now();
-    const result = renderResearchNodesForDiagnostic ? buildClusteredNodes(nodes, clusterThresholdPx, clusterSingularLabel, clusterPluralLabel) : [];
+    const result = renderResearchNodesForDiagnostic ? buildClusteredNodes(nodes, clusterThresholdPx, clusterSingularLabel, clusterPluralLabel, tuning.clusteringEnabled !== false) : [];
     const stats = perfMetricsRef.current;
     stats.clusterMs += performance.now() - began;
     stats.clusterCount += 1;
     return result;
-  }, [renderResearchNodesForDiagnostic, nodes, clusterThresholdPx, clusterPluralLabel, clusterSingularLabel]);
+  }, [renderResearchNodesForDiagnostic, nodes, clusterThresholdPx, clusterPluralLabel, clusterSingularLabel, tuning.clusteringEnabled]);
 
   const screenNodes = useMemo(() => {
     const began = performance.now();
@@ -4620,9 +4621,14 @@ export default function EuropeNetworkMapApp() {
   // App owns both values so navigation does not lose an unapplied preview.
   const [mapAppearance, setMapAppearance] = useState(GRAPH_APPEARANCE_DEFAULTS);
   const [mapAppearanceDraft, setMapAppearanceDraft] = useState(GRAPH_APPEARANCE_DEFAULTS);
-  const zoomTuning = useMemo(() => graphAppearanceTuning(
+  const [mapClustering, setMapClustering] = useState(MAP_CLUSTERING_DEFAULTS);
+  const [mapClusteringDraft, setMapClusteringDraft] = useState(MAP_CLUSTERING_DEFAULTS);
+  const zoomTuning = useMemo(() => ({
+    ...graphAppearanceTuning(
     visualizationsWorkspacePanel === 'geographic-map' ? mapAppearanceDraft : GRAPH_APPEARANCE_DEFAULTS
-  ), [visualizationsWorkspacePanel, mapAppearanceDraft]);
+  ),
+    ...(visualizationsWorkspacePanel === 'geographic-map' ? mapClusteringTuning(mapClusteringDraft) : {}),
+  }), [visualizationsWorkspacePanel, mapAppearanceDraft, mapClusteringDraft]);
   const [themeTuning, setThemeTuning] = useState(THEME_DEFAULTS);
   const [themePresetKey, setThemePresetKey] = useState('peridot');
 
@@ -4733,6 +4739,8 @@ export default function EuropeNetworkMapApp() {
   useEffect(() => {
     setMapAppearance(GRAPH_APPEARANCE_DEFAULTS);
     setMapAppearanceDraft(GRAPH_APPEARANCE_DEFAULTS);
+    setMapClustering(MAP_CLUSTERING_DEFAULTS);
+    setMapClusteringDraft(MAP_CLUSTERING_DEFAULTS);
     setGeographicAnchorSettings({ selectedRoles: [], includeMostFrequent: true });
     setGeographicRelationshipLineSettings({
       lineAnchorRule: 'event-location',
@@ -7337,6 +7345,20 @@ export default function EuropeNetworkMapApp() {
       defaultShowPlaceLabels: true,
       defaultShowEntityLabels: false,
       hasEntityGeography: Boolean(availabilityGeographicEntityNetworkSemantics.locations.length || availabilityGeographicEntityNetworkSemantics.relationships.length),
+      clustering: mapClustering,
+      clusteringDraft: mapClusteringDraft,
+      onClusteringPreview: (next) => {
+        const normalized = normalizeMapClustering(next);
+        if (JSON.stringify(normalized) === JSON.stringify(mapClusteringDraft)) return;
+        setMapClusteringDraft(normalized);
+        // Cluster identities are centroid-seed based; a reused ID may have new members.
+        // Clear obsolete cluster marks instead of highlighting a different evidence set.
+        if (selectedSelection?.kind === 'cluster') clearSelection();
+        setHoveredNodeId('');
+        setHoveredEdgeId('');
+        setHoverCard(null);
+      },
+      onClusteringApply: () => setMapClustering(mapClusteringDraft),
       appearance: mapAppearance,
       appearanceDraft: mapAppearanceDraft,
       onAppearancePreview: (next) => setMapAppearanceDraft(normalizeGraphAppearance(next)),
