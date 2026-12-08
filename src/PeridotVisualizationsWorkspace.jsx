@@ -175,6 +175,9 @@ function FloatingVisualizationMenu({
 
 function GeographicMapSettingsPanel({ controls }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [basemapOpen, setBasemapOpen] = useState(false);
+  const [nodeLabelsOpen, setNodeLabelsOpen] = useState(false);
+  const [geographicAnchorsOpen, setGeographicAnchorsOpen] = useState(false);
   const [relationshipLinesOpen, setRelationshipLinesOpen] = useState(false);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
 
@@ -262,12 +265,22 @@ function GeographicMapSettingsPanel({ controls }) {
   if (!controls) return null;
 
   return (
-    <div className="pointer-events-auto absolute right-3 top-3 z-[120] flex flex-col items-end gap-1.5">
+    <div className="pointer-events-none absolute bottom-3 right-3 top-3 z-[120] flex min-h-0 w-72 flex-col items-end gap-1.5"
+      style={{ maxWidth: 'calc(100% - 1.5rem)' }}>
       <button
         type="button"
-        onClick={() => setIsOpen((value) => !value)}
+        onClick={() => {
+          if (!isOpen) {
+            setBasemapOpen(false);
+            setNodeLabelsOpen(false);
+            setGeographicAnchorsOpen(false);
+            setRelationshipLinesOpen(false);
+            setAppearanceOpen(false);
+          }
+          setIsOpen(!isOpen);
+        }}
         className={[
-          'inline-flex h-9 items-center gap-2 rounded-full border px-4 text-[11px] font-extrabold tracking-[0.04em] shadow-[0_9px_22px_rgba(0,0,0,0.22)] backdrop-blur-sm transition focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]',
+          'pointer-events-auto inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-4 text-[11px] font-extrabold tracking-[0.04em] shadow-[0_9px_22px_rgba(0,0,0,0.22)] backdrop-blur-sm transition focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]',
           isOpen
             ? 'border-[var(--peridot-role-ornament-line)] bg-[var(--peridot-color-hex-102c20)] text-[var(--peridot-color-hex-fff8e8)]'
             : 'border-[var(--peridot-role-ornament-line-muted)] bg-[var(--peridot-color-hex-102c20)] text-[var(--peridot-color-hex-fff8e8)] hover:border-[var(--peridot-role-ornament-line)] hover:text-[var(--peridot-role-ornament-sparkle)]',
@@ -282,9 +295,9 @@ function GeographicMapSettingsPanel({ controls }) {
       {isOpen ? (
         <div
           id="peridot-people-map-settings-panel"
-          className="max-h-[min(27rem,calc(100vh-12rem))] w-[min(18rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-[var(--peridot-color-hex-bfa46d)] bg-[var(--peridot-color-hex-fffaf0)] p-2.5 text-[var(--peridot-color-hex-203429)] shadow-[0_16px_38px_rgba(0,0,0,0.3)]"
+          className="pointer-events-auto flex min-h-0 w-full flex-col overflow-hidden rounded-2xl border border-[var(--peridot-color-hex-bfa46d)] bg-[var(--peridot-color-hex-fffaf0)] p-2.5 text-[var(--peridot-color-hex-203429)] shadow-[0_16px_38px_rgba(0,0,0,0.3)]"
         >
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex shrink-0 items-center justify-between gap-3">
             <div>
               <h3 className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[19px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
                 Map settings
@@ -303,187 +316,231 @@ function GeographicMapSettingsPanel({ controls }) {
             </button>
           </div>
 
-          <section className="mt-2 rounded-[14px] border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
-            <h4 className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold text-[var(--peridot-color-hex-172b20)]">Basemap</h4>
-            <label htmlFor="peridot-geographic-basemap-style" className="mt-1 block text-[12px] text-[var(--peridot-color-hex-52675a)]">Map style</label>
-            <select
-              id="peridot-geographic-basemap-style"
-              aria-label="Geographic basemap style"
-              value={cartoStyle}
-              onChange={(event) => updateDraft({ cartoStyle: event.target.value })}
-              className="mt-1 w-full rounded-lg border border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fffaf0)] px-2 py-1.5 text-[13px] text-[var(--peridot-color-hex-172b20)]"
-            >
-              {(safeControls.cartoStyles || []).map((style) => <option key={style.id} value={style.id}>{style.label}</option>)}
-            </select>
-            <p className="mt-1 text-[10px] leading-snug text-[var(--peridot-color-hex-6f6554)]">Map imagery © CARTO and © OpenStreetMap contributors.</p>
-          </section>
-
-          <section className="mt-2 rounded-[14px] border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
-            <div className="flex items-center gap-2">
-              <h4 className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
-                Node labels
-              </h4>
-              <span
-                className="flex h-4 w-4 items-center justify-center rounded-full border border-[var(--peridot-color-hex-d8c79a)] text-[9px] font-bold text-[var(--peridot-color-hex-6f6554)]"
-                title="Choose which identities are printed on geographic nodes. Both may be shown together, or both may be hidden."
-                aria-label="About node labels"
+          {/* The plate bounds this flex column; only the settings body scrolls. */}
+          <div className="min-h-0 overflow-y-auto overscroll-contain" role="region" aria-label="Map settings options" tabIndex={0}>
+            <section className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
+              <button
+                type="button"
+                onClick={() => setBasemapOpen((value) => !value)}
+                className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-0.5 text-left focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
+                aria-expanded={basemapOpen}
               >
-                i
-              </span>
-            </div>
-            <p className="mt-1 text-[10px] leading-[1.45] text-[var(--peridot-color-hex-52675a)]">
-              Geographic points are shared. Choose whether labels foreground places, people / entities, both, or neither.
-            </p>
-            <div className="mt-2 grid gap-0.5">
-              <label className="flex items-center gap-2 rounded-lg px-1 py-1 text-[13px] font-semibold text-[var(--peridot-color-hex-26382b)] hover:bg-[var(--peridot-color-hex-edf4df)]">
-                <input
-                  type="checkbox"
-                  checked={showPlaceLabels}
-                  onChange={(event) => updateDraft({ showPlaceLabels: event.target.checked })}
-                  className="h-4 w-4 rounded border-[var(--peridot-color-hex-cbdab2)]"
-                />
-                <span>Places</span>
-              </label>
-              <label className="flex items-center gap-2 rounded-lg px-1 py-1 text-[13px] font-semibold text-[var(--peridot-color-hex-26382b)] hover:bg-[var(--peridot-color-hex-edf4df)]">
-                <input
-                  type="checkbox"
-                  checked={showEntityLabels}
-                  disabled={!hasEntityGeography}
-                  onChange={(event) => updateDraft({ showEntityLabels: event.target.checked })}
-                  className="h-4 w-4 rounded border-[var(--peridot-color-hex-cbdab2)] disabled:cursor-not-allowed disabled:opacity-50"
-                />
-                <span>People / entities</span>
-              </label>
-            </div>
-          </section>
-
-          {hasEntityGeography ? (
-          <section className="mt-2 rounded-[14px] border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
-            <div className="flex items-center gap-2">
-              <h4 className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
-                Geographic anchors
-              </h4>
-              <span
-                className="flex h-4 w-4 items-center justify-center rounded-full border border-[var(--peridot-color-hex-d8c79a)] text-[9px] font-bold text-[var(--peridot-color-hex-6f6554)]"
-                title="Choose which mapped place roles can position people or entities geographically."
-                aria-label="About geographic anchors"
-              >
-                i
-              </span>
-            </div>
-            <div className="mt-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[var(--peridot-color-hex-6f6554)]">
-              Locations shown
-            </div>
-            <p className="mt-0.5 text-[10px] leading-[1.45] text-[var(--peridot-color-hex-52675a)]">
-              Choose any mapped place roles to position people or entities. All anchor rules may be turned off.
-            </p>
-
-            <div className="mt-2 grid gap-0.5">
-              {availableRoles.map((role) => (
-                <label key={role} className="flex items-center gap-2 rounded-lg px-1 py-1 text-[13px] font-semibold text-[var(--peridot-color-hex-26382b)] hover:bg-[var(--peridot-color-hex-edf4df)]">
-                  <input
-                    type="checkbox"
-                    checked={selectedRoles.has(role)}
-                    onChange={(event) => toggleDraftRole(role, event.target.checked)}
-                    className="h-4 w-4 rounded border-[var(--peridot-color-hex-cbdab2)]"
-                  />
-                  <span>{role}</span>
-                </label>
-              ))}
-
-              <label className="flex items-center gap-2 rounded-lg px-1 py-1 text-[13px] font-semibold text-[var(--peridot-color-hex-26382b)] hover:bg-[var(--peridot-color-hex-edf4df)]">
-                <input
-                  type="checkbox"
-                  checked={includeMostFrequent}
-                  onChange={(event) => updateDraft({ includeMostFrequent: event.target.checked })}
-                  className="h-4 w-4 rounded border-[var(--peridot-color-hex-cbdab2)]"
-                />
-                <span>Most frequent place</span>
-              </label>
-            </div>
-
-            {!availableRoles.length ? (
-              <div className="mt-2 rounded-lg border border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-f3ecd9)] px-2.5 py-1.5 text-[10px] leading-[1.45] text-[var(--peridot-color-hex-6f6554)]">
-                No named place roles are mapped in this dataset. Most frequent place remains available when entity locations can be resolved.
-              </div>
-            ) : null}
-          </section>
-          ) : null}
-
-          {hasEntityGeography ? (
-          <section className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
-            <button
-              type="button"
-              onClick={() => setRelationshipLinesOpen((value) => !value)}
-              className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-0.5 text-left focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
-              aria-expanded={relationshipLinesOpen}
-            >
-              <span className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
-                Relationship lines
-              </span>
-              <span aria-hidden="true" className="text-sm text-[var(--peridot-color-hex-6f6554)]">{relationshipLinesOpen ? '⌃' : '⌄'}</span>
-            </button>
-            {relationshipLinesOpen ? (
-              <div className="mt-1.5 rounded-[14px] border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
-                <label className="block text-[9px] font-extrabold uppercase tracking-[0.15em] text-[var(--peridot-color-hex-6f6554)]">
-                  Draw relationship lines from
+                <span className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
+                  Basemap
+                </span>
+                <span aria-hidden="true" className="text-sm text-[var(--peridot-color-hex-6f6554)]">{basemapOpen ? '⌃' : '⌄'}</span>
+              </button>
+              {basemapOpen ? (
+                <div className="mt-1.5 rounded-[14px] border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
+                  <label htmlFor="peridot-geographic-basemap-style" className="mt-1 block text-[12px] text-[var(--peridot-color-hex-52675a)]">Map style</label>
                   <select
-                    value={lineAnchorRule}
-                    onChange={(event) => updateDraft({ lineAnchorRule: event.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fffaf0)] px-2 py-1.5 text-[11px] font-semibold normal-case tracking-normal text-[var(--peridot-color-hex-26382b)] focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
+                    id="peridot-geographic-basemap-style"
+                    aria-label="Geographic basemap style"
+                    value={cartoStyle}
+                    onChange={(event) => updateDraft({ cartoStyle: event.target.value })}
+                    className="mt-1 w-full rounded-lg border border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fffaf0)] px-2 py-1.5 text-[13px] text-[var(--peridot-color-hex-172b20)]"
                   >
-                    {lineRuleOptions.map((option) => (
-                      <option key={option.value} value={option.value}>{option.label}</option>
-                    ))}
+                    {(safeControls.cartoStyles || []).map((style) => <option key={style.id} value={style.id}>{style.label}</option>)}
                   </select>
-                </label>
+                  <p className="mt-1 text-[10px] leading-snug text-[var(--peridot-color-hex-6f6554)]">Map imagery © CARTO and © OpenStreetMap contributors.</p>
+                </div>
+              ) : null}
+            </section>
 
-                {lineAnchorRule === 'event-location' ? (
-                  <label className="mt-2 block text-[9px] font-extrabold uppercase tracking-[0.15em] text-[var(--peridot-color-hex-6f6554)]">
-                    If unavailable
+            <section className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
+              <button
+                type="button"
+                onClick={() => setNodeLabelsOpen((value) => !value)}
+                className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-0.5 text-left focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
+                aria-expanded={nodeLabelsOpen}
+              >
+                <span className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
+                  Node labels
+                </span>
+                <span aria-hidden="true" className="text-sm text-[var(--peridot-color-hex-6f6554)]">{nodeLabelsOpen ? '⌃' : '⌄'}</span>
+              </button>
+              {nodeLabelsOpen ? (
+                <div className="mt-1.5 rounded-[14px] border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
+                  <div className="flex items-center gap-2">
+
+                    <span
+                      className="flex h-4 w-4 items-center justify-center rounded-full border border-[var(--peridot-color-hex-d8c79a)] text-[9px] font-bold text-[var(--peridot-color-hex-6f6554)]"
+                      title="Choose which identities are printed on geographic nodes. Both may be shown together, or both may be hidden."
+                      aria-label="About node labels"
+                    >
+                      i
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[10px] leading-[1.45] text-[var(--peridot-color-hex-52675a)]">
+                    Geographic points are shared. Choose whether labels foreground places, people / entities, both, or neither.
+                  </p>
+                  <div className="mt-2 grid gap-0.5">
+                    <label className="flex items-center gap-2 rounded-lg px-1 py-1 text-[13px] font-semibold text-[var(--peridot-color-hex-26382b)] hover:bg-[var(--peridot-color-hex-edf4df)]">
+                      <input
+                        type="checkbox"
+                        checked={showPlaceLabels}
+                        onChange={(event) => updateDraft({ showPlaceLabels: event.target.checked })}
+                        className="h-4 w-4 rounded border-[var(--peridot-color-hex-cbdab2)]"
+                      />
+                      <span>Places</span>
+                    </label>
+                    <label className="flex items-center gap-2 rounded-lg px-1 py-1 text-[13px] font-semibold text-[var(--peridot-color-hex-26382b)] hover:bg-[var(--peridot-color-hex-edf4df)]">
+                      <input
+                        type="checkbox"
+                        checked={showEntityLabels}
+                        disabled={!hasEntityGeography}
+                        onChange={(event) => updateDraft({ showEntityLabels: event.target.checked })}
+                        className="h-4 w-4 rounded border-[var(--peridot-color-hex-cbdab2)] disabled:cursor-not-allowed disabled:opacity-50"
+                      />
+                      <span>People / entities</span>
+                    </label>
+                  </div>
+                </div>
+              ) : null}
+            </section>
+
+            {hasEntityGeography ? (
+            <section className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
+              <button
+                type="button"
+                onClick={() => setGeographicAnchorsOpen((value) => !value)}
+                className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-0.5 text-left focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
+                aria-expanded={geographicAnchorsOpen}
+              >
+                <span className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
+                  Geographic anchors
+                </span>
+                <span aria-hidden="true" className="text-sm text-[var(--peridot-color-hex-6f6554)]">{geographicAnchorsOpen ? '⌃' : '⌄'}</span>
+              </button>
+              {geographicAnchorsOpen ? (
+                <div className="mt-1.5 rounded-[14px] border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
+                  <div className="flex items-center gap-2">
+
+                    <span
+                      className="flex h-4 w-4 items-center justify-center rounded-full border border-[var(--peridot-color-hex-d8c79a)] text-[9px] font-bold text-[var(--peridot-color-hex-6f6554)]"
+                      title="Choose which mapped place roles can position people or entities geographically."
+                      aria-label="About geographic anchors"
+                    >
+                      i
+                    </span>
+                  </div>
+                  <div className="mt-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[var(--peridot-color-hex-6f6554)]">
+                    Locations shown
+                  </div>
+                  <p className="mt-0.5 text-[10px] leading-[1.45] text-[var(--peridot-color-hex-52675a)]">
+                    Choose any mapped place roles to position people or entities. All anchor rules may be turned off.
+                  </p>
+
+                  <div className="mt-2 grid gap-0.5">
+                    {availableRoles.map((role) => (
+                      <label key={role} className="flex items-center gap-2 rounded-lg px-1 py-1 text-[13px] font-semibold text-[var(--peridot-color-hex-26382b)] hover:bg-[var(--peridot-color-hex-edf4df)]">
+                        <input
+                          type="checkbox"
+                          checked={selectedRoles.has(role)}
+                          onChange={(event) => toggleDraftRole(role, event.target.checked)}
+                          className="h-4 w-4 rounded border-[var(--peridot-color-hex-cbdab2)]"
+                        />
+                        <span>{role}</span>
+                      </label>
+                    ))}
+
+                    <label className="flex items-center gap-2 rounded-lg px-1 py-1 text-[13px] font-semibold text-[var(--peridot-color-hex-26382b)] hover:bg-[var(--peridot-color-hex-edf4df)]">
+                      <input
+                        type="checkbox"
+                        checked={includeMostFrequent}
+                        onChange={(event) => updateDraft({ includeMostFrequent: event.target.checked })}
+                        className="h-4 w-4 rounded border-[var(--peridot-color-hex-cbdab2)]"
+                      />
+                      <span>Most frequent place</span>
+                    </label>
+                  </div>
+
+                  {!availableRoles.length ? (
+                    <div className="mt-2 rounded-lg border border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-f3ecd9)] px-2.5 py-1.5 text-[10px] leading-[1.45] text-[var(--peridot-color-hex-6f6554)]">
+                      No named place roles are mapped in this dataset. Most frequent place remains available when entity locations can be resolved.
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </section>
+            ) : null}
+
+            {hasEntityGeography ? (
+            <section className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
+              <button
+                type="button"
+                onClick={() => setRelationshipLinesOpen((value) => !value)}
+                className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-0.5 text-left focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
+                aria-expanded={relationshipLinesOpen}
+              >
+                <span className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
+                  Relationship lines
+                </span>
+                <span aria-hidden="true" className="text-sm text-[var(--peridot-color-hex-6f6554)]">{relationshipLinesOpen ? '⌃' : '⌄'}</span>
+              </button>
+              {relationshipLinesOpen ? (
+                <div className="mt-1.5 rounded-[14px] border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
+                  <label className="block text-[9px] font-extrabold uppercase tracking-[0.15em] text-[var(--peridot-color-hex-6f6554)]">
+                    Draw relationship lines from
                     <select
-                      value={lineFallbackRule}
-                      onChange={(event) => updateDraft({ lineFallbackRule: event.target.value })}
+                      value={lineAnchorRule}
+                      onChange={(event) => updateDraft({ lineAnchorRule: event.target.value })}
                       className="mt-1 w-full rounded-lg border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fffaf0)] px-2 py-1.5 text-[11px] font-semibold normal-case tracking-normal text-[var(--peridot-color-hex-26382b)] focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
                     >
-                      {fallbackRuleOptions.map((option) => (
+                      {lineRuleOptions.map((option) => (
                         <option key={option.value} value={option.value}>{option.label}</option>
                       ))}
                     </select>
                   </label>
-                ) : null}
 
-                <p className="mt-2 text-[10px] leading-[1.4] text-[var(--peridot-color-hex-6f6554)]">
-                  Event geography is used only when a relationship record gives one explicit location for each endpoint. Peridot never multiplies one relationship across every visible anchor combination.
-                </p>
-              </div>
+                  {lineAnchorRule === 'event-location' ? (
+                    <label className="mt-2 block text-[9px] font-extrabold uppercase tracking-[0.15em] text-[var(--peridot-color-hex-6f6554)]">
+                      If unavailable
+                      <select
+                        value={lineFallbackRule}
+                        onChange={(event) => updateDraft({ lineFallbackRule: event.target.value })}
+                        className="mt-1 w-full rounded-lg border border-[var(--peridot-color-hex-d5c7a8)] bg-[var(--peridot-color-hex-fffaf0)] px-2 py-1.5 text-[11px] font-semibold normal-case tracking-normal text-[var(--peridot-color-hex-26382b)] focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
+                      >
+                        {fallbackRuleOptions.map((option) => (
+                          <option key={option.value} value={option.value}>{option.label}</option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
+
+                  <p className="mt-2 text-[10px] leading-[1.4] text-[var(--peridot-color-hex-6f6554)]">
+                    Event geography is used only when a relationship record gives one explicit location for each endpoint. Peridot never multiplies one relationship across every visible anchor combination.
+                  </p>
+                </div>
+              ) : null}
+            </section>
             ) : null}
-          </section>
-          ) : null}
 
-          <section className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
-            <button
-              type="button"
-              onClick={() => setAppearanceOpen((value) => !value)}
-              className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-0.5 text-left focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
-              aria-expanded={appearanceOpen}
-            >
-              <span className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
-                Appearance <em className="font-normal text-[var(--peridot-color-hex-6f6554)]">(Coming soon)</em>
-              </span>
-              <span aria-hidden="true" className="text-sm text-[var(--peridot-color-hex-6f6554)]">{appearanceOpen ? '⌃' : '⌄'}</span>
-            </button>
-            <p className="px-1 text-[10px] text-[var(--peridot-color-hex-6f6554)]">
-              Node size, cluster size, edge width…
-            </p>
-            {appearanceOpen ? (
-              <div className="mt-1.5 rounded-lg border border-dashed border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fbf7ea)] px-2.5 py-1.5 text-[10px] leading-[1.45] text-[var(--peridot-color-hex-6f6554)]">
-                Appearance controls will be added in the later sizing and clustering pass.
-              </div>
-            ) : null}
-          </section>
+            <section className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
+              <button
+                type="button"
+                onClick={() => setAppearanceOpen((value) => !value)}
+                className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-0.5 text-left focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]"
+                aria-expanded={appearanceOpen}
+              >
+                <span className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
+                  Appearance <em className="font-normal text-[var(--peridot-color-hex-6f6554)]">(Coming soon)</em>
+                </span>
+                <span aria-hidden="true" className="text-sm text-[var(--peridot-color-hex-6f6554)]">{appearanceOpen ? '⌃' : '⌄'}</span>
+              </button>
+              <p className="px-1 text-[10px] text-[var(--peridot-color-hex-6f6554)]">
+                Node size, cluster size, edge width…
+              </p>
+              {appearanceOpen ? (
+                <div className="mt-1.5 rounded-lg border border-dashed border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fbf7ea)] px-2.5 py-1.5 text-[10px] leading-[1.45] text-[var(--peridot-color-hex-6f6554)]">
+                  Appearance controls will be added in the later sizing and clustering pass.
+                </div>
+              ) : null}
+            </section>
 
-          <div className="sticky bottom-0 mt-2 flex items-center justify-between gap-2 border-t border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fffaf0)] pt-2">
+          </div>
+
+          <div className="mt-2 flex shrink-0 items-center justify-between gap-2 border-t border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fffaf0)] pt-2">
             <button
               type="button"
               onClick={resetDraft}
