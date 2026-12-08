@@ -21,3 +21,32 @@ test('empty or invalid graphs are no-ops; singleton and tiny viewport produce fi
  assert.equal(target({nodes:[],edges:[]}),null);assert.equal(target(graph,{width:0}),null);assert.equal(target({nodes:[{x:NaN,y:1}],edges:[]}),null);assert.equal(centerNetworkViewport(null,100,100,1),null);
  const t=target({nodes:[{x:100,y:100}],edges:[]});assert.equal(t.fit.scale,2.15);assert.ok(target(graph,{width:100,height:60}).fit.scale>0);
 });
+
+test('follow leaves already-contained graphs and empty frames alone', async () => {
+ const {buildNetworkFollowView}=await import('./peridotNetworkViewport.mjs');
+ const t=target();
+ assert.equal(buildNetworkFollowView(t,t.fit,1000,450),null);
+ assert.equal(buildNetworkFollowView(null,t.fit,1000,450),null);
+});
+test('follow recenters at current zoom when the population fits but is offscreen', async () => {
+ const {buildNetworkFollowView}=await import('./peridotNetworkViewport.mjs');
+ const t=target(); const v={...t.fit,scale:t.fit.scale/2,tx:10000};
+ const next=buildNetworkFollowView(t,v,1000,450);
+ assert.equal(next.scale,v.scale);
+ assert.equal(buildNetworkFollowView(t,next,1000,450),null);
+});
+test('follow expands camera coverage when a distant component enters and does not zoom in when it leaves', async () => {
+ const {buildNetworkFollowView}=await import('./peridotNetworkViewport.mjs');
+ const early=target({...graph,nodes:graph.nodes.slice(0,2)});
+ const late=target();
+ const next=buildNetworkFollowView(late,early.fit,1000,450);
+ assert.ok(next.scale<early.fit.scale);assert.equal(next.scale,late.fit.scale);
+ assert.equal(buildNetworkFollowView(late,next,1000,450),null);
+ const later=buildNetworkFollowView(early,next,1000,450);
+ assert.ok(later===null||later.scale===next.scale);
+});
+test('rapid playback can reuse an in-flight destination that already covers subsequent frames', async () => {
+ const {buildNetworkFollowView}=await import('./peridotNetworkViewport.mjs');
+ const t=target();const next=buildNetworkFollowView(t,{scale:2,tx:0,ty:0},1000,450);
+ assert.equal(buildNetworkFollowView(t,next,1000,450),null);
+});

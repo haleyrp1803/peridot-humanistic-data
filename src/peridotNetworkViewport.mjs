@@ -33,9 +33,24 @@ export function buildNetworkViewportTargets({ nodes, edges, width, height, tunin
   const centerX = minX + spanX / 2, centerY = minY + spanY / 2;
   const scale = Math.min(maxScale, spanX > 0 ? (width - 2 * padX) / spanX : Infinity, spanY > 0 ? (height - 2 * padY) / spanY : Infinity, spanX === 0 && spanY === 0 ? 2.15 : Infinity);
   if (!Number.isFinite(scale) || scale <= 0) return null;
-  return { centerX, centerY, fit: centerNetworkViewport({centerX, centerY}, width, height, scale) };
+  return { centerX, centerY, bounds: { minX, minY, maxX, maxY }, padX, padY, fit: centerNetworkViewport({centerX, centerY}, width, height, scale) };
 }
 export function centerNetworkViewport(target, width, height, scale) {
   if (!target || !Number.isFinite(scale) || scale <= 0) return null;
   return { scale, tx: width / 2 - target.centerX * scale, ty: height / 2 - target.centerY * scale };
+}
+
+// Only move when the active network exceeds its safe screen-space margins.
+// During playback keep the current magnification unless zooming out is needed.
+// Test an in-flight destination too, so rapid chronology ticks do not restart
+// a camera transition whose destination already contains the new population.
+export function buildNetworkFollowView(target, current, width, height) {
+  if (!target || !current || !(current.scale > 0)) return null;
+  const { minX, minY, maxX, maxY } = target.bounds;
+  const tolerance = 2;
+  if (minX * current.scale + current.tx >= target.padX - tolerance &&
+      maxX * current.scale + current.tx <= width - target.padX + tolerance &&
+      minY * current.scale + current.ty >= target.padY - tolerance &&
+      maxY * current.scale + current.ty <= height - target.padY + tolerance) return null;
+  return centerNetworkViewport(target, width, height, Math.min(current.scale, target.fit.scale));
 }

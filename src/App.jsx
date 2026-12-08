@@ -21,7 +21,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './PeridotEvidenceWorkspace.css';
 import { MAP_CLUSTERING_DEFAULTS, normalizeMapClustering, mapClusteringTuning } from './peridotMapClustering.mjs';
-import { buildNetworkViewportTargets, centerNetworkViewport } from './peridotNetworkViewport.mjs';
+import { buildNetworkViewportTargets, centerNetworkViewport, buildNetworkFollowView } from './peridotNetworkViewport.mjs';
 import { NETWORK_SETTINGS_DEFAULTS, NETWORK_SPACING, normalizeNetworkSettings, normalizeNetworkSpacing, scaleSettledNetworkGraph } from './peridotNetworkSettings.mjs';
 import { GRAPH_APPEARANCE_DEFAULTS, graphAppearanceTuning, graphScreenRadius, normalizeGraphAppearance } from './peridotGraphAppearance.mjs';
 import { getPeridotResearchTrailLabel } from './peridotResearchTrailLabels.mjs';
@@ -2233,6 +2233,9 @@ function buildMapStageProps(args) {
     projectionMode: args.projectionMode,
     cartoStyle: args.cartoStyle,
     hoverCard: args.hoverCard,
+    networkFollowActive: args.networkFollowActive,
+    networkFollowEnabled: args.networkFollowEnabled,
+    onSuspendNetworkFollow: args.onSuspendNetworkFollow,
   };
 }
 
@@ -2419,6 +2422,9 @@ function SvgMap({
   initialFitReady = true,
   projectionMode = PERIDOT_PROJECTION_NATURAL_EARTH,
   cartoStyle = 'rastertiles/voyager',
+  networkFollowActive = false,
+  networkFollowEnabled = false,
+  onSuspendNetworkFollow,
 }) {
   // Temporary diagnostics only: collect samples in refs so instrumentation
   // does not trigger React renders on pointer movement or tile requests.
@@ -2451,6 +2457,7 @@ function SvgMap({
   // SVG background and never sends automatic third-party map requests.
   const showDetailTiles = true; // CARTO displays watermarked preview tiles when no key is configured.
   const animationFrameRef = useRef(null);
+  const followDestinationRef = useRef(null);
   const holdActionRef = useRef(null);
   const hasInitializedViewRef = useRef(false);
   const lastViewResetKeyRef = useRef('');
@@ -2710,6 +2717,8 @@ function SvgMap({
       !areMapViewResetKeysEqual(lastViewResetKeyRef.current, viewResetKey);
 
     if (!shouldRecenter) return;
+    // A new dataset/layout must not inherit an in-flight playback camera.
+    if (followDestinationRef.current) stopControlAnimation();
 
     const remembered = areMapViewResetKeysEqual(viewStateRef?.current?.resetKey, viewResetKey)
       ? viewStateRef.current.view
@@ -2982,7 +2991,7 @@ function SvgMap({
     event.preventDefault();
     // Do not combine a transient wheel transform with an active pointer pan.
     if (dragState) return;
-    if (isForceNetwork) stopControlAnimation();
+    if (isForceNetwork) { suspendNetworkFollow(); stopControlAnimation(); }
     const svg = svgRef.current;
     if (!svg || !transientViewportRef.current) return;
 
@@ -3031,10 +3040,15 @@ function SvgMap({
     const onWheel = (event) => handleWheel(event);
     svg.addEventListener('wheel', onWheel, { passive: false });
     return () => svg.removeEventListener('wheel', onWheel);
-  }, [view, dragState]);
+  }, [view, dragState, networkFollowActive, minScale, maxScale]);
+
+  const suspendNetworkFollow = () => {
+    if (isForceNetwork && networkFollowActive) onSuspendNetworkFollow?.();
+  };
 
   const stopControlAnimation = () => {
     holdActionRef.current = null;
+    followDestinationRef.current = null;
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
       animationFrameRef.current = null;
@@ -3077,6 +3091,7 @@ function SvgMap({
       x: event.clientX - dragState.startX,
       y: event.clientY - dragState.startY,
     };
+    if (Math.abs(nextDelta.x) + Math.abs(nextDelta.y) > 2) suspendNetworkFollow();
     if (isWrappedMap) {
       // Geographic maps need live committed coordinates for tile selection.
       // Clamp while moving so the SVG never overshoots a pole and snaps back.
@@ -3185,6 +3200,7 @@ function SvgMap({
   };
 
   const startControlAnimation = (action) => {
+    suspendNetworkFollow();
     stopControlAnimation();
     holdActionRef.current = action;
     let lastTime = null;
@@ -3248,14 +3264,73 @@ function SvgMap({
         animationFrameRef.current = requestAnimationFrame(tick);
       } else {
         animationFrameRef.current = null;
+        followDestinationRef.current = null;
       }
     };
     animationFrameRef.current = requestAnimationFrame(tick);
   };
 
-  const resetView = () => animateToView(defaultView);
-  const recenterNetwork = () => animateToView(centerNetworkViewport(networkViewportTargets, width, height, transientWheelViewRef.current?.scale ?? view.scale));
-  const fitNetwork = () => animateToView(networkViewportTargets?.fit);
+  const resetView = () => { suspendNetworkFollow(); animateToView(defaultView); };
+  const recenterNetwork = () => { suspendNetworkFollow(); animateToView(centerNetworkViewport(networkViewportTargets, width, height, transientWheelViewRef.current?.scale ?? view.scale)); };
+  const fitNetwork = () => { suspendNetworkFollow(); animateToView(networkViewportTargets?.fit); };
+
+  // One continuously retargetable camera animation. Fast playback can update
+  // its destination without restarting the easing curve on every record.
+  const followNetworkTo = (targetView) => {
+    if (followDestinationRef.current) {
+      followDestinationRef.current = targetView;
+      return;
+    }
+    stopControlAnimation();
+    followDestinationRef.current = targetView;
+    let current = { ...(transientWheelViewRef.current || view) };
+    if (transientWheelViewRef.current) {
+      if (wheelCommitTimerRef.current != null) window.clearTimeout(wheelCommitTimerRef.current);
+      wheelCommitTimerRef.current = null;
+      transientWheelViewRef.current = null;
+      clearTransientPanAfterCommitRef.current = true;
+      setView(current);
+    }
+    let previousTime = null;
+    const tick = (now) => {
+      const destination = followDestinationRef.current;
+      if (!destination) return;
+      const elapsed = previousTime === null ? 16 : Math.min(50, Math.max(1, now - previousTime));
+      previousTime = now;
+      const blend = 1 - Math.exp(-elapsed / 70);
+      const next = {
+        scale: current.scale + (destination.scale - current.scale) * blend,
+        tx: current.tx + (destination.tx - current.tx) * blend,
+        ty: current.ty + (destination.ty - current.ty) * blend,
+      };
+      if (Math.abs(next.tx - destination.tx) < 0.5 &&
+          Math.abs(next.ty - destination.ty) < 0.5 &&
+          Math.abs(next.scale - destination.scale) < Math.max(1e-7, destination.scale * 0.001)) {
+        setView(destination);
+        followDestinationRef.current = null;
+        animationFrameRef.current = null;
+        return;
+      }
+      current = next;
+      setView(next);
+      animationFrameRef.current = requestAnimationFrame(tick);
+    };
+    animationFrameRef.current = requestAnimationFrame(tick);
+  };
+
+  // Respond to playback population changes, not each animated camera frame.
+  // Keep the current camera if the next population already fits; do not zoom
+  // in automatically on shrinking concurrent frames. Empty frames are no-ops.
+  useEffect(() => {
+    if (!isForceNetwork || !networkFollowActive || !networkViewportTargets || dragState) return;
+    const target = buildNetworkFollowView(networkViewportTargets, followDestinationRef.current || transientWheelViewRef.current || view, width, height);
+    if (target) followNetworkTo(target);
+  }, [isForceNetwork, networkFollowActive, networkViewportTargets, width, height]);
+  useEffect(() => {
+    // On normal pause/end, finish the last short transition. Switching Follow
+    // off explicitly or leaving Network cancels it, as does manual navigation.
+    if ((!networkFollowEnabled || !isForceNetwork) && followDestinationRef.current) stopControlAnimation();
+  }, [networkFollowEnabled, isForceNetwork]);
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[var(--map-canvas-bg)]" style={{ userSelect: 'none', WebkitUserSelect: 'none' }}>
@@ -3852,6 +3927,9 @@ function LegacyD3MapStage({
   initialFitReady = true,
   cartoStyle,
   hoverCard,
+  networkFollowActive,
+  networkFollowEnabled,
+  onSuspendNetworkFollow,
 }) {
   return (
     <div ref={mapViewportRef} className="relative min-h-0 flex-1" data-peridot-tutorial-anchor="visualization-stage">
@@ -3885,6 +3963,9 @@ function LegacyD3MapStage({
           initialFitReady={initialFitReady}
           projectionMode={projectionMode}
           cartoStyle={cartoStyle}
+          networkFollowActive={networkFollowActive}
+          networkFollowEnabled={networkFollowEnabled}
+          onSuspendNetworkFollow={onSuspendNetworkFollow}
         />
       ) : null}
 
@@ -4649,6 +4730,7 @@ export default function EuropeNetworkMapApp() {
   const [networkSettings, setNetworkSettings] = useState(NETWORK_SETTINGS_DEFAULTS);
   const [networkSettingsDraft, setNetworkSettingsDraft] = useState(NETWORK_SETTINGS_DEFAULTS);
   const [networkSpacing, setNetworkSpacing] = useState(NETWORK_SPACING.defaultValue);
+  const [networkFollowPlayback, setNetworkFollowPlayback] = useState(true);
   const zoomTuning = useMemo(() => ({
     ...graphAppearanceTuning(
     visualizationsWorkspacePanel === 'geographic-map' ? mapAppearanceDraft : networkSettingsDraft.appearance
@@ -4770,6 +4852,7 @@ export default function EuropeNetworkMapApp() {
     setNetworkSettings(NETWORK_SETTINGS_DEFAULTS);
     setNetworkSettingsDraft(NETWORK_SETTINGS_DEFAULTS);
     setNetworkSpacing(NETWORK_SPACING.defaultValue);
+    setNetworkFollowPlayback(true);
     setGeographicAnchorSettings({ selectedRoles: [], includeMostFrequent: true });
     setGeographicRelationshipLineSettings({
       lineAnchorRule: 'event-location',
@@ -6751,6 +6834,9 @@ export default function EuropeNetworkMapApp() {
     cartoStyle: geographicCartoStyle,
     initialFocusStrategy: viewMode === 'person' && personLayoutMode === 'force' ? 'force-dense-cluster' : 'fit-all',
     initialFitReady: mapInitialFitReady,
+    networkFollowActive: visualizationsWorkspacePanel === 'force-directed' && networkFollowPlayback && isPlaying && playbackIndex >= 0,
+    networkFollowEnabled: networkFollowPlayback,
+    onSuspendNetworkFollow: () => setNetworkFollowPlayback(false),
     hoverCard,
     personLayoutMode,
   });
@@ -7361,6 +7447,8 @@ export default function EuropeNetworkMapApp() {
       settings: networkSettings,
       draft: networkSettingsDraft,
       spacing: networkSpacing,
+      followPlayback: networkFollowPlayback,
+      onToggleFollowPlayback: () => setNetworkFollowPlayback(value => !value),
       onPreview: (next) => {
         const normalized = normalizeNetworkSettings(next);
         if (JSON.stringify(normalized.clustering) !== JSON.stringify(networkSettingsDraft.clustering)) {
