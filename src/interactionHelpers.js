@@ -20,7 +20,7 @@ export function buildNearbyCandidates(point, screenNodes, screenEdges, clusterSi
   const nodeCandidates = screenNodes
     .map((node) => {
       const distance = Math.hypot(point.x - node.screenX, point.y - node.screenY);
-      const threshold = Math.max(4, node.screenRadius * 0.45 + 1.5);
+      const threshold = Math.max(4, node.screenHitRadius || 0, node.screenRadius * 0.45 + 1.5);
       if (distance > threshold) return null;
       return {
         id: `node:${node.id}`,

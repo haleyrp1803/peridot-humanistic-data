@@ -28,6 +28,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { GRAPH_APPEARANCE_DEFAULTS, GRAPH_APPEARANCE_GROUPS, normalizeGraphAppearance } from './peridotGraphAppearance.mjs';
 
 import { PeridotChartsIIFoundation } from './PeridotChartsIIFoundation.jsx';
 import { reconcileChartsIIColorSession } from './chartsIIAppearance.js';
@@ -238,7 +239,10 @@ function GeographicMapSettingsPanel({ controls }) {
     ...settings,
     selectedRoles: [...(settings.selectedRoles || [])].sort(),
   });
-  const isDirty = JSON.stringify(normalizeComparableSettings(draftSettings)) !== JSON.stringify(normalizeComparableSettings(appliedSettings));
+  const semanticDirty = JSON.stringify(normalizeComparableSettings(draftSettings)) !== JSON.stringify(normalizeComparableSettings(appliedSettings));
+  const appearanceDraft = normalizeGraphAppearance(safeControls.appearanceDraft);
+  const appearanceDirty = JSON.stringify(appearanceDraft) !== JSON.stringify(normalizeGraphAppearance(safeControls.appearance));
+  const isDirty = semanticDirty || appearanceDirty;
 
   const updateDraft = (updates) => {
     setDraftSettings((current) => ({ ...current, ...updates }));
@@ -251,16 +255,22 @@ function GeographicMapSettingsPanel({ controls }) {
       return { ...current, selectedRoles: Array.from(nextRoles) };
     });
   };
-  const resetDraft = () => setDraftSettings(defaultSettings);
-  const applyDraft = () => safeControls.onApply?.({
-    selectedRoles: Array.from(new Set(draftSettings.selectedRoles || [])),
-    includeMostFrequent: Boolean(draftSettings.includeMostFrequent),
-    lineAnchorRule: draftSettings.lineAnchorRule || 'event-location',
-    lineFallbackRule: draftSettings.lineFallbackRule || 'most-frequent',
-    cartoStyle: draftSettings.cartoStyle || 'rastertiles/voyager',
-    showPlaceLabels: draftSettings.showPlaceLabels !== false,
-    showEntityLabels: Boolean(draftSettings.showEntityLabels),
-  });
+  const resetDraft = () => {
+    setDraftSettings(defaultSettings);
+    safeControls.onAppearancePreview?.(GRAPH_APPEARANCE_DEFAULTS);
+  };
+  const applyDraft = () => {
+    if (appearanceDirty) safeControls.onAppearanceApply?.();
+    if (semanticDirty) safeControls.onApply?.({
+      selectedRoles: Array.from(new Set(draftSettings.selectedRoles || [])),
+      includeMostFrequent: Boolean(draftSettings.includeMostFrequent),
+      lineAnchorRule: draftSettings.lineAnchorRule || 'event-location',
+      lineFallbackRule: draftSettings.lineFallbackRule || 'most-frequent',
+      cartoStyle: draftSettings.cartoStyle || 'rastertiles/voyager',
+      showPlaceLabels: draftSettings.showPlaceLabels !== false,
+      showEntityLabels: Boolean(draftSettings.showEntityLabels),
+    });
+  };
 
   if (!controls) return null;
 
@@ -303,7 +313,7 @@ function GeographicMapSettingsPanel({ controls }) {
                 Map settings
               </h3>
               <p className="mt-0.5 text-[9px] leading-[1.35] text-[var(--peridot-color-hex-6f6554)]">
-                Changes are previewed here and applied together.
+                Appearance previews live. Apply commits all changes.
               </p>
             </div>
             <button
@@ -524,7 +534,7 @@ function GeographicMapSettingsPanel({ controls }) {
                 aria-expanded={appearanceOpen}
               >
                 <span className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]">
-                  Appearance <em className="font-normal text-[var(--peridot-color-hex-6f6554)]">(Coming soon)</em>
+                  Appearance
                 </span>
                 <span aria-hidden="true" className="text-sm text-[var(--peridot-color-hex-6f6554)]">{appearanceOpen ? '⌃' : '⌄'}</span>
               </button>
@@ -532,8 +542,22 @@ function GeographicMapSettingsPanel({ controls }) {
                 Node size, cluster size, edge width…
               </p>
               {appearanceOpen ? (
-                <div className="mt-1.5 rounded-lg border border-dashed border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fbf7ea)] px-2.5 py-1.5 text-[10px] leading-[1.45] text-[var(--peridot-color-hex-6f6554)]">
-                  Appearance controls will be added in the later sizing and clustering pass.
+                <div className="mt-1.5 rounded-lg border border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[10px] leading-snug text-[var(--peridot-color-hex-6f6554)]">Preview changes directly on the map. Reset appearance restores the recommended settings.</p>
+                    <button type="button" className="shrink-0 rounded-full border px-2 py-1 text-[10px]" onClick={() => safeControls.onAppearancePreview?.(GRAPH_APPEARANCE_DEFAULTS)}>Reset appearance</button>
+                  </div>
+                  {GRAPH_APPEARANCE_GROUPS.map((group) => (
+                    <details key={group.label} className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
+                      <summary className="cursor-pointer text-[13px] font-semibold">{group.label}</summary>
+                      {group.controls.map((control) => (
+                        <label key={control.key} className="mt-2 block text-[12px]">
+                          <span className="flex justify-between gap-2"><span>{control.label}</span><span className="tabular-nums">{appearanceDraft[control.key]}%</span></span>
+                          <input type="range" className="block w-full accent-[#345B46]" aria-label={`${group.label} ${control.label}`} min={control.min} max={control.max} step={control.step} value={appearanceDraft[control.key]} onChange={(event) => safeControls.onAppearancePreview?.({ ...appearanceDraft, [control.key]: Number(event.target.value) })} />
+                        </label>
+                      ))}
+                    </details>
+                  ))}
                 </div>
               ) : null}
             </section>

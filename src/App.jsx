@@ -20,6 +20,7 @@
 // Core React hooks used throughout the app.
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './PeridotEvidenceWorkspace.css';
+import { GRAPH_APPEARANCE_DEFAULTS, graphAppearanceTuning, graphScreenRadius, normalizeGraphAppearance } from './peridotGraphAppearance.mjs';
 import { getPeridotResearchTrailLabel } from './peridotResearchTrailLabels.mjs';
 import { geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
@@ -2784,15 +2785,7 @@ function SvgMap({
   }, [width, height, projectionMode, showGeographicBackdrop]);
 
   const tuning = {
-    nodeMinRadius: 6.4,
-    edgeMinWidth: 2,
-    nodeMultiplier: 2,
-    edgeMultiplier: 5,
-    edgeOpacity: 0.375,
-    labelFontSize: 16.85,
-    labelOffset: 13.7,
-    labelThreshold: 1,
-    clusterThreshold: 42,
+    ...graphAppearanceTuning(GRAPH_APPEARANCE_DEFAULTS),
     ...zoomTuning,
   };
 
@@ -2800,6 +2793,7 @@ function SvgMap({
   const clusterThresholdPx = clusterThresholdScreenPx / Math.max(view.scale, 0.001);
   const labelDensityThreshold = Math.max(0, tuning.labelThreshold);
   const semanticNodeScale = Math.max(0, tuning.nodeMultiplier);
+  const semanticClusterScale = Math.max(0, tuning.clusterMultiplier);
   const semanticEdgeScale = Math.max(0, tuning.edgeMultiplier);
   const baseEdgeOpacity = Math.max(0, tuning.edgeOpacity);
   const labelFontSize = Math.max(0, tuning.labelFontSize);
@@ -2819,14 +2813,14 @@ function SvgMap({
     const result = clusteredNodes.map((node) => {
       const screenX = view.tx + node.x * view.scale;
       const screenY = view.ty + node.y * view.scale;
-      const minRadius = tuning.nodeMinRadius;
-      const computedRadius = (node.radius || 0) * semanticNodeScale;
+      const screenRadius = graphScreenRadius(node, tuning);
 
       return {
         ...node,
         screenX,
         screenY,
-        screenRadius: Math.max(minRadius, computedRadius),
+        screenRadius,
+        screenHitRadius: Math.max(7, screenRadius),
         clusterTextSize: 8.8,
       };
     });
@@ -2834,7 +2828,7 @@ function SvgMap({
     stats.nodeMs += performance.now() - began;
     stats.nodeCount += 1;
     return result;
-  }, [clusteredNodes, view.tx, view.ty, view.scale, semanticNodeScale, tuning.nodeMinRadius]);
+  }, [clusteredNodes, view.tx, view.ty, view.scale, semanticNodeScale, semanticClusterScale, tuning.nodeMinRadius, tuning.clusterMinRadius]);
 
   const renderedScreenNodes = useMemo(() => worldCopies.flatMap((copy) => screenNodes.map((node) => ({
     ...node,
@@ -3382,9 +3376,9 @@ function SvgMap({
                       ? Math.max(0.6, edge.screenOpacity + 0.2)
                       : edge.screenOpacity;
                 const edgeStrokeWidth = isAnimated
-                  ? edge.screenWidth + 1
+                  ? edge.screenWidth + 0.5
                   : edge.id === hoveredEdgeId
-                    ? edge.screenWidth + 0.6
+                    ? edge.screenWidth + 0.3
                     : edge.screenWidth;
                 return (
                   <React.Fragment key={`${edge.id}-world-${copy}`}>
@@ -3471,8 +3465,8 @@ function SvgMap({
                       ? 'var(--map-node-animated)'
                       : 'var(--map-node)';
               const nodeStroke = 'var(--map-node-stroke)';
-              const nodeStrokeWidth = isSelected ? '3.2' : isHovered ? (node.isCluster ? '2.7' : '2.3') : isAnimated ? '2.5' : node.isCluster ? '2' : '1.5';
-              const nodeRadius = isAnimated ? node.screenRadius + 3 : isHovered ? node.screenRadius + 1.5 : node.screenRadius;
+              const nodeStrokeWidth = isSelected ? 1.6 : isHovered || isAnimated ? 1.2 : node.isCluster ? 0.9 : 0.65;
+              const nodeRadius = node.screenRadius * (isAnimated ? 1.2 : isHovered ? 1.12 : 1);
 
               return (
                 <g
@@ -3488,10 +3482,23 @@ function SvgMap({
                   <circle
                     cx={node.screenX}
                     cy={node.screenY}
+                    r={node.screenHitRadius}
+                    fill="transparent"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      const point = getPointerPosition(event);
+                      const nearest = getNearbyCandidates(point).find((candidate) => candidate.kind === 'node');
+                      dispatchSelectionFromPoint(point, 'node', nearest?.payload || node);
+                    }}
+                  />
+                  <circle
+                    cx={node.screenX}
+                    cy={node.screenY}
                     r={nodeRadius}
                     fill={nodeFill}
-                    fillOpacity={isSelected ? '0.98' : node.isCluster ? '0.92' : '0.9'}
+                    fillOpacity={isSelected ? 0.98 : node.isCluster ? tuning.clusterOpacity : tuning.nodeOpacity}
                     stroke={nodeStroke}
+                    strokeOpacity={isSelected || isHovered || isAnimated ? 1 : node.isCluster ? tuning.clusterOpacity : tuning.nodeOpacity}
                     strokeWidth={nodeStrokeWidth}
                   />
                   {node.isCluster ? (
@@ -4609,17 +4616,13 @@ export default function EuropeNetworkMapApp() {
   const geographicPersonGraphCacheRef = useRef(null);
   const [mapViewportSize, setMapViewportSize] = useState({ width: 0, height: 0 });
 
-  const [zoomTuning] = useState({
-    nodeMinRadius: 6.4,
-    edgeMinWidth: 2,
-    nodeMultiplier: 2,
-    edgeMultiplier: 5,
-    edgeOpacity: 0.375,
-    labelFontSize: 16.85,
-    labelOffset: 13.7,
-    labelThreshold: 1,
-    clusterThreshold: 42,
-  });
+  // Appearance-only drafts preview immediately; graph settings remain transactional.
+  // App owns both values so navigation does not lose an unapplied preview.
+  const [mapAppearance, setMapAppearance] = useState(GRAPH_APPEARANCE_DEFAULTS);
+  const [mapAppearanceDraft, setMapAppearanceDraft] = useState(GRAPH_APPEARANCE_DEFAULTS);
+  const zoomTuning = useMemo(() => graphAppearanceTuning(
+    visualizationsWorkspacePanel === 'geographic-map' ? mapAppearanceDraft : GRAPH_APPEARANCE_DEFAULTS
+  ), [visualizationsWorkspacePanel, mapAppearanceDraft]);
   const [themeTuning, setThemeTuning] = useState(THEME_DEFAULTS);
   const [themePresetKey, setThemePresetKey] = useState('peridot');
 
@@ -4728,6 +4731,8 @@ export default function EuropeNetworkMapApp() {
   // representative most-frequent place. Dataset changes reset the temporary
   // visualization override so settings cannot leak from one upload into another.
   useEffect(() => {
+    setMapAppearance(GRAPH_APPEARANCE_DEFAULTS);
+    setMapAppearanceDraft(GRAPH_APPEARANCE_DEFAULTS);
     setGeographicAnchorSettings({ selectedRoles: [], includeMostFrequent: true });
     setGeographicRelationshipLineSettings({
       lineAnchorRule: 'event-location',
@@ -7332,6 +7337,10 @@ export default function EuropeNetworkMapApp() {
       defaultShowPlaceLabels: true,
       defaultShowEntityLabels: false,
       hasEntityGeography: Boolean(availabilityGeographicEntityNetworkSemantics.locations.length || availabilityGeographicEntityNetworkSemantics.relationships.length),
+      appearance: mapAppearance,
+      appearanceDraft: mapAppearanceDraft,
+      onAppearancePreview: (next) => setMapAppearanceDraft(normalizeGraphAppearance(next)),
+      onAppearanceApply: () => setMapAppearance(mapAppearanceDraft),
       onApply: applyGeographicMapSettings,
     },
   };
