@@ -21,6 +21,8 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './PeridotEvidenceWorkspace.css';
 import { MAP_CLUSTERING_DEFAULTS, normalizeMapClustering, mapClusteringTuning } from './peridotMapClustering.mjs';
+import { buildNetworkViewportTargets, centerNetworkViewport } from './peridotNetworkViewport.mjs';
+import { NETWORK_SETTINGS_DEFAULTS, NETWORK_SPACING, normalizeNetworkSettings, normalizeNetworkSpacing, scaleSettledNetworkGraph } from './peridotNetworkSettings.mjs';
 import { GRAPH_APPEARANCE_DEFAULTS, graphAppearanceTuning, graphScreenRadius, normalizeGraphAppearance } from './peridotGraphAppearance.mjs';
 import { getPeridotResearchTrailLabel } from './peridotResearchTrailLabels.mjs';
 import { geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo';
@@ -2460,9 +2462,14 @@ function SvgMap({
   const maxScale = showGeographicBackdrop && projectionMode === PERIDOT_PROJECTION_WEB_MERCATOR
     ? mercatorScaleForTileZoom(width, height, PERIDOT_TEST_MAX_TILE_ZOOM)
     : 160;
+  const isForceNetwork = initialFocusStrategy === 'force-dense-cluster' && !showGeographicBackdrop;
+  const networkViewportTargets = useMemo(() => isForceNetwork ? buildNetworkViewportTargets({
+    nodes, edges, width, height, showLabels, maxScale,
+    tuning: { ...graphAppearanceTuning(GRAPH_APPEARANCE_DEFAULTS), ...zoomTuning },
+  }) : null, [isForceNetwork, nodes, edges, width, height, showLabels, maxScale, zoomTuning]);
   const minScale = showGeographicBackdrop && projectionMode === PERIDOT_PROJECTION_WEB_MERCATOR
     ? mercatorScaleForTileZoom(width, height, PERIDOT_TEST_MIN_TILE_ZOOM)
-    : 0.6;
+    : isForceNetwork ? Math.min(0.6, networkViewportTargets?.fit.scale ?? 0.6) : 0.6;
   const clampScale = (scale) => Math.max(minScale, Math.min(maxScale, scale));
   const tileZoom = showGeographicBackdrop && projectionMode === PERIDOT_PROJECTION_WEB_MERCATOR
     ? mercatorTileZoom(width, height, view.scale)
@@ -2975,6 +2982,7 @@ function SvgMap({
     event.preventDefault();
     // Do not combine a transient wheel transform with an active pointer pan.
     if (dragState) return;
+    if (isForceNetwork) stopControlAnimation();
     const svg = svgRef.current;
     if (!svg || !transientViewportRef.current) return;
 
@@ -3213,11 +3221,18 @@ function SvgMap({
     animationFrameRef.current = requestAnimationFrame(tick);
   };
 
-  const resetView = () => {
+  const animateToView = (targetView) => {
+    if (!targetView) return;
     stopControlAnimation();
     const duration = 220;
-    const startView = { ...view };
-    const targetView = defaultView;
+    const startView = { ...(isForceNetwork ? transientWheelViewRef.current || view : view) };
+    if (isForceNetwork && transientWheelViewRef.current) {
+      if (wheelCommitTimerRef.current != null) window.clearTimeout(wheelCommitTimerRef.current);
+      wheelCommitTimerRef.current = null;
+      transientWheelViewRef.current = null;
+      clearTransientPanAfterCommitRef.current = true;
+      setView(startView);
+    }
     let startTime = null;
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const tick = (now) => {
@@ -3237,6 +3252,10 @@ function SvgMap({
     };
     animationFrameRef.current = requestAnimationFrame(tick);
   };
+
+  const resetView = () => animateToView(defaultView);
+  const recenterNetwork = () => animateToView(centerNetworkViewport(networkViewportTargets, width, height, transientWheelViewRef.current?.scale ?? view.scale));
+  const fitNetwork = () => animateToView(networkViewportTargets?.fit);
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[var(--map-canvas-bg)]" style={{ userSelect: 'none', WebkitUserSelect: 'none' }}>
@@ -3571,6 +3590,10 @@ function SvgMap({
         onZoomOut={() => startControlAnimation('zoomOut')}
         onStop={stopControlAnimation}
         onReset={resetView}
+        isNetwork={isForceNetwork}
+        networkViewportAvailable={Boolean(networkViewportTargets)}
+        onRecenter={recenterNetwork}
+        onFitNetwork={fitNetwork}
       />
     </div>
   );
@@ -4623,12 +4646,15 @@ export default function EuropeNetworkMapApp() {
   const [mapAppearanceDraft, setMapAppearanceDraft] = useState(GRAPH_APPEARANCE_DEFAULTS);
   const [mapClustering, setMapClustering] = useState(MAP_CLUSTERING_DEFAULTS);
   const [mapClusteringDraft, setMapClusteringDraft] = useState(MAP_CLUSTERING_DEFAULTS);
+  const [networkSettings, setNetworkSettings] = useState(NETWORK_SETTINGS_DEFAULTS);
+  const [networkSettingsDraft, setNetworkSettingsDraft] = useState(NETWORK_SETTINGS_DEFAULTS);
+  const [networkSpacing, setNetworkSpacing] = useState(NETWORK_SPACING.defaultValue);
   const zoomTuning = useMemo(() => ({
     ...graphAppearanceTuning(
-    visualizationsWorkspacePanel === 'geographic-map' ? mapAppearanceDraft : GRAPH_APPEARANCE_DEFAULTS
+    visualizationsWorkspacePanel === 'geographic-map' ? mapAppearanceDraft : networkSettingsDraft.appearance
   ),
-    ...(visualizationsWorkspacePanel === 'geographic-map' ? mapClusteringTuning(mapClusteringDraft) : {}),
-  }), [visualizationsWorkspacePanel, mapAppearanceDraft, mapClusteringDraft]);
+    ...mapClusteringTuning(visualizationsWorkspacePanel === 'geographic-map' ? mapClusteringDraft : networkSettingsDraft.clustering),
+  }), [visualizationsWorkspacePanel, mapAppearanceDraft, mapClusteringDraft, networkSettingsDraft]);
   const [themeTuning, setThemeTuning] = useState(THEME_DEFAULTS);
   const [themePresetKey, setThemePresetKey] = useState('peridot');
 
@@ -4741,6 +4767,9 @@ export default function EuropeNetworkMapApp() {
     setMapAppearanceDraft(GRAPH_APPEARANCE_DEFAULTS);
     setMapClustering(MAP_CLUSTERING_DEFAULTS);
     setMapClusteringDraft(MAP_CLUSTERING_DEFAULTS);
+    setNetworkSettings(NETWORK_SETTINGS_DEFAULTS);
+    setNetworkSettingsDraft(NETWORK_SETTINGS_DEFAULTS);
+    setNetworkSpacing(NETWORK_SPACING.defaultValue);
     setGeographicAnchorSettings({ selectedRoles: [], includeMostFrequent: true });
     setGeographicRelationshipLineSettings({
       lineAnchorRule: 'event-location',
@@ -5202,7 +5231,7 @@ export default function EuropeNetworkMapApp() {
     }
 
     if (personGraphLayoutMode === 'force') {
-      return playbackForcePersonGraph;
+      return scaleSettledNetworkGraph(playbackForcePersonGraph, networkSpacing, mapViewportSize.width, mapViewportSize.height);
     }
 
     return semanticPersonGraph;
@@ -5210,6 +5239,7 @@ export default function EuropeNetworkMapApp() {
     personGraphLayoutMode,
     semanticPersonGraph,
     playbackForcePersonGraph,
+    networkSpacing,
     filteredRowsByTime,
     geographicRelationshipRows,
     mapViewportSize.width,
@@ -6708,7 +6738,7 @@ export default function EuropeNetworkMapApp() {
     handleNodeHover: handleNodeHoverWithHighlight,
     handleNodeLeave: clearHoveredNodeHighlight,
     handleNodeClick,
-    showLabels,
+    showLabels: visualizationsWorkspacePanel === 'force-directed' ? networkSettingsDraft.showLabels : showLabels,
     activeAnimationEdgeIds,
     activeAnimationNodeIds,
     viewMode,
@@ -7327,6 +7357,31 @@ export default function EuropeNetworkMapApp() {
       defaultExportTitle: pageTitle,
     },
     visualizationAvailability,
+    networkControls: {
+      settings: networkSettings,
+      draft: networkSettingsDraft,
+      spacing: networkSpacing,
+      onPreview: (next) => {
+        const normalized = normalizeNetworkSettings(next);
+        if (JSON.stringify(normalized.clustering) !== JSON.stringify(networkSettingsDraft.clustering)) {
+          if (selectedSelection?.kind === 'cluster') clearSelection();
+          setHoveredNodeId('');
+          setHoveredEdgeId('');
+          setHoverCard(null);
+        }
+        setNetworkSettingsDraft(normalized);
+      },
+      onApply: () => setNetworkSettings(networkSettingsDraft),
+      onSpacingChange: (next) => {
+        const normalized = normalizeNetworkSpacing(next);
+        if (normalized === networkSpacing) return;
+        setNetworkSpacing(normalized);
+        if (selectedSelection?.kind === 'cluster') clearSelection();
+        setHoveredNodeId('');
+        setHoveredEdgeId('');
+        setHoverCard(null);
+      },
+    },
     geographicAnchorControls: {
       availableRoles: geographicAnchorRoleOptions,
       selectedRoles: geographicAnchorSettings.selectedRoles,

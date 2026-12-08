@@ -29,6 +29,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MAP_CLUSTERING_DEFAULTS, MAP_CLUSTERING_DISTANCE_RANGE, normalizeMapClustering } from './peridotMapClustering.mjs';
+import { NETWORK_SETTINGS_DEFAULTS, NETWORK_SPACING, normalizeNetworkSettings, stepNetworkSpacing } from './peridotNetworkSettings.mjs';
 import { GRAPH_APPEARANCE_DEFAULTS, GRAPH_APPEARANCE_GROUPS, normalizeGraphAppearance } from './peridotGraphAppearance.mjs';
 
 import { PeridotChartsIIFoundation } from './PeridotChartsIIFoundation.jsx';
@@ -618,6 +619,90 @@ function GeographicMapSettingsPanel({ controls }) {
   );
 }
 
+function NetworkSettingsPanel({ controls }) {
+  const [isOpen, setIsOpen] = useState(false);
+  if (!controls) return null;
+  const draft = normalizeNetworkSettings(controls.draft);
+  const appearanceDraft = draft.appearance;
+  const clusteringDraft = draft.clustering;
+  const isDirty = JSON.stringify(draft) !== JSON.stringify(normalizeNetworkSettings(controls.settings));
+  const previewAppearance = next => controls.onPreview({ ...draft, appearance: next });
+  const previewClustering = next => controls.onPreview({ ...draft, clustering: next });
+  const sectionClass = 'mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2';
+  const summaryClass = "cursor-pointer [font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] px-1 py-0.5 text-[15px] font-bold leading-tight text-[var(--peridot-color-hex-172b20)]";
+  const spacingButton = 'flex h-7 w-8 items-center justify-center rounded-full text-sm font-bold hover:bg-[var(--peridot-color-hex-f5ecd2)] disabled:opacity-40 focus-visible:ring-2';
+  return (
+    <div className="pointer-events-none absolute bottom-3 right-3 top-3 z-[120] flex min-h-0 w-72 flex-col items-end gap-1.5" style={{ maxWidth: 'calc(100% - 1.5rem)' }}>
+      <button type="button" onClick={() => setIsOpen(value => !value)} aria-expanded={isOpen} aria-controls="peridot-network-settings-panel" className="pointer-events-auto inline-flex h-9 shrink-0 items-center gap-2 rounded-full border border-[var(--peridot-role-ornament-line-muted)] bg-[var(--peridot-color-hex-102c20)] px-4 text-[11px] font-extrabold tracking-[0.04em] text-[var(--peridot-color-hex-fff8e8)] shadow-[0_9px_22px_rgba(0,0,0,0.22)] focus-visible:ring-2">
+        <span aria-hidden="true">⚙</span> Network settings
+      </button>
+      <div className="pointer-events-auto flex shrink-0 items-center gap-1 rounded-full border border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fffaf0)] p-1 text-[var(--peridot-color-hex-203429)] shadow-sm" role="group" aria-label="Network spacing">
+        <button type="button" className={spacingButton} aria-label="Compress network" title="Compress network" disabled={controls.spacing <= NETWORK_SPACING.min} onClick={() => controls.onSpacingChange(stepNetworkSpacing(controls.spacing, -1))}>−</button>
+        <button type="button" className="rounded px-1 text-[11px] font-semibold tabular-nums focus-visible:ring-2" title="Reset network spacing" aria-label={`Spacing ${controls.spacing} percent; reset spacing`} onClick={() => controls.onSpacingChange(NETWORK_SPACING.defaultValue)}>Spacing · {controls.spacing}%</button>
+        <button type="button" className={spacingButton} aria-label="Expand network" title="Expand network" disabled={controls.spacing >= NETWORK_SPACING.max} onClick={() => controls.onSpacingChange(stepNetworkSpacing(controls.spacing, 1))}>+</button>
+      </div>
+      {isOpen && <div id="peridot-network-settings-panel" className="pointer-events-auto flex min-h-0 w-full flex-col overflow-hidden rounded-2xl border border-[var(--peridot-color-hex-bfa46d)] bg-[var(--peridot-color-hex-fffaf0)] p-2.5 text-[var(--peridot-color-hex-203429)] shadow-[0_16px_38px_rgba(0,0,0,0.3)]">
+        <div className="flex shrink-0 items-center justify-between gap-3">
+          <div><h3 className="[font-family:Georgia,'Palatino_Linotype','Book_Antiqua',Palatino,serif] text-[19px] font-bold leading-tight">Network settings</h3>
+          <p className="mt-0.5 text-[9px] leading-[1.35] text-[var(--peridot-color-hex-6f6554)]">Settings preview live. Apply commits changes.</p></div>
+          <button type="button" aria-label="Close network settings" onClick={() => setIsOpen(false)} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-f5ecd2)] text-sm font-bold focus-visible:ring-2">×</button>
+        </div>
+        <div className="min-h-0 overflow-y-auto overscroll-contain" role="region" aria-label="Network settings options" tabIndex={0}>
+          <details className={sectionClass}>
+            <summary className={summaryClass}>Node labels</summary>
+            <label className="mt-2 flex items-center gap-2 rounded-lg border border-[var(--peridot-color-hex-d8c79a)] p-2.5 text-[13px] font-semibold"><input type="checkbox" checked={draft.showLabels} onChange={event => controls.onPreview({ ...draft, showLabels: event.target.checked })}/>People / entities</label>
+          </details>
+          <details className={sectionClass}>
+            <summary className={summaryClass}>Clustering</summary>
+            <p className="px-1 text-[10px] text-[var(--peridot-color-hex-6f6554)]">Group nearby network nodes.</p>
+              {(
+                <div className="mt-1.5 rounded-lg border border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
+                  <label className="flex items-center gap-2 text-[13px] font-semibold">
+                    <input type="checkbox" checked={clusteringDraft.enabled} onChange={event => previewClustering({ ...clusteringDraft, enabled: event.target.checked })} />
+                    <span>Cluster nearby nodes</span>
+                  </label>
+                  <label className="mt-2 block text-[12px]">
+                    <span className="flex justify-between gap-2"><span>Clustering distance</span><span className="tabular-nums">{clusteringDraft.distance} px</span></span>
+                    <input type="range" className="block w-full accent-[#345B46] disabled:opacity-40" aria-label="Clustering distance" {...MAP_CLUSTERING_DISTANCE_RANGE} disabled={!clusteringDraft.enabled} value={clusteringDraft.distance} onChange={event => previewClustering({ ...clusteringDraft, distance: Number(event.target.value) })} />
+                  </label>
+                  <p className="mt-2 text-[10px] leading-snug text-[var(--peridot-color-hex-6f6554)]">Higher distances group more nearby points. This changes cluster membership, not symbol size or settled node positions. Coincident points may overlap when clustering is off.</p>
+                  <button type="button" className="mt-2 rounded-full border px-2 py-1 text-[10px]" onClick={() => previewClustering(MAP_CLUSTERING_DEFAULTS)}>Reset clustering</button>
+                </div>
+              )}
+          </details>
+          <details className={sectionClass}>
+            <summary className={summaryClass}>Appearance</summary>
+            <p className="px-1 text-[10px] text-[var(--peridot-color-hex-6f6554)]">Node size, cluster size, edge width…</p>
+              {(
+                <div className="mt-1.5 rounded-lg border border-[var(--peridot-color-hex-d8c79a)] bg-[var(--peridot-color-hex-fbf7ea)] p-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[10px] leading-snug text-[var(--peridot-color-hex-6f6554)]">Preview changes directly on the network. Reset appearance restores the recommended settings.</p>
+                    <button type="button" className="shrink-0 rounded-full border px-2 py-1 text-[10px]" onClick={() => previewAppearance(GRAPH_APPEARANCE_DEFAULTS)}>Reset appearance</button>
+                  </div>
+                  {GRAPH_APPEARANCE_GROUPS.map((group) => (
+                    <details key={group.label} className="mt-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
+                      <summary className="cursor-pointer text-[13px] font-semibold">{group.label}</summary>
+                      {group.controls.map((control) => (
+                        <label key={control.key} className="mt-2 block text-[12px]">
+                          <span className="flex justify-between gap-2"><span>{control.label}</span><span className="tabular-nums">{appearanceDraft[control.key]}%</span></span>
+                          <input type="range" className="block w-full accent-[#345B46]" aria-label={`${group.label} ${control.label}`} min={control.min} max={control.max} step={control.step} value={appearanceDraft[control.key]} onChange={(event) => previewAppearance({ ...appearanceDraft, [control.key]: Number(event.target.value) })} />
+                        </label>
+                      ))}
+                    </details>
+                  ))}
+                </div>
+              )}
+          </details>
+        </div>
+        <div className="mt-2 flex shrink-0 items-center justify-between gap-2 border-t border-[var(--peridot-color-hex-d8c79a)] pt-2">
+          <button type="button" onClick={() => controls.onPreview(NETWORK_SETTINGS_DEFAULTS)} className="rounded-full border border-[var(--peridot-color-hex-bfa46d)] bg-[var(--peridot-color-hex-f5ecd2)] px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.12em] focus-visible:ring-2">Reset</button>
+          <button type="button" onClick={controls.onApply} disabled={!isDirty} className="rounded-full border border-[var(--peridot-color-hex-b58b42)] bg-[var(--peridot-color-hex-173120)] px-4 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[var(--peridot-color-hex-fff8e8)] disabled:opacity-40 focus-visible:ring-2">Apply</button>
+        </div>
+      </div>}
+    </div>
+  );
+}
+
 function CompatibilityStatusPill({ available, light = false }) {
   return (
     <span
@@ -1105,6 +1190,7 @@ export function PeridotVisualizationsWorkspace({
   analyticsWorkspaceProps,
   visualizationAvailability,
   geographicAnchorControls,
+  networkControls,
   onSelectGeographicMap,
   onSelectForceDirected,
   onSelectTimeline,
@@ -1393,6 +1479,8 @@ export function PeridotVisualizationsWorkspace({
         <MapStageComponent {...mapStageProps} />
         {selectedTool === VISUALIZATION_TOOLS.GEOGRAPHIC_MAP ? (
           <GeographicMapSettingsPanel controls={geographicAnchorControls} />
+        ) : selectedTool === VISUALIZATION_TOOLS.FORCE_NETWORK ? (
+          <NetworkSettingsPanel controls={networkControls} />
         ) : null}
       </div>
     );

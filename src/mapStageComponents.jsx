@@ -112,11 +112,15 @@ export function MapControlsOverlay({
   onZoomOut,
   onStop,
   onReset,
+  isNetwork = false,
+  networkViewportAvailable = false,
+  onRecenter,
+  onFitNetwork,
 }) {
   const controlClassName = 'peridot-visualize-map-control flex h-9 w-9 items-center justify-center rounded-full border border-[var(--peridot-color-hex-d8c79a)] bg-[color-mix(in_srgb,var(--peridot-color-hex-fffaf0)_94%,transparent)] text-[var(--peridot-color-hex-203429)] shadow-[0_7px_18px_rgba(0,0,0,0.22)] backdrop-blur-sm transition hover:border-[var(--peridot-role-ornament-line)] hover:bg-[var(--peridot-color-hex-f5ecd2)] focus:outline-none focus:ring-2 focus:ring-[var(--peridot-color-hex-d6a36a-a60)]';
 
   return (
-    <div className="pointer-events-auto absolute right-[184px] top-3 z-[110] flex items-center gap-2.5" aria-label="Map view controls">
+    <div className="pointer-events-auto absolute right-[184px] top-3 z-[110] flex items-center gap-2.5" aria-label={isNetwork ? "Network view controls" : "Map view controls"}>
       <button
         type="button"
         onMouseDown={onZoomOut}
@@ -149,12 +153,24 @@ export function MapControlsOverlay({
           <path d="M5.8 8.5h5.4M8.5 5.8v5.4M12.2 12.2l4 4" />
         </svg>
       </button>
+      {isNetwork && <>
+        <button type="button" onClick={onRecenter} disabled={!networkViewportAvailable} className={`${controlClassName} disabled:opacity-40`} aria-label="Recenter network" title="Recenter network (keep zoom)">
+          <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <circle cx="10" cy="10" r="5.5"/><circle cx="10" cy="10" r="1.5"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3"/>
+          </svg>
+        </button>
+        <button type="button" onClick={onFitNetwork} disabled={!networkViewportAvailable} className={`${controlClassName} disabled:opacity-40`} aria-label="Fit entire network" title="Fit entire visible network">
+          <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M7 3H3v4M13 3h4v4M7 17H3v-4M13 17h4v-4"/><path d="M7 7h6v6H7z"/>
+          </svg>
+        </button>
+      </>}
       <button
         type="button"
         onClick={onReset}
         className={controlClassName}
-        aria-label="Reset map view"
-        title="Reset map view"
+        aria-label={isNetwork ? "Focus dense network" : "Reset map view"}
+        title={isNetwork ? "Focus dense network" : "Reset map view"}
       >
         <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="M7 3.5H3.5V7M13 3.5h3.5V7M7 16.5H3.5V13M13 16.5h3.5V13" />
