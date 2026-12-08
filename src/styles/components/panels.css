@@ -269,3 +269,44 @@
   border-color: var(--peridot-role-ornament-paper-rule, #d7cabc);
   box-shadow: var(--pd-shadow-low, 0 1px 3px rgb(0 0 0 / .08));
 }
+
+/* FS1: Native fullscreen preserves the existing workspace subtree. */
+.peridot-fullscreen-workspace:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: var(--peridot-role-interface-panel-background, #f5efe4);
+}
+.peridot-visualize-header-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) auto minmax(150px, 1fr);
+  align-items: center;
+  min-height: 40px;
+  gap: 8px;
+}
+.peridot-visualize-header-row > nav { grid-column: 2; flex-wrap: wrap; }
+.peridot-visualize-header-actions {
+  grid-column: 3;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+.peridot-visualize-fullscreen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid;
+  border-radius: 9999px;
+}
+.peridot-visualize-fullscreen:disabled { opacity: .5; cursor: not-allowed; }
+.peridot-fullscreen-status { margin: 0 0 4px; text-align: right; font-size: 11px; }
+@media (max-width: 850px) {
+  .peridot-visualize-header-row { display: flex; flex-wrap: wrap; justify-content: center; padding: 4px 0; }
+  .peridot-visualize-header-actions { margin-left: auto; }
+}

@@ -172,7 +172,7 @@ function FloatingVisualizationMenu({
         {children}
       </div>
     </>,
-    document.body
+    document.fullscreenElement || document.body
   );
 }
 
@@ -891,6 +891,19 @@ function VisualizationExportMenu({ exportControls, activeVisualizationLabel, com
     }
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const measure = () => {
+      if (menuAnchorRef.current) setMenuAnchorRect(menuAnchorRef.current.getBoundingClientRect());
+    };
+    document.addEventListener('fullscreenchange', measure);
+    window.addEventListener('resize', measure);
+    return () => {
+      document.removeEventListener('fullscreenchange', measure);
+      window.removeEventListener('resize', measure);
+    };
+  }, [isOpen]);
+
   if (!exportControls) return null;
 
   const {
@@ -1203,6 +1216,7 @@ export function PeridotVisualizationsWorkspace({
   onOpenSearch,
   timelineControlsProps,
   exportControls,
+  fullscreenControls,
 }) {
   const availability = {
     rowCount: 0,
@@ -1433,8 +1447,8 @@ export function PeridotVisualizationsWorkspace({
   ];
 
   // Charts II exports from its Builder; Map/Network retain the header action.
-  const activeExportControls = selectedTool === VISUALIZATION_TOOLS.CHARTS_II
-    ? null : exportControls;
+  const activeExportControls = [VISUALIZATION_TOOLS.GEOGRAPHIC_MAP, VISUALIZATION_TOOLS.FORCE_NETWORK].includes(selectedTool)
+    && selectedDefinition.available ? exportControls : null;
 
   const renderWorkspaceBody = () => {
     if (!selectedDefinition.available) {
@@ -1490,7 +1504,7 @@ export function PeridotVisualizationsWorkspace({
   return (
     <section className="peridot-visualize-shell flex h-full min-h-0 flex-col overflow-hidden bg-[var(--peridot-color-hex-04160f)] text-[var(--peridot-color-hex-fbf7ea)]">
       <header className="peridot-visualize-header relative shrink-0 border-b border-[var(--peridot-color-hex-dfe9c8-a20)] px-4">
-        <div className="flex min-h-10 min-w-0 items-center justify-center">
+        <div className="peridot-visualize-header-row">
           <nav
             className="flex min-w-0 items-center justify-center gap-1"
             aria-label="Visualization modes"
@@ -1511,16 +1525,34 @@ export function PeridotVisualizationsWorkspace({
             })}
           </nav>
 
-          {activeExportControls ? (
-            <div className="absolute right-4 top-1/2 shrink-0 -translate-y-1/2">
+          <div className="peridot-visualize-header-actions">
+            {activeExportControls ? (
               <VisualizationExportMenu
                 exportControls={activeExportControls}
                 activeVisualizationLabel={activeVisualizationLabel}
                 compact
               />
-            </div>
-          ) : null}
+            ) : null}
+            <button
+              type="button"
+              className="peridot-visualize-export peridot-visualize-fullscreen"
+              aria-label={fullscreenControls?.active ? 'Exit fullscreen' : 'Enter fullscreen'}
+              title={fullscreenControls?.available
+                ? (fullscreenControls.active ? 'Exit fullscreen (Esc)' : 'Enter fullscreen')
+                : 'Fullscreen is unavailable in this browser or context'}
+              aria-pressed={Boolean(fullscreenControls?.active)}
+              disabled={!fullscreenControls?.available || fullscreenControls?.pending}
+              onClick={fullscreenControls?.toggle}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={fullscreenControls?.active
+                  ? 'M3 9h6V3 M21 9h-6V3 M3 15h6v6 M21 15h-6v6'
+                  : 'M9 3H3v6 M15 3h6v6 M3 15v6h6 M21 15v6h-6'} />
+              </svg>
+            </button>
+          </div>
         </div>
+        {fullscreenControls?.error ? <p role="status" className="peridot-fullscreen-status">{fullscreenControls.error}</p> : null}
       </header>
 
       <div className="relative z-[20] flex min-h-0 flex-1 flex-col gap-3 px-4 pb-4 pt-3">

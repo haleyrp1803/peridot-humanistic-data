@@ -20,6 +20,7 @@
 // Core React hooks used throughout the app.
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './PeridotEvidenceWorkspace.css';
+import { usePeridotFullscreen } from './usePeridotFullscreen.js';
 import { MAP_CLUSTERING_DEFAULTS, normalizeMapClustering, mapClusteringTuning } from './peridotMapClustering.mjs';
 import { buildNetworkViewportTargets, centerNetworkViewport, buildNetworkFollowView } from './peridotNetworkViewport.mjs';
 import { NETWORK_SETTINGS_DEFAULTS, NETWORK_SPACING, normalizeNetworkSettings, normalizeNetworkSpacing, scaleSettledNetworkGraph } from './peridotNetworkSettings.mjs';
@@ -4327,6 +4328,9 @@ export default function EuropeNetworkMapApp() {
   // as full workspace modes. Search and Inspector remain internal/compatibility
   // routes because the simplified product menu now presents a smaller stack.
   const [workspaceMode, setWorkspaceMode] = useState(DEFAULT_PERIDOT_WORKSPACE_MODE);
+  const { targetRef: fullscreenWorkspaceRef, controls: fullscreenControls } = usePeridotFullscreen(
+    [PERIDOT_WORKSPACE_MODES.VISUALIZATIONS, PERIDOT_WORKSPACE_MODES.INSPECTOR].includes(workspaceMode),
+  );
   const [datasetRequiredDestination, setDatasetRequiredDestination] = useState('visualize');
   const [visualizationsWorkspacePanel, setVisualizationsWorkspacePanel] = useState('geographic-map');
   const [isTutorialActive, setIsTutorialActive] = useState(false);
@@ -7384,6 +7388,7 @@ export default function EuropeNetworkMapApp() {
   };
 
   const visualizationWorkspaceProps = {
+    fullscreenControls,
     pageTitle,
     setPageTitle,
     mapStageProps,
@@ -7727,7 +7732,7 @@ export default function EuropeNetworkMapApp() {
           onOpenTutorials={openTutorialsWorkspace}
           onOpenAbout={openLearnMoreWorkspaceFromMenu}
         />
-        <div className="relative min-h-0 flex-1">
+        <div ref={fullscreenWorkspaceRef} className="peridot-fullscreen-workspace relative min-h-0 flex-1">
         {/*
           CONTROL PANEL MOUNT POINT
           This is where the entire left control-panel subtree enters the app.

@@ -41,7 +41,7 @@ test('retirement does not remove required shared styling and export boundaries',
   assert.equal(existsSync(join(root, 'analyticsDerivationHelpers.js')), true);
   assert.equal(existsSync(join(root, 'analyticsChartComponents.jsx')), true);
   assert.equal(existsSync(join(root, 'exportHelpers.js')), true);
-  assert.match(workspace, /selectedTool === VISUALIZATION_TOOLS\.CHARTS_II\s*\?\s*null\s*:\s*exportControls/);
+  assert.match(workspace, /const activeExportControls = \[VISUALIZATION_TOOLS\.GEOGRAPHIC_MAP, VISUALIZATION_TOOLS\.FORCE_NETWORK\]\.includes\(selectedTool\)\s*&& selectedDefinition\.available \? exportControls : null/);
   assert.match(read('PeridotChartsIIFoundation.jsx'), /downloadChartsIIPng/);
 });
 
