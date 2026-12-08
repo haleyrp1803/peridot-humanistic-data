@@ -21,6 +21,8 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './PeridotEvidenceWorkspace.css';
 import { usePeridotFullscreen } from './usePeridotFullscreen.js';
+import { shouldHandleInspectorEscape } from './peridotFullscreen.mjs';
+import { NETWORK_LAYOUT_SIZE, resizeCenteredView } from './peridotViewportResize.mjs';
 import { MAP_CLUSTERING_DEFAULTS, normalizeMapClustering, mapClusteringTuning } from './peridotMapClustering.mjs';
 import { buildNetworkViewportTargets, centerNetworkViewport, buildNetworkFollowView } from './peridotNetworkViewport.mjs';
 import { NETWORK_SETTINGS_DEFAULTS, NETWORK_SPACING, normalizeNetworkSettings, normalizeNetworkSpacing, scaleSettledNetworkGraph } from './peridotNetworkSettings.mjs';
@@ -2459,6 +2461,7 @@ function SvgMap({
   const showDetailTiles = true; // CARTO displays watermarked preview tiles when no key is configured.
   const animationFrameRef = useRef(null);
   const followDestinationRef = useRef(null);
+  const resizedFollowFrameRef = useRef(false);
   const holdActionRef = useRef(null);
   const hasInitializedViewRef = useRef(false);
   const lastViewResetKeyRef = useRef('');
@@ -2707,6 +2710,13 @@ function SvgMap({
     setBasemapError(basemapFeatures.length ? '' : 'Basemap unavailable');
   }, [basemapFeatures.length]);
 
+  const resizeStageView = (camera, previous) => constrainGeographicView(resizeCenteredView(
+    camera, previous, { width, height },
+    showGeographicBackdrop ? createWorldProjection(previous.width, previous.height, projectionMode) : null,
+    showGeographicBackdrop ? createWorldProjection(width, height, projectionMode) : null,
+    clampScale,
+  ));
+
   useEffect(() => {
     // Wait for dataset-derived chronology roles and full-range initialization
     // before taking the one-time geographic fit. Otherwise an intermediate
@@ -2725,7 +2735,7 @@ function SvgMap({
       ? viewStateRef.current.view
       : null;
     skipViewPersistenceRef.current = true;
-    setView(remembered || defaultView);
+    setView(remembered ? resizeStageView(remembered, viewStateRef.current.viewportSize || { width, height }) : defaultView);
     hasInitializedViewRef.current = true;
     lastViewResetKeyRef.current = viewResetKey;
     lastViewportSizeRef.current = { width, height };
@@ -2737,7 +2747,7 @@ function SvgMap({
       skipViewPersistenceRef.current = false;
       return;
     }
-    viewStateRef.current = { resetKey: viewResetKey, view };
+    viewStateRef.current = { resetKey: viewResetKey, view, viewportSize: { width, height } };
   }, [view, viewResetKey, viewStateRef]);
 
   useLayoutEffect(() => {
@@ -2767,36 +2777,37 @@ function SvgMap({
 
     if (!deltaWidth && !deltaHeight) return;
 
-    // Geographic SVG coordinates are reprojected when the viewport changes
-    // size. Preserve the geographic point beneath the old screen center rather
-    // than only shifting the pixel translation: the underlying projection's
-    // translate/scale can change too. Force layout keeps its original rule.
-    setView((prev) => {
-      const centeredTranslation = {
-        ...prev,
-        tx: prev.tx + deltaWidth / 2,
-        ty: prev.ty + deltaHeight / 2,
-      };
-      if (!showGeographicBackdrop || !Number.isFinite(prev.scale) || prev.scale <= 0) {
-        return centeredTranslation;
-      }
-
-      const oldProjection = createWorldProjection(previous.width, previous.height, projectionMode);
-      const newProjection = createWorldProjection(width, height, projectionMode);
-      const oldMapCenter = [
-        (previous.width / 2 - prev.tx) / prev.scale,
-        (previous.height / 2 - prev.ty) / prev.scale,
-      ];
-      const geographicCenter = oldProjection.invert(oldMapCenter);
-      const projectedCenter = geographicCenter && newProjection(geographicCenter);
-      if (!projectedCenter || !projectedCenter.every(Number.isFinite)) {
-        return centeredTranslation;
-      }
-      return {
-        ...prev,
-        tx: width / 2 - projectedCenter[0] * prev.scale,
-        ty: height / 2 - projectedCenter[1] * prev.scale,
-      };
+    // Cancel camera animations whose destination belongs to the old viewport.
+    // If following is active, immediately contain the current population in
+    // the resized frame; later playback updates retain their normal easing.
+    stopControlAnimation();
+    const pendingWheel = transientWheelViewRef.current;
+    const pendingGeographicDrag = liveGeographicDragCandidateRef.current;
+    if (liveGeographicDragFrameRef.current != null) {
+      cancelAnimationFrame(liveGeographicDragFrameRef.current);
+      liveGeographicDragFrameRef.current = null;
+    }
+    liveGeographicDragCandidateRef.current = null;
+    const pendingPan = dragState && !showGeographicBackdrop ? { ...transientPanDeltaRef.current } : null;
+    if (dragState) {
+      setDragState(null);
+      clearTransientPanAfterCommitRef.current = true;
+    }
+    if (pendingWheel) {
+      if (wheelCommitTimerRef.current != null) window.clearTimeout(wheelCommitTimerRef.current);
+      wheelCommitTimerRef.current = null;
+      transientWheelViewRef.current = null;
+      clearTransientPanAfterCommitRef.current = true;
+    }
+    resizedFollowFrameRef.current = true;
+    setView(prev => {
+      const camera = pendingWheel || pendingGeographicDrag || (pendingPan
+        ? { ...prev, tx: dragState.startTx + pendingPan.x, ty: dragState.startTy + pendingPan.y }
+        : prev);
+      const resized = resizeStageView(camera, previous);
+      return isForceNetwork && networkFollowActive
+        ? buildNetworkFollowView(networkViewportTargets, resized, width, height) || resized
+        : resized;
     });
 
     lastViewportSizeRef.current = { width, height };
@@ -3323,6 +3334,7 @@ function SvgMap({
   // Keep the current camera if the next population already fits; do not zoom
   // in automatically on shrinking concurrent frames. Empty frames are no-ops.
   useEffect(() => {
+    if (resizedFollowFrameRef.current) { resizedFollowFrameRef.current = false; return; }
     if (!isForceNetwork || !networkFollowActive || !networkViewportTargets || dragState) return;
     const target = buildNetworkFollowView(networkViewportTargets, followDestinationRef.current || transientWheelViewRef.current || view, width, height);
     if (target) followNetworkTo(target);
@@ -5172,10 +5184,11 @@ export default function EuropeNetworkMapApp() {
   // synchronous D3 ticks for every playback step.
   const stableForcePersonGraph = useMemo(() => {
     if (!isForceNetworkGeometryActive) return null;
+    // Fixed layout space is independent of measured stage dimensions.
     return buildPersonGraph(
       filteredRowsForActiveFilters,
-      mapViewportSize.width,
-      mapViewportSize.height,
+      NETWORK_LAYOUT_SIZE.width,
+      NETWORK_LAYOUT_SIZE.height,
       'force',
       '',
       { entityLabelById: entityDisplayLabelById }
@@ -5183,8 +5196,6 @@ export default function EuropeNetworkMapApp() {
   }, [
     isForceNetworkGeometryActive,
     filteredRowsForActiveFilters,
-    mapViewportSize.width,
-    mapViewportSize.height,
     entityDisplayLabelById,
   ]);
 
@@ -5271,6 +5282,10 @@ export default function EuropeNetworkMapApp() {
     return { nodes, edges };
   }, [filteredRowsByTime, semanticPersonGraph, stableForcePersonGraph]);
 
+  const spacedForcePersonGraph = useMemo(() => isForceNetworkGeometryActive
+    ? scaleSettledNetworkGraph(playbackForcePersonGraph, networkSpacing, NETWORK_LAYOUT_SIZE.width, NETWORK_LAYOUT_SIZE.height)
+    : null, [isForceNetworkGeometryActive, playbackForcePersonGraph, networkSpacing]);
+
   const personGraph = useMemo(() => {
     if (personGraphLayoutMode === 'geographic') {
       const cached = geographicPersonGraphCacheRef.current;
@@ -5318,15 +5333,14 @@ export default function EuropeNetworkMapApp() {
     }
 
     if (personGraphLayoutMode === 'force') {
-      return scaleSettledNetworkGraph(playbackForcePersonGraph, networkSpacing, mapViewportSize.width, mapViewportSize.height);
+      return spacedForcePersonGraph;
     }
 
     return semanticPersonGraph;
   }, [
     personGraphLayoutMode,
     semanticPersonGraph,
-    playbackForcePersonGraph,
-    networkSpacing,
+    spacedForcePersonGraph,
     filteredRowsByTime,
     geographicRelationshipRows,
     mapViewportSize.width,
@@ -5832,7 +5846,7 @@ export default function EuropeNetworkMapApp() {
 
   useEffect(() => {
     const handleInspectorEscape = (event) => {
-      if (event.key !== 'Escape') return;
+      if (!shouldHandleInspectorEscape(event, document, fullscreenControls.active)) return;
 
       if (
         inspectorPresentationMode === INSPECTOR_PRESENTATION_MODES.WORKSPACE
@@ -5851,7 +5865,7 @@ export default function EuropeNetworkMapApp() {
 
     window.addEventListener('keydown', handleInspectorEscape);
     return () => window.removeEventListener('keydown', handleInspectorEscape);
-  }, [inspectorPresentationMode, showRightSidebar]);
+  }, [inspectorPresentationMode, showRightSidebar, fullscreenControls.active]);
 
   const triggerDownload = (blob, filename) => {
     const url = makeDownloadUrl(blob);

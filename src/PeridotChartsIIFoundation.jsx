@@ -10,6 +10,7 @@
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { fullscreenPortalDestination } from './peridotFullscreen.mjs';
 import {getChartsIIAppearanceEntries, allocateChartsIIColors, chartsIIColorScope} from './chartsIIAppearance.js';
 import {RESERVED_UNCATEGORIZED_COLOR} from './peridotSharedCategoryColors.js';
 import {PeridotChartsIIAppearance} from './PeridotChartsIIAppearance.jsx';
@@ -260,6 +261,7 @@ function FoundationCatalogue({ onSelectChart, charts, profile }) {
 function InfoPopover({ label, compact = false, align = 'end', children }) {
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState(null);
+  const [portalHost, setPortalHost] = useState(() => fullscreenPortalDestination(document));
   const triggerRef = useRef(null);
   const popoverRef = useRef(null);
   const dismissTimer = useRef(null);
@@ -277,21 +279,37 @@ function InfoPopover({ label, compact = false, align = 'end', children }) {
   useEffect(() => () => {
     if (dismissTimer.current !== null) clearTimeout(dismissTimer.current);
   }, []);
+  useEffect(() => {
+    const syncHost = () => setPortalHost(fullscreenPortalDestination(document));
+    document.addEventListener('fullscreenchange', syncHost);
+    syncHost();
+    return () => document.removeEventListener('fullscreenchange', syncHost);
+  }, []);
   useLayoutEffect(() => {
-    if (!open || !triggerRef.current || !popoverRef.current) return;
-    const anchor = triggerRef.current.getBoundingClientRect();
-    const content = popoverRef.current.getBoundingClientRect();
-    const margin = 8;
-    // Use viewport-fixed portal coordinates. The configuration aside has
-    // overflow-y:auto; an absolute tooltip inside it is clipped regardless
-    // of whether it opens leftward or rightward.
-    const wantedX = align === 'right' ? anchor.right + margin : anchor.right - content.width;
-    const wantedY = align === 'right' ? anchor.top : anchor.bottom + 4;
-    setPosition({
-      left: Math.max(margin, Math.min(wantedX, window.innerWidth - content.width - margin)),
-      top: Math.max(margin, Math.min(wantedY, window.innerHeight - content.height - margin)),
-    });
-  }, [open, align]);
+    if (!open) return;
+    const measure = () => {
+      if (!triggerRef.current || !popoverRef.current) return;
+      const anchor = triggerRef.current.getBoundingClientRect();
+      const content = popoverRef.current.getBoundingClientRect();
+      const margin = 8;
+      // Use viewport-fixed portal coordinates. The configuration aside has
+      // overflow-y:auto; an absolute tooltip inside it is clipped regardless
+      // of whether it opens leftward or rightward.
+      const wantedX = align === 'right' ? anchor.right + margin : anchor.right - content.width;
+      const wantedY = align === 'right' ? anchor.top : anchor.bottom + 4;
+      setPosition({
+        left: Math.max(margin, Math.min(wantedX, window.innerWidth - content.width - margin)),
+        top: Math.max(margin, Math.min(wantedY, window.innerHeight - content.height - margin)),
+      });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    document.addEventListener('fullscreenchange', measure);
+    return () => {
+      window.removeEventListener('resize', measure);
+      document.removeEventListener('fullscreenchange', measure);
+    };
+  }, [open, align, portalHost]);
   return <span ref={triggerRef} className="relative inline-flex shrink-0"
     onMouseEnter={keepOpen} onMouseLeave={dismissIfOutside}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget) && !popoverRef.current?.contains(event.relatedTarget)) setOpen(false); }}
@@ -304,7 +322,7 @@ function InfoPopover({ label, compact = false, align = 'end', children }) {
       className="fixed z-[9999] w-[min(22rem,calc(100vw-1rem))] rounded-lg border border-[#d9c8a9] bg-[#fffaf0] p-3 text-left text-[12px] font-normal leading-relaxed text-[#52675a] shadow-[0_8px_24px_rgba(52,42,27,0.18)]"
       style={{ left: position?.left ?? -9999, top: position?.top ?? -9999 }}>
       {children}
-    </div>, document.body)}
+    </div>, portalHost)}
   </span>;
 }
 

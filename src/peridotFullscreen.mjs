@@ -19,3 +19,13 @@ export async function toggleWorkspaceFullscreen(doc, target) {
   if (!available) throw new Error('Fullscreen is unavailable in this browser or context.');
   await target.requestFullscreen();
 }
+
+// The browser owns Escape during native fullscreen. React state also covers
+// the interval between browser exit and the corresponding React update.
+export function shouldHandleInspectorEscape(event, doc, workspaceActive) {
+  return event?.key === 'Escape' && !event.defaultPrevented && !doc?.fullscreenElement && !workspaceActive;
+}
+
+export function fullscreenPortalDestination(doc) {
+  return doc.fullscreenElement || doc.body;
+}

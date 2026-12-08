@@ -35,6 +35,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { InspectorPanelContent } from './InspectorPanel.jsx';
+import { clampInspectorWidth } from './peridotViewportResize.mjs';
 
 // Keep this width preference independent of Inspector selection/history. The compact
 // shell unmounts on close, so component state alone cannot preserve the preference.
@@ -44,16 +45,14 @@ const MIN_COMPACT_INSPECTOR_WIDTH = 340;
 const MAX_COMPACT_INSPECTOR_WIDTH = 680;
 const MIN_VISUALIZATION_REMAINDER = 520;
 
-function clampCompactInspectorWidth(width) {
-  const available = typeof window === 'undefined' ? 1200 : window.innerWidth;
-  const ceiling = Math.min(MAX_COMPACT_INSPECTOR_WIDTH, Math.max(MIN_COMPACT_INSPECTOR_WIDTH, available - MIN_VISUALIZATION_REMAINDER));
-  return Math.max(MIN_COMPACT_INSPECTOR_WIDTH, Math.min(ceiling, Math.round(width)));
+function clampCompactInspectorWidth(width, available = typeof window === 'undefined' ? 1200 : window.innerWidth) {
+  return clampInspectorWidth(width, available, { min: MIN_COMPACT_INSPECTOR_WIDTH, max: MAX_COMPACT_INSPECTOR_WIDTH, remainder: MIN_VISUALIZATION_REMAINDER });
 }
 
 function readCompactInspectorWidth() {
   try {
     const stored = Number(window.sessionStorage.getItem(COMPACT_INSPECTOR_WIDTH_KEY));
-    return clampCompactInspectorWidth(Number.isFinite(stored) && stored > 0 ? stored : DEFAULT_COMPACT_INSPECTOR_WIDTH);
+    return Math.max(MIN_COMPACT_INSPECTOR_WIDTH, Math.min(MAX_COMPACT_INSPECTOR_WIDTH, Number.isFinite(stored) && stored > 0 ? stored : DEFAULT_COMPACT_INSPECTOR_WIDTH));
   } catch {
     return DEFAULT_COMPACT_INSPECTOR_WIDTH;
   }
@@ -91,14 +90,16 @@ export function LeftControlPanel({
   inspectorViewComponents,
 }) {
   const { showRightSidebar } = sidebarState;
-  const [panelWidth, setPanelWidth] = useState(readCompactInspectorWidth);
+  const [preferredWidth, setPreferredWidth] = useState(readCompactInspectorWidth);
+  const [availableWidth, setAvailableWidth] = useState(() => typeof window === 'undefined' ? 1200 : window.innerWidth);
+  const panelWidth = clampCompactInspectorWidth(preferredWidth, availableWidth);
   const [isResizing, setIsResizing] = useState(false);
   const resizeGuideRef = useRef(null);
   const resizeGestureRef = useRef(null);
 
   const commitWidth = (value) => {
     const nextWidth = clampCompactInspectorWidth(value);
-    setPanelWidth(nextWidth);
+    setPreferredWidth(nextWidth);
     try {
       window.sessionStorage.setItem(COMPACT_INSPECTOR_WIDTH_KEY, String(nextWidth));
     } catch {
@@ -112,14 +113,17 @@ export function LeftControlPanel({
       resizeGestureRef.current?.cancel?.();
     };
     const onWindowResize = () => {
-      setPanelWidth((current) => clampCompactInspectorWidth(current));
+      cancelGesture();
+      setAvailableWidth(window.innerWidth);
     };
     window.addEventListener('blur', cancelGesture);
     window.addEventListener('resize', onWindowResize);
+    document.addEventListener('fullscreenchange', onWindowResize);
     return () => {
       resizeGestureRef.current?.cancel?.();
       window.removeEventListener('blur', cancelGesture);
       window.removeEventListener('resize', onWindowResize);
+      document.removeEventListener('fullscreenchange', onWindowResize);
     };
   }, []);
 
