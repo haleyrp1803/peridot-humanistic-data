@@ -5,25 +5,24 @@
  * Evidence memberships on Timeline events. It NEVER mutates source rows,
  * category memberships, Search scope, or canonical research assertions.
  *
- * Pass 1 deliberately defines a pure, side-effect-free contract. Pass 2 will
- * expose the selections through a category editor; later bounded passes will
- * render multiple memberships and preserve the resulting configuration in the
- * Timeline's per-dataset session. No browser/server persistence is used here.
+ * Configuration and ordered automatic color assignments are session-only.
+ * Reconciliation never mutates its inputs; it draws random colors only for
+ * newly tracked identities. Callers retain the returned configuration so that
+ * subsequent resolution is stable. No browser/server persistence is used here.
  *
  * Stable category identity is the serialized [fieldKey, exact source value]
  * tuple. Never key categories by editable display names, symbols, list positions,
  * or colors. This matters for multi-valued Evidence and future project files.
  */
 
+import {AUTOMATIC_CATEGORY_COLORS, RESERVED_UNCATEGORIZED_COLOR} from './peridotSharedCategoryColors.js';
+import {allocateCategoryColors, categoryColorAssignments} from './peridotCategoryColorAllocation.js';
+
 export const TIMELINE_CATEGORY_CONFIG_VERSION = 1;
-export const TIMELINE_UNCATEGORIZED_COLOR = '#3B3B3B';
-export const TIMELINE_CATEGORY_COLORS = Object.freeze([
-  '#A63D2B', '#7C211E', '#B17B2C', '#D7A23D',
-  '#6C6A2D', '#7C8A6B', '#2E3D8C', '#3C7A7A',
-  '#2F6C8F', '#5E3B8C', '#5A3C2E',
-]);
-// Charcoal is reserved for uncategorized marks by default, but a researcher
-// may explicitly select it as a category color in the future editor.
+export const TIMELINE_UNCATEGORIZED_COLOR = RESERVED_UNCATEGORIZED_COLOR;
+export const TIMELINE_CATEGORY_COLORS = AUTOMATIC_CATEGORY_COLORS;
+// Charcoal is reserved for uncategorized marks by default, but remains
+// available as an explicit researcher override.
 export const TIMELINE_CATEGORY_DISPLAY_MODES = Object.freeze(['colors', 'colors-and-symbols', 'expanded']);
 
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object || {}, key);
@@ -41,15 +40,20 @@ function validColor(value) {
   return typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value);
 }
 
-// FNV-1a produces a stable default color without reshuffling the entire
-// dataset when new categories appear. The palette is not a uniqueness limit.
-function defaultColor(identity) {
-  let hash = 2166136261;
-  for (let index = 0; index < identity.length; index += 1) {
-    hash ^= identity.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
+// Validate the ordered active assignment history. Released identities may
+// leave uneven usage counts; the allocator fills the least-used colors first.
+// Legacy configurations have no history; malformed histories start fresh.
+const EMPTY_COLOR_HISTORY = Object.freeze([]);
+const automaticColorSet = new Set(TIMELINE_CATEGORY_COLORS);
+function validColorHistory(value) {
+  if (!Array.isArray(value)) return EMPTY_COLOR_HISTORY;
+  const identities = new Set();
+  for (const entry of value) {
+    if (typeof entry?.identity !== 'string' || !entry.identity
+      || identities.has(entry.identity) || !automaticColorSet.has(entry.color)) return EMPTY_COLOR_HISTORY;
+    identities.add(entry.identity);
   }
-  return TIMELINE_CATEGORY_COLORS[(hash >>> 0) % TIMELINE_CATEGORY_COLORS.length];
+  return value;
 }
 
 export function createTimelineCategoryConfiguration() {
@@ -62,6 +66,8 @@ export function createTimelineCategoryConfiguration() {
     fieldScopes: {},
     // Keyed by stable field/value identity. Overrides are not evidence edits.
     overrides: {},
+    // Ordered automatic assignments, retained only while a category is active.
+    colorAllocationHistory: [],
     // Optional order for deterministic primary-category selection in Grouped.
     priority: [],
     primaryFieldKey: null,
@@ -96,8 +102,10 @@ function availableInventory(fields) {
  * not prove two datasets are the same research project.
  *
  * This does not infer a selection: the default is no active categories.
+ * The returned history is the authoritative automatic assignment record for
+ * this dataset session. `random` is injectable for focused regression tests.
  */
-export function reconcileTimelineCategoryConfiguration(configuration, availableFields = []) {
+export function reconcileTimelineCategoryConfiguration(configuration, availableFields = [], {random = Math.random} = {}) {
   const source = configuration && typeof configuration === 'object' ? configuration : {};
   const inventory = availableInventory(availableFields);
   const fields = [];
@@ -147,6 +155,15 @@ export function reconcileTimelineCategoryConfiguration(configuration, availableF
   // custom label, so display-name edits never move an event's Grouped lane.
   const remaining = [...activeIdentities].filter((id) => !ordered.includes(id))
     .sort((a, b) => a.localeCompare(b));
+  const priority = [...ordered, ...remaining];
+  const history = validColorHistory(source.colorAllocationHistory);
+  const activeHistory = history.every(entry => activeIdentities.has(entry.identity))
+    ? history : history.filter(entry => activeIdentities.has(entry.identity));
+  const colorAllocationHistory = allocateCategoryColors(
+    activeHistory, priority, {
+      reservedColors: Object.values(overrides).map(entry => entry.color).filter(Boolean),
+      random,
+    });
   const primaryFieldKey = fields.some(entry=>entry.key===source.primaryFieldKey) ? source.primaryFieldKey : null;
   const starredCategoryIds = Array.isArray(source.starredCategoryIds)
     ? [...new Set(source.starredCategoryIds.filter(id=>activeIdentities.has(id)))] : null;
@@ -167,7 +184,8 @@ export function reconcileTimelineCategoryConfiguration(configuration, availableF
     starredCategoryIds,
     eventPrimaryOverrides,
     overrides,
-    priority: [...ordered, ...remaining],
+    colorAllocationHistory,
+    priority,
     displayMode: TIMELINE_CATEGORY_DISPLAY_MODES.includes(source.displayMode)
       ? source.displayMode : 'colors-and-symbols',
   };
@@ -251,6 +269,7 @@ export function configureTimelineCategoryFieldScope(configuration, availableFiel
 export function resolveTimelineCategories(events = [], availableFields = [], configuration = null) {
   const config = reconcileTimelineCategoryConfiguration(configuration, availableFields);
   const inventory = availableInventory(availableFields);
+  const automaticColors = categoryColorAssignments(config.colorAllocationHistory);
   const membershipById = new Map();
   for (const entry of config.fields) {
     const field = inventory.get(entry.key);
@@ -262,7 +281,7 @@ export function resolveTimelineCategories(events = [], availableFields = [], con
         id, fieldKey: entry.key, sourceValue: value,
         sourceLabel: text(field.field.label) || entry.key,
         label: override.label || value,
-        color: override.color || defaultColor(id),
+        color: override.color || automaticColors.get(id),
         symbol: override.symbol || 'none',
       }));
     }

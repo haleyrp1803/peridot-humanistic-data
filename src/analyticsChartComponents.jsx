@@ -14,7 +14,8 @@
  */
 
 import React, { createContext, useContext, useState } from 'react';
-import {chartsIIStableColor} from './chartsIIAppearance.js';
+import {chartsIIStableColor, chartsIIHierarchyIdentity} from './chartsIIAppearance.js';
+import {AUTOMATIC_CATEGORY_COLORS} from './peridotSharedCategoryColors.js';
 import {chartStyleValue} from './chartsIIStyle.js';
 import {normalizeChartsIIPresentation,chartsIIPresentationTickCount,chartsIIPresentationTitle,chartsIIPresentationFontCSS,chartsIISegmentLabel} from './chartsIIPresentation.js';
 import { PERIDOT_THEME } from './peridotTheme.js';
@@ -56,7 +57,7 @@ function useChartSeriesColor() {
   return (index=0, explicitLabel=null)=>{
     if(!appearance) return getSeriesColor(index);
     const label=explicitLabel || appearance.labels?.[index] || '';
-    return chartsIIStableColor(label,index,appearance.defaults,appearance.overrides,PALETTE);
+    return chartsIIStableColor(label,index,appearance.defaults,appearance.overrides,AUTOMATIC_CATEGORY_COLORS);
   };
 }
 function useChartPresentation() {
@@ -69,19 +70,10 @@ function useChartMarkStyle() {
 }
 function useChartSingleSeriesColors() {
   const appearance=useContext(ChartsIIAppearanceContext);
-  const chosen=appearance?.overrides?.Series;
-  return { main:chosen || CHART_COLORS.accentDark, fill:chosen || CHART_COLORS.accent };
+  if (!appearance) return {main: CHART_COLORS.accentDark, fill: CHART_COLORS.accent};
+  const chosen = chartsIIStableColor('Series', 0, appearance.defaults, appearance.overrides);
+  return {main: chosen, fill: chosen};
 }
-function getHeatmapCellColor(value = 0, maxValue = 1) {
-  if (!Array.isArray(PALETTE) || !PALETTE.length) return CHART_COLORS.accent;
-  const numericValue = Number(value || 0);
-  const numericMax = Math.max(Number(maxValue || 1), 1);
-  if (!Number.isFinite(numericValue) || numericValue <= 0) return getSeriesColor(0);
-  const ratio = Math.max(0, Math.min(1, numericValue / numericMax));
-  const index = Math.min(PALETTE.length - 1, Math.floor(ratio * PALETTE.length));
-  return getSeriesColor(index);
-}
-
 
 // Axis lines need stronger contrast than decorative panel borders. The values
 // below intentionally use chart text/muted text roles with opacity rather than
@@ -644,7 +636,7 @@ export function AnalyticsBoxPlotChart({ boxes = [], title = 'Box Plot', subtitle
       <line x1={left} x2={left + plotWidth} y1={top + plotHeight} y2={top + plotHeight} stroke={AXIS_COLORS.majorLine} strokeWidth="1.3" />
       {boxes.map((box, index) => {
         const x = left + step * (index + .5);
-        const color = chartSeriesColor(index);
+        const color = chartSeriesColor(index,box.label);
         const detail = outlierMeta(box);
         const above = detail.filter(item => item.value > ceiling);
         const below = detail.filter(item => item.value < floor);
@@ -680,7 +672,7 @@ export function AnalyticsBoxPlotChart({ boxes = [], title = 'Box Plot', subtitle
         </g>;
       })}
       <SummaryPanel {...layout.legend} title="Median by distribution" rows={boxes.map((box, index) => ({ label: box.label,
-        value: labelValue(box.median), meta: `Q1 ${labelValue(box.q1)} · Q3 ${labelValue(box.q3)} · ${box.outliers.length} outliers`, color: chartSeriesColor(index) }))}
+        value: labelValue(box.median), meta: `Q1 ${labelValue(box.q1)} · Q3 ${labelValue(box.q3)} · ${box.outliers.length} outliers`, color: chartSeriesColor(index,box.label) }))}
         note={focused ? '▲ / ▼ + count = outliers beyond the visible axis; values preserved.' : 'Whiskers: most extreme values within 1.5 × IQR; outliers plotted.'} />
     </> }}
   </ChartFrame>;
@@ -721,7 +713,7 @@ export function AnalyticsSlopeChart({ series = [], title = 'Slope Chart', subtit
         {presentation.showPeriodLabels && <text x={x} y={top-24} textAnchor="middle" fontSize="11.5" fontWeight="750" fill={CHART_COLORS.text}>{truncateLabel(i?secondLabel:firstLabel,31)}</text>}
       </g>)}
       {visible.map((item,index)=>{
-        const color=chartSeriesColor(index);
+        const color=chartSeriesColor(index,item.label);
         const a=Number.isFinite(item.before), b=Number.isFinite(item.after);
         const onMove=event=>setTooltip(buildTooltip(event,{label:item.label,secondary:`${firstLabel}: ${format(item.before)} (n=${item.nBefore}); ${secondLabel}: ${format(item.after)} (n=${item.nAfter})`,count:item.delta===null?null:item.delta,unit:'change'}));
         const selectComparison = () => onSelectMark?.({ ...item, value: item.delta, unit: '(change)', comparison: { firstLabel, secondLabel, before: item.before, after: item.after, delta: item.delta, nBefore: item.nBefore, nAfter: item.nAfter } });
@@ -739,7 +731,7 @@ export function AnalyticsSlopeChart({ series = [], title = 'Slope Chart', subtit
       })}
       <text x={(xFirst+xSecond)/2} y={height-13} textAnchor="middle" fontSize="10.5" fontWeight="650" fill={CHART_COLORS.mutedText}>A single endpoint indicates no observation in the other period</text>
       <SummaryPanel {...layout.legend} title="Change by category" rows={visible.map((item,index)=>({
-        label:item.label, color:chartSeriesColor(index), value:item.delta===null?'—':`${item.delta>0?'+':''}${format(item.delta)}`,
+        label:item.label, color:chartSeriesColor(index,item.label), value:item.delta===null?'—':`${item.delta>0?'+':''}${format(item.delta)}`,
         meta:`${format(item.before)} → ${format(item.after)}`,
       }))} note="— means missing, not zero; hover marks for values" />
     </> }}
@@ -799,7 +791,7 @@ export function AnalyticsDotPlotChart({ points = [], title = 'Dot Plot', subtitl
       {baseline >= left && baseline <= axisEnd && <line x1={baseline} x2={baseline} y1={top - 7} y2={top + (finite.length - 1) * rowHeight + 14} stroke={AXIS_COLORS.majorLine} strokeWidth="1.5" opacity=".7" />}
       {finite.map((point, index) => {
         const y = top + index * rowHeight;
-        const color = chartSeriesColor(index);
+        const color = chartSeriesColor(index,point.label);
         return <g key={`${point.label}-${index}`}>
           <line x1={left} x2={axisEnd} y1={y} y2={y} stroke={CHART_COLORS.grid} strokeWidth="1" opacity=".28"/>
           <WrappedAxisLabel x={left - 12} y={y + 4} label={presentation.showCategoryNames ? point.label : ''} maxLineLength={29}/>
@@ -812,7 +804,7 @@ export function AnalyticsDotPlotChart({ points = [], title = 'Dot Plot', subtitl
       })}
       {presentation.showDotValues && finite.length <= 16 && finite.map((point,index)=><text key={`dot-value-${index}`} x={Math.min(axisEnd-5,xAt(point.value)+9)} y={top+index*rowHeight-8} textAnchor="middle" fontSize="10" fontWeight="650" fill={CHART_COLORS.text}>{formatValue(point.value)}</text>)}
       <text x={left + plotWidth / 2} y={height - 10} textAnchor="middle" fontSize="11" fontWeight="650" fill={CHART_COLORS.text}>{valueLabel}</text>
-      <SummaryPanel {...layout.legend} title="Values by category" rows={finite.map((point,index)=>({label:point.label,value:formatValue(point.value),color:chartSeriesColor(index),meta:`n=${point.n}`}))}
+      <SummaryPanel {...layout.legend} title="Values by category" rows={finite.map((point,index)=>({label:point.label,value:formatValue(point.value),color:chartSeriesColor(index,point.label),meta:`n=${point.n}`}))}
         note="Each dot is one aggregated value; n counts observations."/>
     </> }}
   </ChartFrame>;
@@ -850,7 +842,7 @@ export function AnalyticsBarChart({ data = [], title, subtitle, svgRef, orientat
                 return (
                   <g key={row.label}>
                     <WrappedAxisLabel x={left - 12} y={y + 13} label={presentation.showCategoryNames ? row.label : ''} />
-                    <rect x={left} y={y} width={barWidth} height="22" rx={markStyle('cornerRadius',8)} fill={chartSeriesColor(index)} opacity={markStyle('markOpacity',0.9)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...row, secondary: `${percentLabel(row.count, total)} of shown total` }))} onMouseLeave={() => setTooltip(null)} onClick={() => onSelectMark?.(row)} style={{ cursor: onSelectMark ? 'pointer' : 'default' }} />
+                    <rect x={left} y={y} width={barWidth} height="22" rx={markStyle('cornerRadius',8)} fill={chartSeriesColor(index,row.label)} opacity={markStyle('markOpacity',0.9)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...row, secondary: `${percentLabel(row.count, total)} of shown total` }))} onMouseLeave={() => setTooltip(null)} onClick={() => onSelectMark?.(row)} style={{ cursor: onSelectMark ? 'pointer' : 'default' }} />
                     {presentation.showValueLabels && <text x={Math.min(left + barWidth + 8, layout.chartRight - 10)} y={y + 16} fontSize="12" fontWeight="700" fill={CHART_COLORS.text}>{formatNumber(row.count)}</text>}
                   </g>
                 );
@@ -897,7 +889,7 @@ export function AnalyticsBarChart({ data = [], title, subtitle, svgRef, orientat
               const y = top + plotHeight - barHeight;
               return (
                 <g key={row.label}>
-                  <rect x={x} y={y} width={barWidth} height={Math.max(2, barHeight)} rx={markStyle('cornerRadius',8)} fill={chartSeriesColor(index)} opacity={markStyle('markOpacity',0.9)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...row, secondary: `${percentLabel(row.count, total)} of shown total` }))} onMouseLeave={() => setTooltip(null)} onClick={() => onSelectMark?.(row)} style={{ cursor: onSelectMark ? 'pointer' : 'default' }} />
+                  <rect x={x} y={y} width={barWidth} height={Math.max(2, barHeight)} rx={markStyle('cornerRadius',8)} fill={chartSeriesColor(index,row.label)} opacity={markStyle('markOpacity',0.9)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...row, secondary: `${percentLabel(row.count, total)} of shown total` }))} onMouseLeave={() => setTooltip(null)} onClick={() => onSelectMark?.(row)} style={{ cursor: onSelectMark ? 'pointer' : 'default' }} />
                   {presentation.showValueLabels && <text x={x + barWidth / 2} y={y - 6} textAnchor="middle" fontSize="11" fontWeight="700" fill={CHART_COLORS.text}>{formatNumber(row.count)}</text>}
                   {xLabelIndexes.has(index) ? renderXAxisTick({ x: x + barWidth / 2, y: top + plotHeight, label: presentation.showCategoryNames ? truncateLabel(row.label, 16) : '', rotate: true, angle: presentation.categoryAngle === 'default' ? null : presentation.categoryAngle }) : null}
                 </g>
@@ -1120,7 +1112,7 @@ export function AnalyticsStackedAreaChart({ series = [], periods = [], totals = 
   const summary = series.map((layer, index) => ({
     label: layer.label,
     value: formatNumber(layer.points.reduce((sum, point) => sum + point.count, 0)),
-    color: chartSeriesColor(index),
+    color: chartSeriesColor(index,layer.label),
   }));
   return <ChartFrame title={title} subtitle={subtitle} svgRef={svgRef} width={width} height={height}>
     {{
@@ -1146,11 +1138,11 @@ export function AnalyticsStackedAreaChart({ series = [], periods = [], totals = 
                 // cumulative boundaries remain aligned across all stacked series.
                 const upper = run.map(({point,bin}) => `${(bin.x0+bin.x1)/2} ${yAt(point.top)}`).join(' L ');
                 const lower = [...run].reverse().map(({point,bin}) => `${(bin.x0+bin.x1)/2} ${yAt(point.bottom)}`).join(' L ');
-                return <path key={`stack-${layer.label}-${index}`} d={`M ${upper} L ${lower} Z`} fill={chartSeriesColor(layerIndex)} fillOpacity={markStyle('fillOpacity',0.75)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('lineWidth',0.8)} />;
+                return <path key={`stack-${layer.label}-${index}`} d={`M ${upper} L ${lower} Z`} fill={chartSeriesColor(layerIndex,layer.label)} fillOpacity={markStyle('fillOpacity',0.75)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('lineWidth',0.8)} />;
               }
               const upper = run.flatMap(({point,bin}) => [`L ${bin.x0} ${yAt(point.top)}`, `L ${bin.x1} ${yAt(point.top)}`]).join(' ');
               const lower = [...run].reverse().flatMap(({point,bin}) => [`L ${bin.x1} ${yAt(point.bottom)}`, `L ${bin.x0} ${yAt(point.bottom)}`]).join(' ');
-              return <path key={`stack-${layer.label}-${index}`} d={`M ${run[0].bin.x0} ${yAt(run[0].point.bottom)} ${upper} ${lower} Z`} fill={chartSeriesColor(layerIndex)} fillOpacity={markStyle('fillOpacity',0.75)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('lineWidth',0.45)} />;
+              return <path key={`stack-${layer.label}-${index}`} d={`M ${run[0].bin.x0} ${yAt(run[0].point.bottom)} ${upper} ${lower} Z`} fill={chartSeriesColor(layerIndex,layer.label)} fillOpacity={markStyle('fillOpacity',0.75)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('lineWidth',0.45)} />;
             });
           })}
           {series.flatMap((layer, layerIndex) => layer.points.map((point,i) => {
@@ -1161,7 +1153,7 @@ export function AnalyticsStackedAreaChart({ series = [], periods = [], totals = 
         </> : series.map((layer, index) => {
           const upper = layer.points.map((point, i) => `${xAt(i)},${yAt(point.top)}`).join(' L ');
           const lower = [...layer.points].reverse().map((point, reverseIndex) => `${xAt(layer.points.length - reverseIndex - 1)},${yAt(point.bottom)}`).join(' L ');
-          return <path key={layer.label} d={`M ${upper} L ${lower} Z`} fill={chartSeriesColor(index)} fillOpacity={markStyle('fillOpacity',0.75)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('lineWidth',1.1)} />;
+          return <path key={layer.label} d={`M ${upper} L ${lower} Z`} fill={chartSeriesColor(index,layer.label)} fillOpacity={markStyle('fillOpacity',0.75)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('lineWidth',1.1)} />;
         })}
         {!temporalBins.length && series.flatMap((layer, index) => layer.points.map((point, i) => (
           <rect key={`${layer.label}-${i}`} x={xAt(i) - 4} y={yAt(point.top) - 5} width="9" height="10" fill="transparent"
@@ -1205,7 +1197,7 @@ export function AnalyticsPieChart({ data = [], title, subtitle, svgRef, donut = 
     label: row.label,
     value: formatNumber(row.count),
     meta: `${percentLabel(row.count, total)} of shown total`,
-    color: chartSeriesColor(index),
+    color: chartSeriesColor(index,row.label),
   }));
   const panelLayout = layout.legend;
 
@@ -1228,7 +1220,7 @@ export function AnalyticsPieChart({ data = [], title, subtitle, svgRef, donut = 
               const ly=cy+(point.y-cy)*labelRadius/radius;
               const label= presentation.proportionalLabel==='name'?truncateLabel(row.label,14):presentation.proportionalLabel==='value'?formatNumber(row.count):presentation.proportionalLabel==='percent'?`${percent.toFixed(1)}%`:presentation.proportionalLabel==='name-percent'?`${truncateLabel(row.label,11)} ${percent.toFixed(1)}%`:'';
               return (
-                <g key={row.label}><path d={describeArc(startAngle, endAngle)} fill={tooltip?.label === row.label ? CHART_COLORS.hoverFill : chartSeriesColor(index)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('outlineWidth',2)} opacity={markStyle('markOpacity',1)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...row, secondary: `${percent}% of shown total` }))} onMouseLeave={() => setTooltip(null)} onClick={() => onSelectMark?.(row)} style={{ cursor: onSelectMark ? 'pointer' : 'default' }} />{label && percent >= presentation.minLabelShare && <text pointerEvents="none" x={lx} y={ly+4} textAnchor={presentation.sliceLabelPosition==='outside'?(lx>cx?'start':'end'):'middle'} fontSize="10" fontWeight="700" fill={CHART_COLORS.text}>{label}</text>}</g>
+                <g key={row.label}><path d={describeArc(startAngle, endAngle)} fill={tooltip?.label === row.label ? CHART_COLORS.hoverFill : chartSeriesColor(index,row.label)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('outlineWidth',2)} opacity={markStyle('markOpacity',1)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...row, secondary: `${percent}% of shown total` }))} onMouseLeave={() => setTooltip(null)} onClick={() => onSelectMark?.(row)} style={{ cursor: onSelectMark ? 'pointer' : 'default' }} />{label && percent >= presentation.minLabelShare && <text pointerEvents="none" x={lx} y={ly+4} textAnchor={presentation.sliceLabelPosition==='outside'?(lx>cx?'start':'end'):'middle'} fontSize="10" fontWeight="700" fill={CHART_COLORS.text}>{label}</text>}</g>
               );
             })}
             {donut && <><circle cx={cx} cy={cy} r={radius * 0.52} fill={CHART_COLORS.chartBg} pointerEvents="none" aria-hidden="true" />{presentation.showCenterTotal&&<text x={cx} y={cy+4} textAnchor="middle" fontSize="18" fontWeight="700" fill={CHART_COLORS.text}>{formatNumber(total)}</text>}</>}
@@ -1264,7 +1256,7 @@ export function AnalyticsGroupedBarChart({ data = [], series = [], title, subtit
       label,
       value: formatNumber(total),
       meta: peak ? `Peak ${formatNumber(peak.count)} in ${peak.label}` : 'No values',
-      color: chartSeriesColor(index),
+      color: chartSeriesColor(index,label),
     };
   }).sort((a, b) => Number(String(b.value).replace(/,/g, '')) - Number(String(a.value).replace(/,/g, '')));
 
@@ -1333,7 +1325,7 @@ export function AnalyticsStackedBarChart({ data = [], series = [], title, subtit
       label,
       value: formatNumber(total),
       meta: `${percentLabel(total, grandTotal)} of shown total`,
-      color: chartSeriesColor(index),
+      color: chartSeriesColor(index,label),
     };
   }).sort((a, b) => Number(String(b.value).replace(/,/g, '')) - Number(String(a.value).replace(/,/g, '')));
 
@@ -1416,7 +1408,7 @@ export function AnalyticsMultiLineChart({ series = [], periods = [], years = [],
       label: item.label,
       value: formatNumber(total),
       meta: peak ? `Peak ${formatNumber(peak.count)} in ${peak.label}${last ? `; last ${formatNumber(last.count)}` : ''}` : 'No values',
-      color: chartSeriesColor(index),
+      color: chartSeriesColor(index,item.label),
     };
   }).sort((a, b) => Number(String(b.value).replace(/,/g, '')) - Number(String(a.value).replace(/,/g, '')));
 
@@ -1463,15 +1455,15 @@ export function AnalyticsMultiLineChart({ series = [], periods = [], years = [],
                       key={`${item.label}-segment-${segmentIndex}`}
                       d={segment.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(' ')}
                       fill="none"
-                      stroke={chartSeriesColor(seriesIndex)}
+                      stroke={chartSeriesColor(seriesIndex,item.label)}
                       strokeWidth={markStyle('lineWidth',3)}
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
                   ))}
-                  {(presentation.showDirectSeriesLabels || presentation.showEndpointValues) && series.length <= 7 && (()=>{ const endpoint=[...points].reverse().find(p=>p.y!==null); if(!endpoint)return null;return <text x={Math.min(layout.chartRight-8,endpoint.x)-8} y={endpoint.y-8} textAnchor="end" fontSize="9.5" fontWeight="700" fill={chartSeriesColor(seriesIndex)}>{presentation.showDirectSeriesLabels?truncateLabel(item.label,19):formatNumber(endpoint.count)}</text>;})()}
+                  {(presentation.showDirectSeriesLabels || presentation.showEndpointValues) && series.length <= 7 && (()=>{ const endpoint=[...points].reverse().find(p=>p.y!==null); if(!endpoint)return null;return <text x={Math.min(layout.chartRight-8,endpoint.x)-8} y={endpoint.y-8} textAnchor="end" fontSize="9.5" fontWeight="700" fill={chartSeriesColor(seriesIndex,item.label)}>{presentation.showDirectSeriesLabels?truncateLabel(item.label,19):formatNumber(endpoint.count)}</text>;})()}
                   {points.map((point, pointIndex) => point.y !== null ? (
-                    <circle key={`${item.label}-${point.label}`} cx={point.x} cy={point.y} r={markStyle('showMarkers',true)?markStyle('pointSize',4):4} fill={markStyle('showMarkers',true)?chartSeriesColor(seriesIndex):"transparent"} stroke={markStyle('showMarkers',true)?CHART_COLORS.chartBg:"transparent"} strokeWidth="1.8" onMouseMove={(event) => setTooltip(buildTooltip(event, { label: item.label, secondary: point.label, count: point.count, unit: point.unit }))} onMouseLeave={() => setTooltip(null)} onClick={() => onSelectMark?.(point, item)} style={{ cursor: onSelectMark ? 'pointer' : 'default' }} />
+                    <circle key={`${item.label}-${point.label}`} cx={point.x} cy={point.y} r={markStyle('showMarkers',true)?markStyle('pointSize',4):4} fill={markStyle('showMarkers',true)?chartSeriesColor(seriesIndex,item.label):"transparent"} stroke={markStyle('showMarkers',true)?CHART_COLORS.chartBg:"transparent"} strokeWidth="1.8" onMouseMove={(event) => setTooltip(buildTooltip(event, { label: item.label, secondary: point.label, count: point.count, unit: point.unit }))} onMouseLeave={() => setTooltip(null)} onClick={() => onSelectMark?.(point, item)} style={{ cursor: onSelectMark ? 'pointer' : 'default' }} />
                   ) : null)}
                 </g>
               );
@@ -1492,7 +1484,8 @@ export function AnalyticsHeatmap({ rows = [], columns = [], cells = [], title, s
   const presentation=useChartPresentation();
   const chartSeriesColor = useChartSeriesColor();
   const markStyle = useChartMarkStyle();
-  const heatmapAppearance = useContext(ChartsIIAppearanceContext);
+  // One stable hue for the entire matrix; opacity encodes relative count.
+  const heatmapColor = chartSeriesColor(0, 'Heatmap intensity');
   const [tooltip, setTooltip] = useState(null);
   if (!rows.length || !columns.length) return <EmptyChartState message="No paired categorical data is available for the current selection." />;
 
@@ -1530,7 +1523,7 @@ export function AnalyticsHeatmap({ rows = [], columns = [], cells = [], title, s
                 {columns.map((column, columnIndex) => {
                   const cell = cellMap.get(`${row}__${column}`) || { rowLabel: row, columnLabel: column, count: 0 };
                   const opacity = (cell.count ? 0.2 + (cell.count / maxValue) * 0.75 : 0.08) * markStyle('markOpacity',1);
-                  return <g key={`${row}-${column}`}><rect x={left + columnIndex * cellSize} y={top + rowIndex * cellSize} width={Math.max(1,cellSize - markStyle('cellGap',2))} height={Math.max(1,cellSize - markStyle('cellGap',2))} rx="7" fill={heatmapAppearance?.overrides?.['Heatmap intensity'] ? chartSeriesColor(0,'Heatmap intensity') : getHeatmapCellColor(cell.count, maxValue)} opacity={opacity} stroke={tooltip?.label === row && tooltip?.secondary === column ? CHART_COLORS.accentDark : CHART_COLORS.chartBg} strokeWidth="2" onMouseMove={(event) => setTooltip(buildTooltip(event, { label: row, secondary: column, count: cell.count, unit: cell.unit }))} onMouseLeave={() => setTooltip(null)} onClick={() => cell.contributingRows?.length && onSelectMark?.({ ...cell, label: `${row} × ${column}` })} style={{ cursor: cell.contributingRows?.length && onSelectMark ? 'pointer' : 'default' }} />{presentation.showCellValues && cellSize >= 30 && cell.count > 0 && <text pointerEvents="none" x={left+columnIndex*cellSize+cellSize/2} y={top+rowIndex*cellSize+cellSize/2+4} textAnchor="middle" fontSize="10" fontWeight="700" fill={CHART_COLORS.text}>{formatNumber(cell.count)}</text>}</g>;
+                  return <g key={`${row}-${column}`}><rect x={left + columnIndex * cellSize} y={top + rowIndex * cellSize} width={Math.max(1,cellSize - markStyle('cellGap',2))} height={Math.max(1,cellSize - markStyle('cellGap',2))} rx="7" fill={heatmapColor} opacity={opacity} stroke={tooltip?.label === row && tooltip?.secondary === column ? CHART_COLORS.accentDark : CHART_COLORS.chartBg} strokeWidth="2" onMouseMove={(event) => setTooltip(buildTooltip(event, { label: row, secondary: column, count: cell.count, unit: cell.unit }))} onMouseLeave={() => setTooltip(null)} onClick={() => cell.contributingRows?.length && onSelectMark?.({ ...cell, label: `${row} × ${column}` })} style={{ cursor: cell.contributingRows?.length && onSelectMark ? 'pointer' : 'default' }} />{presentation.showCellValues && cellSize >= 30 && cell.count > 0 && <text pointerEvents="none" x={left+columnIndex*cellSize+cellSize/2} y={top+rowIndex*cellSize+cellSize/2+4} textAnchor="middle" fontSize="10" fontWeight="700" fill={CHART_COLORS.text}>{formatNumber(cell.count)}</text>}</g>;
                 })}
               </g>
             ))}
@@ -1578,7 +1571,7 @@ export function AnalyticsHistogram({ data = [], title, subtitle, svgRef, onSelec
               const y = top + plotHeight - barHeight;
               return (
                 <g key={row.label}>
-                  <rect x={x} y={y} width={barWidth} height={Math.max(2, barHeight)} rx={markStyle('cornerRadius',8)} fill={chartSeriesColor(index)} opacity={markStyle('markOpacity',0.9)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...row, secondary: `${percentLabel(row.count, total)} of binned values` }))} onMouseLeave={() => setTooltip(null)} onClick={() => onSelectMark?.(row)} style={{ cursor: onSelectMark ? 'pointer' : 'default' }} />
+                  <rect x={x} y={y} width={barWidth} height={Math.max(2, barHeight)} rx={markStyle('cornerRadius',8)} fill={chartSeriesColor(index,row.label)} opacity={markStyle('markOpacity',0.9)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...row, secondary: `${percentLabel(row.count, total)} of binned values` }))} onMouseLeave={() => setTooltip(null)} onClick={() => onSelectMark?.(row)} style={{ cursor: onSelectMark ? 'pointer' : 'default' }} />
                   {presentation.showValueLabels && <text x={x + barWidth / 2} y={y - 6} textAnchor="middle" fontSize="11" fontWeight="700" fill={CHART_COLORS.text}>{formatNumber(row.count)}</text>}
                   {renderXAxisTick({ x: x + barWidth / 2, y: top + plotHeight, label: presentation.showCategoryNames ? truncateLabel(row.label, 16) : '', rotate: true, angle: presentation.categoryAngle === 'default' ? null : presentation.categoryAngle })}
                 </g>
@@ -1634,7 +1627,7 @@ export function AnalyticsSunburst({ parents = [], total = 0, title, subtitle, sv
       label: parent.label,
       value: formatNumber(parent.count),
       meta: `${percentLabel(parent.count, total)}; top child ${topChild ? truncateLabel(topChild.label, 22) : 'none'}`,
-      color: chartSeriesColor(index),
+      color: chartSeriesColor(index,chartsIIHierarchyIdentity([],parent)),
     };
   });
   const panelLayout = layout.legend;
@@ -1656,7 +1649,7 @@ export function AnalyticsSunburst({ parents = [], total = 0, title, subtitle, sv
               let childAngle = parentStart;
               return (
                 <g key={parent.label}>
-                  <path d={ringArc(parentStart, parentEnd, innerRadius, outerInnerRadius)} fill={chartSeriesColor(parentIndex,parent.label)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('outlineWidth',2)} opacity={markStyle('markOpacity',1)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...parent, secondary: `${percentLabel(parent.count, total)} of total` }))} onMouseLeave={() => setTooltip(null)}
+                  <path d={ringArc(parentStart, parentEnd, innerRadius, outerInnerRadius)} fill={chartSeriesColor(parentIndex,chartsIIHierarchyIdentity([],parent))} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('outlineWidth',2)} opacity={markStyle('markOpacity',1)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...parent, secondary: `${percentLabel(parent.count, total)} of total` }))} onMouseLeave={() => setTooltip(null)}
                     onClick={() => onSelectMark?.({ ...parent, value: parent.count, hierarchy: { level:'parent', parent:parent.label, shareOfTotal: total > 0 ? parent.count/total : null } })}
                     style={{cursor:onSelectMark?'pointer':'default'}} />
                   {presentation.showRadialParentLabels && parentSpan >= 28 && (()=>{const pt=polar((innerRadius+outerInnerRadius)/2,(parentStart+parentEnd)/2);const text=chartsIISegmentLabel(presentation.proportionalLabel,parent.count,parent.count/total*100);return <text pointerEvents="none" x={pt.x} y={pt.y+4} textAnchor="middle" fontSize="9.5" fontWeight="700" fill={CHART_COLORS.text}>{['none','name','name-percent'].includes(presentation.proportionalLabel)?truncateLabel(parent.label,10)+(presentation.proportionalLabel==='name-percent'?' '+percentLabel(parent.count,total):''):text}</text>})()}
@@ -1668,7 +1661,7 @@ export function AnalyticsSunburst({ parents = [], total = 0, title, subtitle, sv
                     const mid=(childStart+childEnd)/2;
                     const at=polar((outerInnerRadius+outerRadius)/2,mid);
                     const text=['none','name'].includes(presentation.proportionalLabel)?truncateLabel(child.label,9):presentation.proportionalLabel==='name-percent'?`${truncateLabel(child.label,7)} ${percentLabel(child.count,total)}`:chartsIISegmentLabel(presentation.proportionalLabel,child.count,child.count/total*100);
-                    return <g key={`${parent.label}-${child.label}`}><path d={ringArc(childStart, childEnd, outerInnerRadius, outerRadius)} fill={chartSeriesColor(parentIndex + childIndex + 1,child.label)} opacity={markStyle('markOpacity',0.82)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('outlineWidth',1.5)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...child, secondary: parent.label }))} onMouseLeave={() => setTooltip(null)}
+                    return <g key={`${parent.label}-${child.label}`}><path d={ringArc(childStart, childEnd, outerInnerRadius, outerRadius)} fill={chartSeriesColor(parentIndex + childIndex + 1,chartsIIHierarchyIdentity([parent],child))} opacity={markStyle('markOpacity',0.82)} stroke={CHART_COLORS.chartBg} strokeWidth={markStyle('outlineWidth',1.5)} onMouseMove={(event) => setTooltip(buildTooltip(event, { ...child, secondary: parent.label }))} onMouseLeave={() => setTooltip(null)}
                       onClick={() => onSelectMark?.({ ...child, value:child.count, hierarchy: { level:'child', parent:parent.label, child:child.label, shareOfTotal: total > 0 ? child.count/total : null } }, parent)}
                       style={{cursor:onSelectMark?'pointer':'default'}} />{presentation.showRadialChildLabels && childSpan >= 23 && <text x={at.x} y={at.y+3} textAnchor="middle" fontSize="9" fill={CHART_COLORS.text} pointerEvents="none">{text}</text>}</g>;
                   })}
@@ -1786,7 +1779,7 @@ export function AnalyticsTreemapChart({ parents = [], total = 0, title = 'Treema
   const layout = getChartCardLayout({ height: 490, left: 22, top: 94, bottom: 24 });
   const { width, height, left, top, plotWidth, plotHeight } = layout;
   const rectangles = layoutTreemapTiles(visible, left, top, plotWidth, plotHeight);
-  const legendRows = visible.slice(0, 13).map((item, index) => ({ label: item.label, color: chartSeriesColor(index), value: formatNumber(item.value) }));
+  const legendRows = visible.slice(0, 13).map((item, index) => ({ label: item.label, color: chartSeriesColor(index,chartsIIHierarchyIdentity(validPath,item)), value: formatNumber(item.value) }));
   const detail = (event, item, lineage = '') => setTooltip(buildTooltip(event, {
     label: lineage ? `${lineage} → ${item.label}` : item.label,
     secondary: `${localPct(item.value)} of current view · ${rootPct(item.value)} of overall total · ${item.count} contributing records${canDrill(item) ? ' · Click to explore' : ''}`,
@@ -1804,7 +1797,7 @@ export function AnalyticsTreemapChart({ parents = [], total = 0, title = 'Treema
   const activate = (event, item) => { event.stopPropagation(); if (event.shiftKey && onSelectMark) inspect(item); else if (canDrill(item)) drill(item); else inspect(item); };
   const keyboard = (event, item) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (event.shiftKey && onSelectMark) inspect(item); else if (canDrill(item)) drill(item); else inspect(item); } };
   const tiles = rectangles.flatMap((parent, index) => {
-    const parentColor = chartSeriesColor(index);
+    const parentColor = chartSeriesColor(index,chartsIIHierarchyIdentity(validPath,parent));
     const nested = !validPath.length && Array.isArray(parent.children) && parent.children.length > 0;
     const topSpace = nested ? Math.min(19, Math.max(0, parent.height * 0.3)) : 0;
     const childTiles = nested ? layoutTreemapTiles(parent.children, parent.x, parent.y + topSpace, parent.width, Math.max(0, parent.height - topSpace)) : [];
@@ -1821,7 +1814,7 @@ export function AnalyticsTreemapChart({ parents = [], total = 0, title = 'Treema
       {!nested && clickable && parent.width > 100 && parent.height > 75 && <text pointerEvents="none" x={parent.x + 8} y={parent.y + 53} fontSize="10" fill={CHART_COLORS.mutedText}>Explore category ›</text>}
     </g>;
     return [base, ...childTiles.map((child, childIndex) => {
-      const childColor = chartSeriesColor(index + childIndex + 1, child.label);
+      const childColor = chartSeriesColor(index + childIndex + 1, chartsIIHierarchyIdentity([...validPath,parent],child));
       // Do not jump directly to a child's sublevel from the overview.
       // Every visible part of the parent tile is a target for parent drill-in.
       return <g key={`child-${index}-${childIndex}`}>

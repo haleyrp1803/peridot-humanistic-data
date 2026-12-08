@@ -30,6 +30,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { PeridotChartsIIFoundation } from './PeridotChartsIIFoundation.jsx';
+import { reconcileChartsIIColorSession } from './chartsIIAppearance.js';
 import { PeridotTimelineII } from './PeridotTimelineII.jsx';
 import { PeridotSharedChronologyAdapter } from './PeridotSharedChronologyAdapter.jsx';
 import { createChronologyDomain, clampChronologyWindow } from './peridotChronologyWindow.js';
@@ -1070,6 +1071,10 @@ export function PeridotVisualizationsWorkspace({
   }, [scatterChronologyAvailable, scatterChronologyDomain,
     timelineControlsProps?.calendarWindowStart, timelineControlsProps?.calendarWindowEnd]);
   const chartsIIDatasetSessionKey = timelineWorkspaceProps?.datasetSessionKey;
+  // This shell is persistent across ordinary visualization/page navigation.
+  // Reset color ownership synchronously when a different dataset is mapped.
+  const chartsIIColorSessionRef = useRef(null);
+  chartsIIColorSessionRef.current = reconcileChartsIIColorSession(chartsIIColorSessionRef.current, chartsIIDatasetSessionKey);
   // Do not carry a previous dataset's pending chart choice into a newly
   // mapped dataset. Normal navigation does not change this revision key.
   useEffect(() => {
@@ -1251,6 +1256,8 @@ export function PeridotVisualizationsWorkspace({
     if (selectedTool === VISUALIZATION_TOOLS.CHARTS_II) {
       return (
         <PeridotChartsIIFoundation
+          key={chartsIIDatasetSessionKey ?? 0}
+          colorSession={chartsIIColorSessionRef.current}
           onInspectChartMark={onInspectChartMark}
           onChartResultChange={onChartResultChange}
           selectedChartKey={chartsIIChartKey}

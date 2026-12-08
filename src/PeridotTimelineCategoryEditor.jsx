@@ -17,12 +17,9 @@ import {TIMELINE_SYMBOL_GROUPS,TIMELINE_SYMBOL_LABELS,PeridotCategorySymbolIcon}
 import {TimelineCategoryPoint} from './PeridotTimelineCategoryMarks.jsx';
 import {RAINBOW_CATEGORY_COLORS} from './peridotSharedCategoryColors.js';
 
-// Curated options remain identical to the preceding palette; only presentation
-// order changes. Arrange warm reds through violet, then earthy neutrals.
-// Do not change the configuration module's deterministic default assignments.
-
-// The grid includes all original colors (including charcoal) and all 30 added
-// shades. A separate custom picker supports colors outside the curated set.
+// The manual grid retains all 42 swatches in their existing order, including
+// charcoal. Automatic assignments use the shared allocator in configuration.
+// A separate custom picker supports colors outside the curated set.
 const ALL_CATEGORY_SYMBOLS = TIMELINE_SYMBOL_GROUPS.flatMap(group=>group.symbols.filter(([id])=>id!=='none'));
 const inputClass = 'w-full min-w-0 rounded-md border border-[#b9a78e] bg-[#fffdf8] px-3 py-1.5 text-sm text-[#302b24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7C211E]';
 const actionClass = 'rounded-md border border-[#b4a087] bg-[#fbf7ed] px-2.5 py-1.5 text-xs font-semibold hover:bg-[#eee0c7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7C211E]';

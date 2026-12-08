@@ -513,6 +513,14 @@ export function PeridotTimelineII({
   const activeCategoryConfiguration = useMemo(
     () => reconcileTimelineCategoryConfiguration(categoryConfiguration, categoryFields),
     [categoryConfiguration, categoryFields]);
+  // A restored legacy configuration or newly available tracked values may need
+  // automatic colors. Commit that history to the owning state before rendering
+  // children; React retries this render once, with the same assignments. The
+  // allocator returns the same history reference when no new identities occur.
+  if (categoryConfiguration.colorAllocationHistory !== activeCategoryConfiguration.colorAllocationHistory) {
+    setCategoryConfiguration({...categoryConfiguration,
+      colorAllocationHistory:activeCategoryConfiguration.colorAllocationHistory});
+  }
   // Pass 3: project selected, exact Evidence identities onto displayed events.
   // Search, playback, packing and dataset bounds remain independently owned;
   // category selection defines visual encoding; the separate visibility option

@@ -10,11 +10,11 @@
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import {getChartsIIAppearanceLabels} from './chartsIIAppearance.js';
+import {getChartsIIAppearanceEntries, allocateChartsIIColors, chartsIIColorScope} from './chartsIIAppearance.js';
+import {RESERVED_UNCATEGORIZED_COLOR} from './peridotSharedCategoryColors.js';
 import {PeridotChartsIIAppearance} from './PeridotChartsIIAppearance.jsx';
 import {PeridotChartsIIStyle} from './PeridotChartsIIStyle.jsx';
 import {PeridotChartsIIPresentation} from './PeridotChartsIIPresentation.jsx';
-import {PERIDOT_CHART_SERIES_COLORS} from './peridotTheme.js';
 import { buildChartsIIPngDescriptor, downloadChartsIIPng } from './chartsIIExport.js';
 import { CHARTS_II_TIME_INTERVALS } from './chartsIITemporalAggregation.js';
 import { applyChartsIILocalFilters, countChartsIIActiveFilters, restrictChartsIILocalFiltersToSingleCategory } from './chartsIILocalFilters.js';
@@ -308,7 +308,7 @@ function InfoPopover({ label, compact = false, align = 'end', children }) {
   </span>;
 }
 
-function FoundationBuilder({ chart, onBackToCatalogue, profileRows, previewRows, chronologyDragging = false, scatterChronologyAvailable = true, scatterDateRange = null, localFiltersByChart, setLocalFiltersByChart, appearanceByChart, setAppearanceByChart, stylesByChart, setStylesByChart, presentationByChart, setPresentationByChart, sidebarWidth, setSidebarWidth, colorRegistryRef, onInspectChartMark, onChartResultChange }) {
+function FoundationBuilder({ chart, onBackToCatalogue, profileRows, previewRows, chronologyDragging = false, scatterChronologyAvailable = true, scatterDateRange = null, localFiltersByChart, setLocalFiltersByChart, appearanceByChart, setAppearanceByChart, stylesByChart, setStylesByChart, presentationByChart, setPresentationByChart, sidebarWidth, setSidebarWidth, colorHistoryByChart, onInspectChartMark, onChartResultChange }) {
   const chartSvgContainerRef = useRef(null);
   const resizeGridRef = useRef(null);
   const resizeGuideRef = useRef(null);
@@ -550,12 +550,20 @@ function FoundationBuilder({ chart, onBackToCatalogue, profileRows, previewRows,
   // old bar/slice value in the Inspector after chart settings or scope change.
   useEffect(() => { onChartResultChange?.(chart?.key); }, [chartResult, chart?.key, onChartResultChange]);
   // Appearance is visual-only and intentionally outside chart derivation deps.
-  const appearanceLabels = getChartsIIAppearanceLabels(chartResult?.chart);
-  const registry = colorRegistryRef.current[chart?.key] ||= {};
-  appearanceLabels.forEach((label,index)=>{
-    if(!registry[label]) registry[label] = PERIDOT_CHART_SERIES_COLORS[index % PERIDOT_CHART_SERIES_COLORS.length];
-  });
-  const chartColorOverrides = appearanceByChart?.[chart?.key] || {};
+  const appearanceEntries = getChartsIIAppearanceEntries(chartResult?.chart);
+  const appearanceLabels = appearanceEntries.map(entry => entry.identity);
+  const appearanceNames = Object.fromEntries(appearanceEntries.map(entry => [entry.identity, entry.label]));
+  const colorScope = chartsIIColorScope(chart?.key, chartResult?.chart, contract?.chartKey);
+  const chartColorOverrides = Object.assign(Object.create(null), appearanceByChart?.[colorScope] || {});
+  // Heatmap intensity is quantitative: use a fixed neutral base, not a categorical draw.
+  let registry = {};
+  if (chartResult?.chart?.chartType === 'heatmap') {
+    registry = Object.fromEntries(appearanceLabels.map(identity => [identity, RESERVED_UNCATEGORIZED_COLOR]));
+  } else if (chart?.key && appearanceLabels.length) {
+    const history = allocateChartsIIColors(colorHistoryByChart[colorScope] || [], appearanceLabels, chartColorOverrides);
+    colorHistoryByChart[colorScope] = history;
+    registry = Object.fromEntries(history.map(({identity,color}) => [identity,color]));
+  }
   const chartStyle=stylesByChart?.[chart?.key] || {};
   const chartPresentation=presentationByChart?.[chart?.key] || {};
   const setChartPresentation=presentation=>setPresentationByChart(previous=>({...previous,[chart?.key]:presentation}));
@@ -563,7 +571,7 @@ function FoundationBuilder({ chart, onBackToCatalogue, profileRows, previewRows,
   const appearanceContext = {
     labels:appearanceLabels, defaults:registry, overrides:chartColorOverrides, style:chartStyle, presentation:chartPresentation,
   };
-  const setChartColors = overrides => setAppearanceByChart(previous=>({...previous,[chart?.key]:overrides}));
+  const setChartColors = overrides => setAppearanceByChart(previous=>({...previous,[colorScope]:overrides}));
   const isResultPopulated = chartResult?.status === 'ready' && (() => {
     const result = chartResult.chart;
     if (!result) return false;
@@ -649,7 +657,8 @@ function FoundationBuilder({ chart, onBackToCatalogue, profileRows, previewRows,
       <div ref={resizeGridRef} className="chartsii-resize-grid relative grid min-h-0 flex-1 gap-2 lg:overflow-hidden" style={{'--charts-sidebar-width':`${sidebarWidth}px`}}>
         <style>{`@media(min-width:1024px){.chartsii-resize-grid{grid-template-columns:minmax(220px,var(--charts-sidebar-width)) 12px minmax(0,1fr)}}`}</style>
         <aside className={`${panel} min-h-0 overflow-y-auto overscroll-contain p-4`} aria-label="Chart configuration foundation">
-          <h3 className="text-xs font-bold uppercase tracking-[0.13em] text-[var(--peridot-color-hex-8b2e23)]">Data &amp; Interpretation</h3>
+          <details className="group" aria-label="Chart data and interpretation">
+            <summary className="cursor-pointer text-xs font-bold uppercase tracking-[0.13em] text-[var(--peridot-color-hex-8b2e23)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b58b42]">Data &amp; Interpretation</summary>
           {!contract.supported ? (
             <p className="mt-3 text-sm text-[#695b49]">Chart-specific field and derivation support is pending for this family. The Catalogue remains available.</p>
           ) : (
@@ -963,6 +972,7 @@ function FoundationBuilder({ chart, onBackToCatalogue, profileRows, previewRows,
                 : contract.problems.join(' ')}</p>
             </div>
           )}
+          </details>
           <div className="my-4 border-t border-[var(--peridot-color-hex-d5c7a8)]" />
           <details className="group" aria-label="Chart filters">
             <summary className="cursor-pointer text-xs font-bold uppercase tracking-[0.13em] text-[var(--peridot-color-hex-8b2e23)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b58b42]">Filters</summary>
@@ -991,7 +1001,7 @@ function FoundationBuilder({ chart, onBackToCatalogue, profileRows, previewRows,
               <label className="flex items-center gap-2"><input type="radio" name="chartsII-gap-display" value="connect" checked={gapDisplay === 'connect'} onChange={() => setGapDisplay('connect')} />Connect observations (default)</label>
               <label className="flex items-center gap-2"><input type="radio" name="chartsII-gap-display" value="gaps" checked={gapDisplay === 'gaps'} onChange={() => setGapDisplay('gaps')} />Show data gaps</label>
             </fieldset>}
-            <PeridotChartsIIAppearance labels={appearanceLabels} defaults={registry} overrides={chartColorOverrides} onChange={setChartColors} />
+            <PeridotChartsIIAppearance labels={appearanceLabels} displayLabels={appearanceNames} defaults={registry} overrides={chartColorOverrides} onChange={setChartColors} />
             <PeridotChartsIIStyle chartType={chartResult?.chart?.chartType} style={chartStyle} onChange={setChartStyle} />
             <PeridotChartsIIPresentation chartType={chartResult?.chart?.chartType} presentation={chartPresentation} onChange={setChartPresentation} pointLabelOptions={(localFilterInventory.barGroupOptions || []).filter(item=>profileRows.slice(0,80).some(row=>['string','number'].includes(typeof row?.[item.key]) && String(row[item.key]).trim()))} orientation={chartResult?.chart?.orientation} />
           </details>
@@ -1144,15 +1154,22 @@ function FoundationBuilder({ chart, onBackToCatalogue, profileRows, previewRows,
   );
 }
 
-export function PeridotChartsIIFoundation({ selectedChartKey, currentPage, onSelectChart, onNavigatePage, profileRows = [], previewRows = [], chronologyDragging = false, scatterChronologyAvailable = true, scatterDateRange = null, onInspectChartMark, onChartResultChange }) {
+export function PeridotChartsIIFoundation({ colorSession, selectedChartKey, currentPage, onSelectChart, onNavigatePage, profileRows = [], previewRows = [], chronologyDragging = false, scatterChronologyAvailable = true, scatterDateRange = null, onInspectChartMark, onChartResultChange }) {
   // Keep separate chart-local rules when the researcher browses the Catalogue
   // and returns to another Builder chart during this mounted workspace session.
   const [localFiltersByChart, setLocalFiltersByChart] = useState({});
-  const [appearanceByChart,setAppearanceByChart] = useState({});
+  // Only appearance colors move to the dataset-scoped shell. Preserve the
+  // existing lifecycle of unrelated Builder settings and local filters.
+  const [appearanceByChart,setAppearanceState] = useState(() => colorSession.overridesByChart);
+  const setAppearanceByChart = update => {
+    const next = update(colorSession.overridesByChart);
+    colorSession.overridesByChart = next;
+    setAppearanceState(next);
+  };
   const [stylesByChart,setStylesByChart] = useState({});
   const [presentationByChart,setPresentationByChart] = useState({});
   const [sidebarWidth,setSidebarWidth] = useState(320);
-  const colorRegistryRef = useRef({});
+
 
   // Profile is derived from the stable applied Explore scope. Playback changes
   // should not reorder recommendations while a researcher uses the scrubber.
@@ -1163,7 +1180,7 @@ export function PeridotChartsIIFoundation({ selectedChartKey, currentPage, onSel
   return (
     <div className={`min-h-0 flex-1 rounded-xl px-4 pb-4 text-[var(--peridot-color-hex-24382d)] sm:px-5 sm:pb-5 ${showingBuilder ? "overflow-hidden bg-[var(--peridot-color-hex-f8f4e6)] pt-1" : "overflow-auto bg-[#f9f4e9] pt-9"}`}>
       {showingBuilder
-        ? <FoundationBuilder chart={chart} profileRows={profileRows} previewRows={previewRows} chronologyDragging={chronologyDragging} scatterChronologyAvailable={scatterChronologyAvailable} scatterDateRange={scatterDateRange} localFiltersByChart={localFiltersByChart} setLocalFiltersByChart={setLocalFiltersByChart} appearanceByChart={appearanceByChart} setAppearanceByChart={setAppearanceByChart} stylesByChart={stylesByChart} setStylesByChart={setStylesByChart} presentationByChart={presentationByChart} setPresentationByChart={setPresentationByChart} sidebarWidth={sidebarWidth} setSidebarWidth={setSidebarWidth} colorRegistryRef={colorRegistryRef} onInspectChartMark={onInspectChartMark} onChartResultChange={onChartResultChange} onBackToCatalogue={() => onNavigatePage('catalogue')} />
+        ? <FoundationBuilder chart={chart} profileRows={profileRows} previewRows={previewRows} chronologyDragging={chronologyDragging} scatterChronologyAvailable={scatterChronologyAvailable} scatterDateRange={scatterDateRange} localFiltersByChart={localFiltersByChart} setLocalFiltersByChart={setLocalFiltersByChart} appearanceByChart={appearanceByChart} setAppearanceByChart={setAppearanceByChart} stylesByChart={stylesByChart} setStylesByChart={setStylesByChart} presentationByChart={presentationByChart} setPresentationByChart={setPresentationByChart} sidebarWidth={sidebarWidth} setSidebarWidth={setSidebarWidth} colorHistoryByChart={colorSession.historyByChart} onInspectChartMark={onInspectChartMark} onChartResultChange={onChartResultChange} onBackToCatalogue={() => onNavigatePage('catalogue')} />
         : <FoundationCatalogue onSelectChart={onSelectChart} charts={charts} profile={profile} />}
     </div>
   );

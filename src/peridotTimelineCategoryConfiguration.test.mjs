@@ -163,3 +163,86 @@ test('unstarred event primary overrides do not create lanes or memberships', () 
   config=configureTimelineStarredCategories(config,fields,[]);
   assert.equal(resolveTimelineCategories(events,fields,config).eventCategories[0].primaryCategoryId,null);
 });
+
+// Shared automatic color allocation — integration contracts.
+test('Timeline consumes the entire shared automatic palette before repeating', () => {
+  const manyFields = [{key:'Category', values:Array.from({length:85}, (_,i)=>({value:`Value ${String(i).padStart(3,'0')}`}))}];
+  const config = configureTimelineCategoryField(null,manyFields,'Category');
+  const resolved = resolveTimelineCategories([],manyFields,config);
+  assert.equal(TIMELINE_CATEGORY_COLORS.length,41);
+  assert.equal(config.colorAllocationHistory.length,85);
+  assert.equal(resolved.categories.length,85);
+  for (const cycle of [0,41]) {
+    assert.deepEqual(new Set(config.colorAllocationHistory.slice(cycle,cycle+41).map(entry=>entry.color)),new Set(TIMELINE_CATEGORY_COLORS));
+  }
+  assert.ok(resolved.categories.every(category=>category.color!==TIMELINE_UNCATEGORIZED_COLOR));
+  assert.deepEqual(resolved.categories.map(category=>category.color),config.colorAllocationHistory.map(entry=>entry.color));
+});
+
+test('legacy configurations allocate with the shared family-aware sampler; normalization does not redraw', async () => {
+  const {categoryColorFamily} = await import('./peridotSharedCategoryColors.js');
+  const legacy = {fields:[{key:'Language',mode:'all'},{key:'Topic',mode:'all'}]};
+  let draws=0;
+  const config=reconcileTimelineCategoryConfiguration(legacy,fields,{random:()=>{draws++;return 0;}});
+  assert.equal(draws,5);
+  assert.equal(config.colorAllocationHistory[0].color,TIMELINE_CATEGORY_COLORS[0]);
+  const colors=config.colorAllocationHistory.map(entry=>entry.color);
+  assert.ok(colors.slice(1).every((color,index)=>categoryColorFamily(color)!==categoryColorFamily(colors[index])));
+  const noDraw=()=>{throw new Error('unexpected new automatic assignment');};
+  const restored=JSON.parse(JSON.stringify(config));
+  const normalized=reconcileTimelineCategoryConfiguration(restored,fields,{random:noDraw});
+  assert.strictEqual(normalized.colorAllocationHistory,restored.colorAllocationHistory);
+  assert.deepEqual(normalized.colorAllocationHistory,config.colorAllocationHistory);
+  assert.equal(legacy.colorAllocationHistory,undefined);
+});
+
+test('deactivation releases assignments and reactivation makes fresh draws while survivors stay stable', () => {
+  const initial = reconcileTimelineCategoryConfiguration({fields:[{key:'Language',mode:'all'},{key:'Topic',mode:'all'}]},fields,{random:()=>0});
+  const survivors = initial.colorAllocationHistory.filter(e=>JSON.parse(e.identity)[0]==='Topic');
+  const hidden = removeTimelineCategoryField(initial,fields,'Language');
+  assert.deepEqual(hidden.colorAllocationHistory,survivors);
+  let draws=0;
+  const restored = reconcileTimelineCategoryConfiguration({...hidden,fields:[...hidden.fields,{key:'Language',mode:'all'}]},fields,{random:()=>{draws++;return .99;}});
+  assert.equal(draws,3);
+  assert.deepEqual(restored.colorAllocationHistory.slice(0,2),survivors);
+  assert.equal(new Set(restored.colorAllocationHistory.map(e=>e.color)).size,5);
+  assert.notDeepEqual(new Map(restored.colorAllocationHistory.map(e=>[e.identity,e.color])),new Map(initial.colorAllocationHistory.map(e=>[e.identity,e.color])));
+  const reordered = configureTimelineCategoryPriority(restored,fields,[...restored.priority].reverse());
+  assert.strictEqual(resolveTimelineCategories(events.slice(1),fields,reordered).config.colorAllocationHistory,restored.colorAllocationHistory);
+});
+
+test('individual deselection releases only the removed category', () => {
+  const initial = configureTimelineCategoryField(null,fields,'Language','all');
+  const partial = configureTimelineCategoryField(initial,fields,'Language','selected',['Latin']);
+  assert.deepEqual(partial.colorAllocationHistory,initial.colorAllocationHistory.filter(e=>e.identity===timelineCategoryIdentity('Language','Latin')));
+  assert.equal(removeTimelineCategoryField(partial,fields,'Language').colorAllocationHistory.length,0);
+});
+
+test('manual overrides do not overwrite history; new allocations honor soft reservations', () => {
+  const id=timelineCategoryIdentity('Language','Latin');
+  const initial=reconcileTimelineCategoryConfiguration({fields:[{key:'Language',mode:'selected',values:['Latin']}]},fields,{random:()=>0});
+  const automatic=initial.colorAllocationHistory[0].color;
+  const override='#C35161';
+  const customized=configureTimelineCategoryAppearance(initial,fields,id,{color:override});
+  const extended=reconcileTimelineCategoryConfiguration({...customized,fields:[...customized.fields,{key:'Topic',mode:'all'}]},fields,{random:()=>0});
+  assert.equal(extended.colorAllocationHistory[0].color,automatic);
+  assert.ok(extended.colorAllocationHistory.slice(1).every(entry=>entry.color!==override));
+  assert.equal(resolveTimelineCategories(events,fields,extended).categories.find(c=>c.id===id).color,override);
+  const reset=configureTimelineCategoryAppearance(extended,fields,id,{color:null});
+  assert.equal(resolveTimelineCategories(events,fields,reset).categories.find(c=>c.id===id).color,automatic);
+  assert.strictEqual(reset.colorAllocationHistory,extended.colorAllocationHistory);
+  const charcoal=configureTimelineCategoryAppearance(reset,fields,id,{color:TIMELINE_UNCATEGORIZED_COLOR});
+  assert.equal(resolveTimelineCategories(events,fields,charcoal).categories.find(c=>c.id===id).color,TIMELINE_UNCATEGORIZED_COLOR);
+  assert.equal(resolveTimelineCategories(events,fields,charcoal).eventCategories[0].uncategorized,false);
+});
+
+test('malformed or reserved automatic history is rebuilt without compromising explicit overrides', () => {
+  const id=timelineCategoryIdentity('Language','Latin');
+  const config=reconcileTimelineCategoryConfiguration({
+    fields:[{key:'Language',mode:'selected',values:['Latin']}],
+    colorAllocationHistory:[{identity:id,color:TIMELINE_UNCATEGORIZED_COLOR}],
+    overrides:{[id]:{color:'#123456'}},
+  },fields,{random:()=>0});
+  assert.equal(config.colorAllocationHistory[0].color,TIMELINE_CATEGORY_COLORS[0]);
+  assert.equal(resolveTimelineCategories(events,fields,config).categories[0].color,'#123456');
+});
