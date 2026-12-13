@@ -11,9 +11,9 @@ It applies to four core documents:
 - `core_documentation/PROJECT_WORKFLOW_CHARTER.md` — binding procedures and decision governance for development collaboration.
 - `core_documentation/CHANGELOG.md` — the full development record and historical evidence.
 
-**How to use this protocol:** Before a core-documentation pass, establish the current authoritative files, read the Charter and this protocol, complete the preflight in Section 2, identify which document owns each fact (Section 4), and apply the preservation requirements in Sections 10–13. A newcomer need not memorize every provision: use the task-oriented index below and follow its linked procedures. Historical detail is deliberately retained, but current claims and operating rules must be clearly distinguished from archival evidence.
+**How to use this protocol:** Before a core-documentation pass, establish the current authoritative files, read this protocol in full and consult the applicable Charter provisions and affected document sections under Section 2.2, complete the preflight in Section 2, identify which document owns each fact (Section 4), and apply the preservation requirements in Sections 10–13. A newcomer need not memorize every provision: use the task-oriented index below and follow its linked procedures. Historical detail is deliberately retained, but current claims and operating rules must be clearly distinguished from archival evidence.
 
-**Relationship to the Charter:** The [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md) governs all Peridot work, including exact-source review, bounded passes, recovery, delivery, and the **Golden Rule: when consequential uncertainty remains, ask Haley rather than guessing**. This protocol adds the documentation-specific requirements; it does not replace or weaken the Charter. If the two appear to conflict, surface the discrepancy and ask Haley rather than silently choosing an interpretation.
+**Relationship to the Charter:** The [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md) governs all Peridot work, including exact-source review, bounded passes, recovery, delivery, and the **Golden Rule: when consequential uncertainty remains, ask Haley rather than guessing**. This protocol adds the documentation-specific requirements; it does not replace the Charter’s general safeguards. **Approved documentation-specific reading rule (2026-12-13):** Section 2.2 supersedes earlier blanket requirements to read every core document in full, including the corresponding wording in the Charter pending its textual synchronization. This is an explicit, Haley-authorized change limited to documentation review depth, not an exception inferred by a maintainer. Complete exact-source access, preservation, and all unrelated Charter requirements remain binding; the full-file reading rule for application source code is unchanged. Surface any other apparent conflict and apply the Golden Rule.
 
 ## Quick Navigation — When You Need To…
 
@@ -22,6 +22,7 @@ It applies to four core documents:
 | Understand why the Protocol exists | [Governing principles](#1-governing-principles) |
 | Begin a documentation change | [Required preflight](#2-required-preflight-before-every-documentation-pass) |
 | Decide whether to proceed, clarify, or stop | [Documentation-change decision tree](#21-documentation-change-decision-tree) |
+| Determine what to read before editing | [Targeted documentation review](#22-targeted-documentation-review-and-exact-source-preservation) |
 | Format onboarding and contents | [Front matter and navigation](#3-reader-orientation-and-navigation) |
 | Decide where information belongs | [Document ownership](#4-primary-document-ownership) and [document-specific contracts](#5-readme-ownership-and-current-approved-structure) |
 | Make a README change | [README](#5-readme-ownership-and-current-approved-structure) |
@@ -118,7 +119,7 @@ A separately authorized structural documentation pass may regroup, reformat, par
 
 Before editing:
 
-1. **Establish source authority.** Read this protocol and the current **complete** versions of all four core documents. For a core-document edit, derive the replacement from the exact current document, not from snippets or reconstructed text. Confirm the latest Git synchronization and identify any later locally applied/uncommitted file as the authority for that file. Use the Charter's source-of-truth decision tree.
+1. **Establish source authority and reading coverage.** Read this protocol in full. Establish access to the complete exact current versions of the four core documents, then follow Section 2.2 to orient, discover and fully read the affected sections and applicable Charter provisions. Derive each replacement directly from its exact current raw document, not snippets or reconstructed text. Confirm the latest available user-confirmed Git synchronization and identify any later locally applied/uncommitted file as the authority for that file. Use the Charter's source-of-truth decision tree; disclose any unavailable fresh Git evidence rather than inventing a checkpoint.
 2. **Confirm authorization and scope.** State the documentation-only bounded pass, its exact target files, intended changes, out-of-scope material, and an acceptance check. Distinguish agreed plans from permission to implement.
 3. **Classify the work.** Mark as current-state update, milestone/history update, structural/navigation improvement, terminology correction, cross-document synchronization, archival clarification, or a combination *within the approved documentation pass*.
 4. **Assign authority.** Identify the primary document for each fact; identify secondary documents that should link rather than duplicate the authoritative treatment.
@@ -131,7 +132,7 @@ Before editing:
 
 **Why this exists:** A reorganization can be aesthetically successful and still destroy a technical caveat, incorrectly attribute authorship, or promote a historical state into a current rule.
 
-1. **Is the exact, current, authoritative source available and read in full?** If **no**, stop; obtain it. A confirmed commit does not itself provide exact raw source bytes to an environment that cannot access them.
+1. **Is the complete exact current authoritative source available, and has the required reading under Section 2.2 been completed?** If **no**, obtain the missing source or finish the required review before editing. A confirmed commit does not itself provide exact raw source bytes; access alone does not establish substantive reading.
 2. **Is the edit authorized and within the bounded pass?** If **no or unclear**, ask Haley. Do not treat prior discussion alone as scope expansion.
 3. **What kind of material is affected?** Identify: authored text; technical contract/invariant; historical evidence or decision rationale; current factual claim; navigation/presentation; or duplicated/obsolete description. Several categories may apply.
 4. **What preservation condition applies?** Keep authored words verbatim absent consent; preserve technical and historical meaning in full; maintain accurate provenance and status; permit formatting/navigation replacement where no unique substance is lost.
@@ -139,6 +140,36 @@ Before editing:
 6. **Can the revision be checked and delivered without exceeding scope?** If **yes**, proceed and record verification. If **uncertain**, request clarification. If **no**, stop and state the missing prerequisite.
 
 **Interpretation:** The decision tree clarifies the existing binding requirements. It does not create permission to discard evidence, bypass exact-source review, or quietly change the meaning of a requirement.
+
+---
+
+### 2.2 Targeted documentation review and exact-source preservation
+
+**Current rule (approved 2026-12-13):** Read the governing protocol exhaustively, read affected material exhaustively, search the wider corpus systematically, preserve unaffected material exactly, and verify every change.
+
+**Intention:** Make routine documentation maintenance sustainable as the corpus grows without weakening accuracy, source continuity, historical accountability, or preservation. Most updates follow a just-completed development pass and can use its verified decisions and implementation evidence. The earlier blanket full-corpus reading requirement was intended to prevent stale-source replacement and loss of knowledge; it is superseded for documentation work by this risk-proportionate procedure. Repeated incomplete reading attempts demonstrated the need for a more executable procedure. Navigation, indexes and cross-references are intended to support targeted review, not to replace it.
+
+**Minimum substantive review before routine edits:**
+
+| Document | Required review |
+|---|---|
+| Governance Protocol | Read the entire current protocol before every documentation pass. |
+| Project Workflow Charter | Read the operational index, applicable mandatory procedures, relevant decision records, source-authority, preservation, delivery and verification requirements. |
+| Maintainer's Guide | Orient using its navigation; read affected Level 1 summaries, complete relevant Level 2 contracts and Level 3 module, regression, backlog and compatibility entries. |
+| Changelog | Read the checkpoint, relevant recent history, applicable area/period indexes and affected milestone or historical accounts. |
+| README | Orient using its navigation; read complete affected user-facing sections, including workflow, limitation, glossary or attribution entries where relevant. |
+
+**Required procedure:**
+
+1. Establish the complete exact current raw documents and the evidence for the new development or authorized governance decision. Use the development conversation and verified source/test/Git evidence where applicable; neither remembered context nor a search excerpt substitutes for the current document.
+2. Identify documentary ownership and map the proposed update to existing headings, indexes and cross-references. Search the entire accessible core-document corpus for related terminology, module names, status claims, decisions and potentially contradictory references; inspect additional hits in context as needed.
+3. Read every affected section or discrete entry in full before editing it, including subordinate headings, tables, qualifications and historical notes within its boundary. Read linked dependencies and other materially relevant sections as necessary. A keyword hit, heading list, or programmatic extraction alone is not substantive review. If scope expands, complete the additional reading before modifying the newly affected material.
+4. Record the documents and headings actually reviewed, the intended edit boundaries, and unresolved evidence or reading gaps. Complete the Section 2 preflight. Do not claim full-file reading on the basis of raw-file access, a checksum, or a structural scan. If required reading remains incomplete, continue retrieval when available rather than substituting a progress report for completion; if a genuine blocker remains, identify it precisely.
+5. Apply narrowly anchored changes directly to the complete exact raw file. Do not regenerate a long document from excerpts. Preserve every unaffected byte, including formatting and line endings; if an exceptional authorized change prevents byte-identical preservation, identify and justify it. Verify the actual diff, exact retained content, semantic accuracy of affected passages, and relevant navigation/cross-document consistency under Sections 10 and 12.
+
+**Escalation by risk:** Routine checkpoint and feature updates use targeted review. Cross-system changes require expanded review of all affected contracts and dependencies; major architectural changes require full review of affected technical documents where necessary. Revisions of governing procedures normally require full review of both the Governance Protocol and Charter; a specifically authorized narrower governance pass may use the applicable Charter sections where the change is bounded and conflicts are explicitly checked. Major restructuring requires full review of affected documents under Section 13; comprehensive documentation audits require full review of the corpus. Expand review whenever unexplained contradictions, uncertainty about scope, or preservation risk demands it. If the appropriate review depth or authority remains consequentially uncertain, apply the Golden Rule.
+
+**Scope boundary:** This rule changes only the required depth of substantive reading for documentation maintenance. Complete exact raw-file access remains mandatory, as do all source-authority, authorship, historical preservation, bounded-pass, verification and delivery safeguards. Application source-code changes still require full reading of every exact current affected source file under the Charter. Do not use this rule to bypass code review or to rewrite unread documentation sections.
 
 ---
 
@@ -461,7 +492,7 @@ Use **Current**, **Historical**, **Archived**, **Deferred**, **Rolled back**, **
 
 ### 10.6 Preservation verification is both mechanical and interpretive
 
-Mechanical checks can establish line/character retention, exact authored text, file membership, link destinations, and diff scope. They cannot by themselves establish technical semantic equivalence, correct historical interpretation, or deployed application behavior. Include an interpretive check of affected contracts and decision narratives. Report any unresolved discrepancy accurately. A source comparison must distinguish **moved, revised, consolidated, archived, corrected, and genuinely removed** material; don't claim no content was lost solely because some text still appears elsewhere.
+For targeted documentation passes, mechanically verify byte-for-byte preservation of all unaffected regions against the complete exact source, and disclose any authorized exception. Mechanical checks can establish line/character retention, exact authored text, file membership, link destinations, and diff scope. They cannot by themselves establish technical semantic equivalence, correct historical interpretation, or deployed application behavior. Include an interpretive check of affected contracts and decision narratives. Report any unresolved discrepancy accurately. A source comparison must distinguish **moved, revised, consolidated, archived, corrected, and genuinely removed** material; don't claim no content was lost solely because some text still appears elsewhere.
 
 ---
 
@@ -526,7 +557,7 @@ The formal Search and Timeline/Analytics scope audits are complete. Preserve the
 
 ### Source authority and authorization
 
-- [ ] Current complete source files and the Governance Protocol/Charter were read, including any locally applied versions not yet committed.
+- [ ] Complete exact current raw source files are available, including any locally applied versions not yet committed; the Governance Protocol was read in full, applicable Charter provisions and affected sections were read in full, and wider-corpus discovery and any escalated review under Section 2.2 are recorded.
 - [ ] Last user-confirmed Git checkpoint is identified; local uncommitted differences are recorded separately.
 - [ ] The documentation-only bounded pass, file scope, and authorized changes are recorded.
 - [ ] Preflight outcome is Proceed; otherwise a consequential ambiguity was clarified or work was blocked.
@@ -552,7 +583,7 @@ The formal Search and Timeline/Analytics scope audits are complete. Preserve the
 ### Delivery and acceptance
 
 - [ ] Replacement files derive from exact current sources; no file was regenerated from a stale snapshot or excerpt.
-- [ ] Diff/preservation checks and any unresolved differences are disclosed in a report.
+- [ ] Diff/preservation checks establish exact preservation of unaffected regions for targeted updates (or disclose explicitly authorized exceptions); affected-section semantic review and any unresolved differences are reported.
 - [ ] Bundle integrity, internal paths, and intended file membership are checked; PowerShell copy commands match **the actual ZIP layout**.
 - [ ] Relevant verification types are reported separately (mechanical checks, technical review, browser checks, deployment checks, and Haley's acceptance).
 - [ ] Only intended paths are staged if committing; no `git add .` against unrelated work.
@@ -585,7 +616,7 @@ Keep an archived copy or diff of any superseded governance scaffolding when its 
 
 ## 14. Standing Instruction for Future Documentation Work
 
-**Before editing:** Read this protocol, the Charter, and the exact current full README, Maintainer's Guide, and Changelog; verify current/local source authority; identify the approved bounded task and the primary home of affected information.
+**Before editing:** Read this protocol in full; establish complete exact current raw access to the four core documents; follow Section 2.2 for applicable Charter review, structural orientation, corpus-wide discovery, full affected-section reading and risk-based escalation. Verify current/local source authority and identify the approved bounded task and primary home of affected information.
 
 **During editing:** Respect the Golden Rule. Apply the documentation-change decision tree and the appropriate preservation class. Improve clarity and navigation without silently removing the technical and historical record. Label superseded information and avoid inventing source verification, document contents, authorship, or commit status.
 

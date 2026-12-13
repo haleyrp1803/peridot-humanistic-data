@@ -64,7 +64,7 @@ This index points to **detailed milestone narratives**, not a second history or 
 | Data import / canonical model | [Workbook and normalization](#milestone-workbook); [generalized mapping foundations](#milestone-mapping-foundation); [canonical normalization](#milestone-canonical) |
 | Search / Inspector | [Expanded Evidence Workspace](#milestone-evidence-workspace-20261127); [Compact Inspector and chart provenance](#milestone-compact-inspector-20261125); [Generalized Search](#milestone-search); [Inspector / Identity](#milestone-inspector) |
 | Interface / design / About | [Narration and Acknowledgments](#milestone-reading-acknowledgments-20261129); [Annotated AI disclosure](#milestone-ai-disclosure-20261129); [Voluntary support](#milestone-voluntary-support-20261125); [About animations](#milestone-about-animations); [public gateways](#milestone-gateways); [Cartographic Editorial foundation](#milestone-editorial) |
-| Infrastructure / documentation / testing | [Source cleanup and temporary-file lifecycle](#milestone-source-cleanup-20261128); [Evidence Workspace regression and Timeline test correction](#milestone-evidence-workspace-20261127); [Documentation architecture and governance revision](#milestone-documentation-reorganization); [Loader and first Map mount](#milestone-loader); [deployment and dependency maintenance](#milestone-dependencies); [earlier documentation governance](#milestone-governance) |
+| Infrastructure / documentation / testing | [Targeted documentation review (2026-12-13)](#milestone-targeted-documentation-review-20261213); [Source cleanup and temporary-file lifecycle](#milestone-source-cleanup-20261128); [Evidence Workspace regression and Timeline test correction](#milestone-evidence-workspace-20261127); [Documentation architecture and governance revision](#milestone-documentation-reorganization); [Loader and first Map mount](#milestone-loader); [deployment and dependency maintenance](#milestone-dependencies); [earlier documentation governance](#milestone-governance) |
 
 The area labels in the commit-history table are **editorial finding aids**, not original Git metadata or assertions of implementation scope. The recorded subjects and historical notes remain unchanged.
 
@@ -733,6 +733,21 @@ A dash in the historical note means none was originally recorded; absence of a v
 | 2026-04-17 | `eb3ba4b` | Initial rebuilt app baseline | Other / general | — |
 
 ## 4. Detailed Milestone Archive
+
+<details>
+<summary><a id="milestone-targeted-documentation-review-20261213"></a><strong>Targeted documentation review and exact-source preservation — decision approved 2026-12-13</strong></summary>
+
+### Targeted documentation review and exact-source preservation — decision approved 2026-12-13
+
+**Context and failure:** As the documentation corpus grew, repeated preparatory reading attempts did not complete the requested review. In the December 13 discussion, the assistant twice ended with incomplete reading reports despite accessible source files, rather than continuing retrieval. The researcher identified that routine updates generally follow immediately after implementation and that existing indexes, headings and cross-references already support focused retrieval. No underlying model or infrastructure change was established as the cause.
+
+**Decision and rationale:** Haley approved replacing the blanket exhaustive reading requirement for routine documentation maintenance with a risk-proportionate procedure: read the Governance Protocol in full, locate and read affected sections in full, consult applicable Charter provisions, search the wider corpus systematically, preserve unrelated material exactly and verify every change. Complete exact current raw-file access remains mandatory. Expanded or full review is required where risk and scope warrant it; application source-code full-file review remains unchanged. The earlier rule's rationale (preventing stale-source replacement and information loss) is retained rather than discarded. The controlling procedure is [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation).
+
+**Documentation and acceptance status:** The assistant prepared the Governance Protocol and Maintainer’s Guide replacements in an initial bundle. Haley explicitly approved the new Governance Protocol section, then clarified that the Charter was originally intended in place of the Guide and authorized synchronization of the Charter, README and Changelog. These three replacements reconcile the operative Charter wording, provide a contributor-facing README reference and preserve the decision here. Local application, acceptance of the three new replacements and Git commit/synchronization have not been confirmed. No new commit hash or committer date is asserted; the historical commit register and existing checkpoint are unchanged. This is a documentation-only decision, not an application implementation or browser/build verification claim.
+
+[Back to area index](#2-find-by-area-and-period)
+
+</details>
 
 <details>
 <summary><a id="milestone-reading-acknowledgments-20261129"></a><strong>Narration, About refinements and Acknowledgments — 2026-11-29</strong></summary>

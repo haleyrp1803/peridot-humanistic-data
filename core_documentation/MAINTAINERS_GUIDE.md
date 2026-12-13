@@ -20,6 +20,8 @@ The guide is organized into three levels. **You do not need to read it straight 
 
 **Where to begin:** If you are new to Peridot, read [Level 1](#level-1--architecture-at-a-glance), then open the relevant [Level 2 contract](#level-2--authoritative-subsystem-contracts). Before editing source, consult the [Level 3 maintenance references](#level-3--maintenance-and-implementation-reference) and follow the **[Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md)**, which governs how changes are made. For the project's purpose and user-facing workflow, see the **[README](README.md)**; for the chronology of development and past decisions, see the **[Changelog](CHANGELOG.md)**. Historical accounts in this guide provide context but do not override the current subsystem contracts.
 
+**For documentation maintenance:** Follow the [Core Documentation Governance Protocol, Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation). Read that protocol in full, use this guide’s indexes and cross-references to locate affected entries at all relevant levels, and read each affected section completely before editing. Search the wider corpus for related references, work from the complete exact raw document, and verify that unrelated content is unchanged. Routine documentation updates do not require reading this entire guide; broader review is required when risk or scope warrants it. Full-file substantive review of affected application source code remains mandatory.
+
 ## Quick Navigation
 
 - [How to use this guide](#how-to-use-this-guide)
@@ -3229,8 +3231,8 @@ The archived MapLibre branch, legacy side-panel naming, and responsive panel les
 
 1. Confirm the latest `git status`/`git log` rather than treating a documentation-only checkpoint as proof of source changes; the latest supplied aligned checkpoint is `2be3ea0`.
 2. Identify the local project source of truth: `C:\Users\haley\OneDrive\Desktop\Peridot\` on `main`. Use `npm.cmd run dev` locally.
-3. Read the Project Workflow Charter before edits, then navigate from Level 1 to the relevant Level 2 contract and Level 3 regression/module entry.
-4. Verify current raw source files in full before editing; preserve already applied changes and keep passes bounded.
+3. For application source-code edits, read the Project Workflow Charter and navigate from Level 1 to the relevant Level 2 contract and Level 3 regression/module entry. For documentation-only edits, read the Governance Protocol in full and apply its [targeted review procedure](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation), including applicable Charter provisions and complete affected sections.
+4. Establish exact current complete raw-file access, preserve already applied changes and keep passes bounded. Read affected application source files in full before code edits; for documentation-only work, follow the Governance Protocol’s scope-proportionate reading and exact preservation requirements.
 5. Consult the *current* technical backlog above, not the historical backlog snapshot. Use the Changelog for commit chronology and verification history.
 
 **Source availability check before requesting uploads (handoff reminder; the Charter remains authoritative):** Before asking the researcher for source files, inventory accessible original full-file uploads, source archives, and the assistant’s own complete replacement artifacts. Establish the latest relevant baseline, check which subsequent accepted or committed replacements affect the specific files in scope, and verify that the resulting *exact current* full-file contents are available for inspection. A new conversation, a new pass, or a later documentation/planning-only commit is **not**, by itself, grounds for another upload. Do not equate a Git hash or file-summary narrative with access to the exact current file. If an intervening change is not verifiable, or the required complete current file cannot be established, request **only the specific missing or uncertain files**, explaining the gap; never reconstruct source from remembered code or excerpts as a substitute for the Charter’s exact-raw-source rule.
@@ -3241,10 +3243,10 @@ The archived MapLibre branch, legacy side-panel naming, and responsive panel les
 
 - **Purpose:** Reliable independent continuation without access to prior conversations
 - **Source of truth:** Verified local current files, with clean Git checkpoint when established
-- **Initial actions:** Confirm Git alignment, read Charter, choose subsystem contract, inspect exact raw source
+- **Initial actions:** Confirm Git alignment and exact raw-source authority; for code work read the Charter, relevant subsystem contracts and full affected source files; for documentation work read the Governance Protocol in full and follow Section 2.2.
 - **Known high risk work:** Shared App orchestration, chronology, Search scope, mapping, Inspector, export, CSS and coupled presentation
 - **Verification:** Run targeted tests and browser acceptance checks for the chosen scope
-- **Related documents:** README, Charter, Changelog and appropriate planning documents
+- **Related documents:** README, Charter, Changelog, [Core Documentation Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md) and appropriate planning documents
 
 <details>
 <summary><strong>Open earlier fresh-chat handoff as historical evidence (superseded)</strong></summary>

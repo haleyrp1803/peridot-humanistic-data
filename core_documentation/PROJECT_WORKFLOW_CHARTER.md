@@ -4,7 +4,7 @@
 
 This Charter is Peridot’s controlling process document for safely changing the project. It defines the source-of-truth rule, bounded-pass method, review and delivery safeguards, recovery protocol, testing/commit discipline, documentation policy, and durable decision governance.
 
-Use it before every implementation or documentation pass. It governs **how** work is done; the Maintainer’s Guide governs the current architecture, the Changelog governs history, and the Core Documentation Governance Protocol governs preservation and ownership during core-documentation maintenance.
+Use it before every implementation or documentation pass. It governs **how** work is done; the Maintainer’s Guide governs the current architecture, the Changelog governs history, and the Core Documentation Governance Protocol governs preservation, ownership and reading depth during core-documentation maintenance. For documentation-only passes, follow [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation) and consult the applicable Charter provisions; the full-file reading requirement for application source code remains unchanged.
 
 ## The Golden Rule — When in Doubt, Ask Haley
 
@@ -57,7 +57,7 @@ Use it before every implementation or documentation pass. It governs **how** wor
 | Diagnose a regression or recover a working state | [Recovery protocol](#3-recovery-protocol) |
 | Alter dependencies or tooling | [Dependency and tooling freeze](#5-dependency-and-tooling-freeze) |
 | Interpret an old design decision | [Decision-status key](#decision-domain-index-and-status-reading-key) |
-| Update core documents | [Documentation policy](#4-documentation-maintenance-policy) and [Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md) |
+| Update core documents | [Documentation policy](#4-documentation-maintenance-policy) and [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation) |
 | Hand off to another conversation | [Fresh-chat handoff](#fresh-chat-handoff) |
 
 ## Document Role and Boundaries
@@ -84,6 +84,7 @@ For detailed milestone interpretation and full commit history, see [CHANGELOG.md
 | Check | Required determination | If unresolved |
 |---|---|---|
 | **Authority** | Which exact current local file, uploaded file, or verified commit governs each affected file? | Apply the Golden Rule; do not edit an uncertain source |
+| **Reading coverage** | Have the exact affected application source files been read in full for code edits, or has the documentation-specific review required by Section 4 and the Governance Protocol been completed? | Finish the required review; do not confuse raw-file access with substantive reading |
 | **Permission** | What change has Haley authorized, and what remains a proposal or discussion? | Ask before implementing a materially different choice |
 | **Pass type** | Exactly one: behavior, visual, structural, or documentation | Clarify scope before mixing types |
 | **Boundaries** | In-scope files/regions and deliberately out-of-scope regions | Do not silently enlarge scope |
@@ -106,7 +107,7 @@ For detailed milestone interpretation and full commit history, see [CHANGELOG.md
 1. **Has Haley explicitly identified the source for this pass?** If yes, identify its exact version and check that no later applied changes supersede it. If no, use the most recent user-confirmed sync ritual and any confirmed subsequent local changes to determine the candidate authority.
 2. **Was an affected file subsequently edited, replaced, or tested locally without a commit?** If yes, that latest applied local file is authoritative for the file. If no, the confirmed synchronized revision may establish authority.
 3. **Is the candidate file demonstrably the most recent version?** If multiple uploads or artifacts exist, identify the latest *applicable* file, not simply a matching filename or an arbitrary `/mnt/data` copy. If provenance conflicts, ask Haley.
-4. **Can the entire exact current affected file be inspected from available raw contents?** If yes, complete full-file review and the remaining preflight. If only excerpts, memory, reconstructed content, or inaccessible references are available, **stop the edit** and obtain the exact source; a confirmed commit alone does not waive full-file review.
+4. **Is the complete exact current affected file available as raw contents, and has the required substantive review been completed?** For application source-code edits, read every affected file in full under Section 1.3. For documentation-only edits, establish complete exact raw-file access and complete the review specified by [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation). If only excerpts, memory, reconstructed content, or inaccessible references are available, **stop the edit** and obtain the exact source; a confirmed commit alone does not waive raw-source access or the applicable reading requirement.
 5. **Do the proposed changes preserve unrelated material and the approved pass boundary?** If no or uncertain, narrow the edit, verify the source, or ask before proceeding.
 
 **Interpretation safeguard:** When two branches seem to apply, prefer the branch that preserves the newest verified accepted work; never *guess* that one is newer. Identifying a candidate authority is not evidence that its raw bytes have been read.
@@ -186,11 +187,11 @@ Do not regenerate a broad replacement from an earlier upload, superseded generat
 
 **Trigger:** Before asking Haley to upload or reupload any source file, especially after a verified checkpoint or an assistant-delivered replacement.
 
-**Required check:** (1) Inventory accessible raw source uploads/archives and exact assistant-generated replacement files; (2) trace which replacements Haley confirmed were installed and which intervening commits or local edits could affect the target files; (3) identify the latest exact raw version of **each affected file** and read it in full; (4) check for conflicting versions or undocumented edits. An unaffected file may be reused from the verified baseline; an affected file may be reused from the exact latest verified replacement. Treat a reconstructed sequence as a provenance aid, **not** as a substitute for the exact current raw file required by Section 1.3.
+**Required check:** (1) Inventory accessible raw source uploads/archives and exact assistant-generated replacement files; (2) trace which replacements Haley confirmed were installed and which intervening commits or local edits could affect the target files; (3) identify the latest exact raw version of **each affected file** and complete the applicable reading requirement (full-file review for application source code; Section 4 and the Governance Protocol for documentation-only work); (4) check for conflicting versions or undocumented edits. An unaffected file may be reused from the verified baseline; an affected file may be reused from the exact latest verified replacement. Treat a reconstructed sequence as a provenance aid, **not** as a substitute for the exact current raw file required by Section 1.3.
 
 **If missing or uncertain:** Request only the particular unavailable or unverifiable files, stating the established baseline, known later changes, and specific verification gap. Do not reflexively request the entire `src` folder. If an exact replacement or upload is accessible and its application is confirmed, proceed without requesting it again. Do not assert file equivalence from Git log/status alone.
 
-**Verification:** Before a reupload request, be able to state the available baseline, accepted/applied replacements, relevant intervening changes, and the exact missing material. Preserve the most-recent-upload, full-file review, and applied-file continuity rules above.
+**Verification:** Before a reupload request, be able to state the available baseline, accepted/applied replacements, relevant intervening changes, and the exact missing material. Preserve the most-recent-upload, applicable reading requirements, and applied-file continuity rules above.
 
 Current branch note:
 
@@ -244,6 +245,8 @@ Do not mix functional changes, visual redesign, broad refactors, and documentati
 ---
 
 ### 1.3 Full-File Review and Safe Replacement
+
+**Scope clarification (2026-12-13):** The full-file substantive reading requirements in this section remain mandatory for application source-code edits. Documentation-only edits follow Section 4 and the Governance Protocol’s targeted review procedure; they still require complete exact raw-file access and preservation of unrelated content.
 
 **Rule interpretation (read together with the full binding instructions below):**
 
@@ -411,7 +414,7 @@ A **checkpoint** is a tested intermediate state that may still be revised soon. 
 - Bundle-internal replacement filenames should also be unique/versioned when practical so downloads from different passes cannot be confused. Repository destination filenames remain the canonical project filenames.
 - Avoid separate individual-file downloads unless there is a specific reason to provide one, such as isolated recovery of one file.
 - Do not use executable apply/patch scripts unless explicitly requested. The bundle should contain ordinary source/document/asset files and the chat should provide transparent copy commands.
-- Small local edits may still use targeted, source-verified blocks only after full-file review when that is demonstrably safer than a replacement bundle.
+- Small local application source-code edits may still use targeted, source-verified blocks only after full-file review when that is demonstrably safer than a replacement bundle. Documentation-only edits follow Section 4 and the Governance Protocol’s exact-source preservation requirements; ordinary complete replacement documents remain the default delivery.
 - For image, brand, screenshot, or other asset passes, include the assets inside the same pass bundle and provide exact copy destinations.
 - Do not use `git add .` while generated artifacts such as `itch_upload/` or unrelated working files are untracked.
 - Use targeted `git add <file>...` commands by default. Use `git add -A src` only when an intentional source-file rename or deletion requires it.
@@ -555,7 +558,9 @@ Each core document—`README.md`, `MAINTAINERS_GUIDE.md`, `PROJECT_WORKFLOW_CHAR
 
 The Executive Summary is the **only region routinely eligible for non-additive prose revision without a separately authorized structural pass**. It is a stable orientation layer, not a miniature changelog: update it only when the document's purpose, audience, or high-level scope has materially changed. All remaining documentation remains additive, meticulous, and exhaustive by default. Exceptions are explicitly corrected obsolete/duplicated/misleading text **or** a Haley-authorized reorganization with a documented preservation audit under the Governance Protocol. Neither exception permits loss of unique historical rationale, technical contracts, or failure evidence.
 
-For every core-documentation pass, follow `PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md` and read the current complete versions of all four core documents before editing. The historical Core Documentation Restructuring Plan remains available in `planning_documents/` as a record of the original restructuring, but is not a standing procedural authority. Consult historical planning documents when relevant to understanding an earlier decision or preserving its rationale.
+**Documentation review rule (approved 2026-12-13):** For every core-documentation pass, read the current Governance Protocol in full and follow [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation). Establish access to the complete exact current raw versions of all four core documents, consult applicable Charter provisions, orient using the existing headings and indexes, search the wider corpus for related or contradictory references, and read each affected section or discrete entry in full before editing it. Expand review when scope, uncertainty or preservation risk requires it, including the full reviews specified for exceptional passes in Section 2.2. Apply narrowly anchored changes to the exact raw documents and verify byte-for-byte preservation of unaffected material, semantic accuracy and relevant cross-document consistency. Record actual reading coverage and verification; continue retrieval if required reading remains incomplete. This explicitly supersedes the previous blanket requirement to read all four core documents in full before routine documentation edits, without relaxing source authority, historical or authored-text preservation, or application source-code review.
+
+The historical Core Documentation Restructuring Plan remains available in `planning_documents/` as a record of the original restructuring, but is not a standing procedural authority. Consult historical planning documents when relevant to understanding an earlier decision or preserving its rationale.
 
 ### Six-month dependency maintenance review — SheetJS and Browserslist
 
@@ -1560,12 +1565,12 @@ Each implementation pass should end with:
 
 **Apply the Golden Rule:** When the prior session leaves genuinely material uncertainty about source authority or accepted scope, identify the exact missing fact and ask Haley; do not silently fill the gap with an old handoff note.
 
-A new chat should begin with the confirmed source-of-truth folder, active branch, and current synchronized checkpoint from the most recent clean sync ritual (see the single standardized checkpoint block near this document’s beginning). It should also receive the narrow current task, relevant current source files, and the applicable planning/contract documents. Each new conversation should begin by rereading the four core documents before any development work is done. Carry forward any outstanding temporary development files with their purpose, retirement condition, and status; use the existing conversation or planning record rather than creating a separate inventory.
+A new chat should begin with the confirmed source-of-truth folder, active branch, and current synchronized checkpoint from the most recent clean sync ritual (see the single standardized checkpoint block near this document’s beginning). It should also receive the narrow current task, relevant current source files, and the applicable planning/contract documents. For documentation-only work in a new conversation, follow Section 4 and the Governance Protocol’s targeted reading procedure rather than rereading all four core documents exhaustively. For other development work, the existing new-conversation requirement to reread the four core documents remains unchanged; application source-code edits also require full review of each exact affected source file. Carry forward any outstanding temporary development files with their purpose, retirement condition, and status; use the existing conversation or planning record rather than creating a separate inventory.
 
 **Historical handoff snapshot (superseded, retained for provenance):** At the `ea7cda8` checkpoint, local development on the user's Windows machine was started with `npm.cmd run dev`; local Charts II changes then remained intentionally uncommitted. This does not describe the current `d5d7a1b` checkpoint.
 
-For core documentation work, provide all four core documents and `PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md` before edits begin.
+For core documentation work, establish access to the complete exact current versions of all four core documents and the Governance Protocol before edits begin; reuse accessible authoritative files rather than requesting redundant uploads. Read the Governance Protocol in full and complete the Section 2.2 review and coverage record.
 
 ### Documentation-pass completion addition
 
-For core-documentation work, complete the Governance Protocol checklist before delivery: confirm checkpoint, ownership, preservation, navigation, and delivery conditions; record the documentation result in the Changelog; and do not silently delete historical or technical knowledge.
+For core-documentation work, complete the Governance Protocol checklist before delivery: confirm reading coverage, checkpoint, ownership, exact preservation of unaffected material, semantic accuracy, navigation, and delivery conditions; record the documentation result in the Changelog; and do not silently delete historical or technical knowledge.

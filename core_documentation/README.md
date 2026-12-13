@@ -1032,7 +1032,7 @@ This reference explains terminology used in Peridot and common concepts that hel
 - [Maintainer’s Guide](MAINTAINERS_GUIDE.md) — current architecture, module ownership, contracts, fragile zones, and regression matrices.
 - [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md) — mandatory source-of-truth, bounded-pass, delivery, recovery, and commit process.
 - [Changelog](CHANGELOG.md) — current checkpoint, milestone history, deferred work, and complete commit chronology.
-- [Core Documentation Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md) — rules for preserving and maintaining the core documents.
+- [Core Documentation Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md) — rules for preserving and maintaining the core documents, including the [targeted review and exact-source preservation procedure](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation) for contributors. Routine documentation updates require full reading of the protocol and affected sections, systematic discovery of related references, and verification that unrelated content is preserved.
 - [Core Documentation Restructuring Plan](../planning_documents/PERIDOT_CORE_DOCUMENTATION_RESTRUCTURING_PLAN.md) — implemented historical planning record documenting the original section-mapping and restructuring decisions. Retained for provenance; not a current maintenance instruction.
 - [Repository](https://github.com/haleyrp1803/peridot-humanistic-data) — current public source repository.
 
