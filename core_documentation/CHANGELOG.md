@@ -19,7 +19,7 @@ The Changelog owns chronology and milestone interpretation, not the complete cur
 | **[Historical checkpoint evidence](#5-historical-checkpoint-evidence)** | Earlier repository-state confirmations and contextual snapshots. | Consult when reconstructing the exact state of work at an earlier point. |
 | **[Deferred, archived, and rolled-back work](#6-deferred-archived-and-rolled-back-work)** | Records of postponed, superseded, archived, or reversed work. | Consult to distinguish previous approaches from accepted development; use the Maintainer’s Guide for the **current** technical backlog. |
 
-**How to follow the history:** Choose an area, month, or commit in the table. Where a **Details** link appears, it takes you to the relevant expandable milestone account. The table is the quickest orientation; the narratives are retained for deeper investigation, not required reading. Recorded historical status describes its own moment in time and should not override newer commits or the current architecture.
+**How to follow the history:** Choose an area, month, or commit in the table. Where a **Details** link appears, it takes you to the relevant expandable milestone account. The table is the quickest orientation; the narratives are retained for deeper investigation, not generally required reading for ordinary readers. Maintainers follow the Charter’s [three-trigger reading procedures](PROJECT_WORKFLOW_CHARTER.md#documentation-reading-procedures), including complete relevant milestone review when required. Recorded historical status describes its own moment in time and should not override newer commits or the current architecture.
 
 For what Peridot does and how to use it, see the [README](README.md). For current modules, technical contracts, known risks, and outstanding work, see the [Maintainer’s Guide](MAINTAINERS_GUIDE.md). Before modifying the project, follow the [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md).
 
@@ -40,12 +40,12 @@ This document owns the verified current checkpoint, reverse-chronological develo
 ## 1. Current Synchronized Checkpoint
 
 ```text
-57d176c — Establish targeted documentation review and exact-source preservation protocol
+60327cc — Synchronize core documentation through visualization controls and fullscreen completion
 Branch: main (Git committer date 2026-12-13)
 Status: Researcher-supplied git status and dated log confirm local main synchronized with origin/main; working tree clean. Last application-source checkpoint: 0064c2f (2026-12-08).
 ```
 
-**Current evidence (2026-12-13):** Researcher-supplied clean `git status` and dated log establish `57d176c` on main aligned with origin/main. Last application-source checkpoint `0064c2f` was pushed clean on December 8; final local production build passed in 7.77s and the researcher accepted fullscreen interactions. The final local regression count is not supplied. Historical assistant reports 305/305 standard tests plus 7/7 force-layout tests using an alternative D3 runtime, not the exact installed dependency. Independent browser, deployment and comprehensive accessibility verification are not established.
+**Current evidence (2026-12-13):** Researcher-supplied clean `git status` and dated log establish `60327cc` on main aligned with origin/main. The preceding targeted-review governance update at `57d176c` and the documentation synchronization at `60327cc` are committed. The latter did not add application source changes; its assistant handoff explicitly qualified substantive reading-coverage certification. Last application-source checkpoint `0064c2f` was pushed clean on December 8; final local production build passed in 7.77s and the researcher accepted fullscreen interactions. The final local regression count is not supplied. Historical assistant reports 305/305 standard tests plus 7/7 force-layout tests using an alternative D3 runtime, not the exact installed dependency. Independent browser, deployment and comprehensive accessibility verification are not established.
 
 **Checkpoint interpretation:** This is the last confirmed baseline when this revision was prepared, not the unknown hash of its subsequent documentation commit. See the [Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#111a-exact-git-dates-and-documentation-commit-baseline-lag-current-rule-2026-11-27). Earlier observations are retained in [historical checkpoint evidence](#5-historical-checkpoint-evidence).
 
@@ -64,7 +64,7 @@ This index points to **detailed milestone narratives**, not a second history or 
 | Data import / canonical model | [Workbook and normalization](#milestone-workbook); [generalized mapping foundations](#milestone-mapping-foundation); [canonical normalization](#milestone-canonical) |
 | Search / Inspector | [Fullscreen Inspector continuity](#milestone-fullscreen-20261208); [Expanded Evidence Workspace](#milestone-evidence-workspace-20261127); [Compact Inspector and chart provenance](#milestone-compact-inspector-20261125); [Generalized Search](#milestone-search); [Inspector / Identity](#milestone-inspector) |
 | Interface / design / About | [Disclosure withdrawal](#milestone-disclosure-status-20261201); [Narration and Acknowledgments](#milestone-reading-acknowledgments-20261129); [Annotated AI disclosure](#milestone-ai-disclosure-20261129); [Voluntary support](#milestone-voluntary-support-20261125); [About animations](#milestone-about-animations); [public gateways](#milestone-gateways); [Cartographic Editorial foundation](#milestone-editorial) |
-| Infrastructure / documentation / testing | [Fullscreen verification](#milestone-fullscreen-20261208); [Targeted documentation review (2026-12-13)](#milestone-targeted-documentation-review-20261213); [Source cleanup and temporary-file lifecycle](#milestone-source-cleanup-20261128); [Evidence Workspace regression and Timeline test correction](#milestone-evidence-workspace-20261127); [Documentation architecture and governance revision](#milestone-documentation-reorganization); [Loader and first Map mount](#milestone-loader); [deployment and dependency maintenance](#milestone-dependencies); [earlier documentation governance](#milestone-governance) |
+| Infrastructure / documentation / testing | [Three-trigger documentation reading](#milestone-three-reading-triggers-20261213); [Fullscreen verification](#milestone-fullscreen-20261208); [Targeted documentation review (2026-12-13)](#milestone-targeted-documentation-review-20261213); [Source cleanup and temporary-file lifecycle](#milestone-source-cleanup-20261128); [Evidence Workspace regression and Timeline test correction](#milestone-evidence-workspace-20261127); [Documentation architecture and governance revision](#milestone-documentation-reorganization); [Loader and first Map mount](#milestone-loader); [deployment and dependency maintenance](#milestone-dependencies); [earlier documentation governance](#milestone-governance) |
 
 The area labels in the commit-history table are **editorial finding aids**, not original Git metadata or assertions of implementation scope. The recorded subjects and historical notes remain unchanged.
 
@@ -81,13 +81,14 @@ The area labels in the commit-history table are **editorial finding aids**, not 
 
 **Start here.** The register below preserves the original v01 Changelog register (619 rows) and includes later user-confirmed documentation commits, newest first. Exact recorded date strings, commit hashes, messages, area labels, historical notes, and independently recorded verification qualifiers have been retained. The first four columns facilitate scanning; the last provides the original historical note, any documented verification, and a **Details** link where the commit is discussed in the milestone archive. The **Area** labels are editorial, not original Git metadata.
 
-A dash in the historical note means none was originally recorded; absence of a verification qualifier does **not** imply that a commit was untested. Historical branch annotations are not present-day Git status. Some dates remain explicitly unverified. The newest six added entries through `1c482fa` and the previously verified six entries through `d305450` use researcher-provided **committer-date** output (`%cd`). Ten earlier verified dates come from researcher-provided Git **author-date** output (`%ad`), not independently checked committer dates (`%cd`); older dated entries retain their original provenance unless checked. The current convention prefers the committer date when established and labels author-date fallbacks. This register has not been checked against a fresh full-repository `git log`.
+A dash in the historical note means none was originally recorded; absence of a verification qualifier does **not** imply that a commit was untested. Historical branch annotations are not present-day Git status. Some dates remain explicitly unverified. The newest six added entries through `1c482fa` and the previously verified six entries through `d305450` use researcher-provided **committer-date** output (`%cd`). Ten earlier verified dates come from researcher-provided Git **author-date** output (`%ad`), not independently checked committer dates (`%cd`); older dated entries retain their original provenance unless checked. The current convention prefers the committer date when established and labels author-date fallbacks. This register has not been checked against a fresh full-repository `git log`. The subsequent `57d176c` and `60327cc` entries also use the researcher-supplied exact committer dates; their clean status was confirmed separately.
 
 </details>
 
 | Date | Commit | Exact recorded message | Area (editorial) | Significance / detail |
 |---|---|---|---|---|
-| <a id="history-2026-12"></a>2026-12-13 | `57d176c` | Establish targeted documentation review and exact-source preservation protocol | Documentation / governance | Approved targeted reading, preservation and Charter reconciliation; clean synchronized status supplied. [Details](#milestone-targeted-documentation-review-20261213) |
+| <a id="history-2026-12"></a>2026-12-13 | `60327cc` | Synchronize core documentation through visualization controls and fullscreen completion | Documentation / history | Researcher-confirmed clean synchronized documentation checkpoint; substantive review qualification retained. [Details](#milestone-three-reading-triggers-20261213) |
+| 2026-12-13 | `57d176c` | Establish targeted documentation review and exact-source preservation protocol | Documentation / governance | Approved targeted reading, preservation and Charter reconciliation; clean synchronized status supplied. [Details](#milestone-targeted-documentation-review-20261213) |
 | 2026-12-08 | `0064c2f` | Complete fullscreen overlay, Inspector, camera and layout continuity | Fullscreen / integration | Overlay, Inspector, resize and camera continuity; final local build and acceptance. [Details](#milestone-fullscreen-20261208) |
 | 2026-12-08 | `5c98765` | Implement native fullscreen visualization workspace and shared export compatibility | Fullscreen / interface | Native fullscreen foundation and export routing; local acceptance. [Details](#milestone-fullscreen-20261208) |
 | 2026-12-07 | `157e146` | Complete Network playback camera following integration | Network / camera | Corrective integration of previously unapplied playback following; user confirmed working. [Details](#milestone-network-controls-20261207) |
@@ -747,6 +748,25 @@ A dash in the historical note means none was originally recorded; absence of a v
 | 2026-04-17 | `eb3ba4b` | Initial rebuilt app baseline | Other / general | — |
 
 ## 4. Detailed Milestone Archive
+
+<details>
+<summary><a id="milestone-three-reading-triggers-20261213"></a><strong>Three-trigger documentation reading framework — decision approved December 13, 2026</strong></summary>
+
+### Three-trigger documentation reading framework — decision approved December 13, 2026
+
+**Preceding synchronization:** `60327cc` — `Synchronize core documentation through visualization controls and fullscreen completion` — was confirmed by the researcher’s dated Git log and clean `git status` on `main`, synchronized with `origin/main`, on December 13. It follows the earlier targeted-documentation rule at `57d176c` and the last application-source checkpoint `0064c2f`. The preceding synchronization updated the four core information/process documents for the December visualization work and deferred backlog. Its delivery report expressly stated that complete substantive reading coverage for every affected subsection had not been established; mechanical preservation and bundle checks were reported separately. The commit does not retroactively establish a completed reading audit or new application testing.
+
+**Context:** The earlier [targeted documentation review decision](#milestone-targeted-documentation-review-20261213) reduced routine maintenance reading but retained the Charter’s blanket requirement to reread all four core documents at the beginning of a fresh development conversation. This conflicted in practice with the navigation-oriented technical handbook and the different purposes of onboarding, task preparation and documentation maintenance.
+
+**Decision and rationale:** Haley approved distinguishing three triggers: (1) fresh-conversation orientation, including full current Charter and supplied handoff reading plus specified introductory/project-wide material; (2) task-specific documentary review before a new overarching development task, using complete relevant contracts, historical decisions, limitations and plans rather than restarting the full review for every implementation pass; and (3) the existing documentation-maintenance procedure, retaining full Governance Protocol reading, complete affected-section review, systematic discovery, exact raw-source access, preservation and verification. Overlapping substantive reading can be reused within a conversation when authority, scope and reliable context remain valid, subject to the existing mandatory full-reading rules. The controlling framework is the [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md#documentation-reading-procedures); the detailed documentation procedure remains [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation). No application source-code reading or per-pass safeguards were relaxed.
+
+**Execution lesson:** The initial attempt to implement the amendment ended with incomplete preparatory reading despite accessible files, and no replacements were produced. The assistant acknowledged that the existing protocol already required continuing retrieval and did not establish an actual technical blocker. Haley asked the assistant to articulate the complete execution procedure in prose, then explicitly directed it to execute using the current files. The approved change concerns the three reading triggers; it is not evidence that written safeguards guarantee execution. Coverage reporting must reflect actual substantive reading and must not replace the requested work.
+
+**Status at preparation:** Researcher approval of the framework is established. This replacement bundle records and reconciles the decision, with local application, final acceptance and its own future commit still to be confirmed. No new application feature, test run or deployment verification is claimed.
+
+[Back to area index](#2-find-by-area-and-period)
+
+</details>
 
 <details>
 <summary><a id="milestone-disclosure-status-20261201"></a><strong>Disclosure introduction, numbering and withdrawal (November 29–December 1)</strong></summary>
@@ -2904,6 +2924,23 @@ The following milestone narratives are retained as historical records. They rema
 </details>
 
 ## 5. Historical Checkpoint Evidence
+
+<details>
+<summary><strong>December 13 targeted-documentation governance checkpoint (superseded by `60327cc`)</strong></summary>
+
+**Historical checkpoint:** The previous synchronized documentation baseline was:
+
+```text
+57d176c — Establish targeted documentation review and exact-source preservation protocol
+Branch: main (Git committer date 2026-12-13)
+Status: Researcher-supplied git status and dated log confirm local main synchronized with origin/main; working tree clean. Last application-source checkpoint: 0064c2f (2026-12-08).
+```
+
+**Historical evidence (2026-12-13):** Researcher-supplied clean `git status` and dated log establish `57d176c` on main aligned with origin/main. Last application-source checkpoint `0064c2f` was pushed clean on December 8; final local production build passed in 7.77s and the researcher accepted fullscreen interactions. The final local regression count is not supplied. Historical assistant reports 305/305 standard tests plus 7/7 force-layout tests using an alternative D3 runtime, not the exact installed dependency. Independent browser, deployment and comprehensive accessibility verification are not established.
+
+The later researcher-confirmed clean synchronized `60327cc` supersedes this baseline; the application-source checkpoint remains `0064c2f`.
+
+</details>
 
 <details>
 <summary><strong>November 29 checkpoint (superseded)</strong></summary>

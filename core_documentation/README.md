@@ -45,7 +45,7 @@ The dated notes and screenshots are retained because Peridot is an evolving rese
 
 This is Peridot's public-facing orientation and usage guide. It documents the researcher workflow, accepted input formats, basic local installation, limitations, screenshots, and attribution. It does not replace the [Maintainer's Guide](MAINTAINERS_GUIDE.md) (technical contracts), [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md) (development process), or [Changelog](CHANGELOG.md) (project history).
 
-**Last documented Git baseline:** `57d176c` (Git committer date December 13, 2026; last application-source revision `0064c2f`, December 8), confirmed by the researcher’s dated Git log, clean working-tree status and local `main` synchronized with `origin/main`. A documentation commit necessarily follows the baseline it can name, so the embedded reference is historical rather than a live HEAD indicator. See the [Changelog checkpoint](CHANGELOG.md#1-current-synchronized-checkpoint).
+**Last documented Git baseline:** `60327cc` (Git committer date December 13, 2026; last application-source revision `0064c2f`, December 8), confirmed by the researcher’s dated Git log, clean working-tree status and local `main` synchronized with `origin/main`. A documentation commit necessarily follows the baseline it can name, so the embedded reference is historical rather than a live HEAD indicator. See the [Changelog checkpoint](CHANGELOG.md#1-current-synchronized-checkpoint).
 
 ## 1. Welcome to Peridot
 
@@ -502,7 +502,7 @@ These scope distinctions were audited and synchronized through `656010d`; do not
 
 ## 6. Installing and Running Locally
 
-These instructions are intended for readers who want to run the source code themselves. You do not need to install Node.js to use the publicly deployed application. For changes to the codebase, read the [Maintainer's Guide](MAINTAINERS_GUIDE.md) and [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md) first.
+These instructions are intended for readers who want to run the source code themselves. You do not need to install Node.js to use the publicly deployed application. For changes to the codebase, follow the [Project Workflow Charter’s documentation reading procedures](PROJECT_WORKFLOW_CHARTER.md#documentation-reading-procedures) and consult the relevant [Maintainer's Guide](MAINTAINERS_GUIDE.md) contracts before editing.
 
 ### Local setup at a glance
 
@@ -514,7 +514,7 @@ These instructions are intended for readers who want to run the source code them
 | Produce a build | `npm run build` |
 | Preview that build | `npm run preview` |
 
-For a code contribution, consult the [Maintainer's Guide](MAINTAINERS_GUIDE.md) and [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md) first. The commands below remain available individually for copying.
+For a code contribution, complete the applicable fresh-conversation and overarching development-task reviews in the Charter, including relevant technical contracts and full exact affected source review before code edits. The commands below remain available individually for copying.
 
 ### Prerequisites
 
@@ -1038,7 +1038,7 @@ This reference explains terminology used in Peridot and common concepts that hel
 ### Further documentation and source repository
 
 - [Maintainer’s Guide](MAINTAINERS_GUIDE.md) — current architecture, module ownership, contracts, fragile zones, and regression matrices.
-- [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md) — mandatory source-of-truth, bounded-pass, delivery, recovery, and commit process.
+- [Project Workflow Charter](PROJECT_WORKFLOW_CHARTER.md) — mandatory source-of-truth, bounded-pass, delivery, recovery, and commit process. The [three-trigger reading framework](PROJECT_WORKFLOW_CHARTER.md#documentation-reading-procedures) distinguishes fresh-conversation orientation, preparation for an overarching development task, and documentation maintenance.
 - [Changelog](CHANGELOG.md) — current checkpoint, milestone history, deferred work, and complete commit chronology.
 - [Core Documentation Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md) — rules for preserving and maintaining the core documents, including the [targeted review and exact-source preservation procedure](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation) for contributors. Routine documentation updates require full reading of the protocol and affected sections, systematic discovery of related references, and verification that unrelated content is preserved.
 - [Core Documentation Restructuring Plan](../planning_documents/PERIDOT_CORE_DOCUMENTATION_RESTRUCTURING_PLAN.md) — implemented historical planning record documenting the original section-mapping and restructuring decisions. Retained for provenance; not a current maintenance instruction.

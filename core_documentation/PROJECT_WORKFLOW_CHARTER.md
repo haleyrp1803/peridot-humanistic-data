@@ -4,7 +4,7 @@
 
 This Charter is Peridot’s controlling process document for safely changing the project. It defines the source-of-truth rule, bounded-pass method, review and delivery safeguards, recovery protocol, testing/commit discipline, documentation policy, and durable decision governance.
 
-Use it before every implementation or documentation pass. It governs **how** work is done; the Maintainer’s Guide governs the current architecture, the Changelog governs history, and the Core Documentation Governance Protocol governs preservation, ownership and reading depth during core-documentation maintenance. For documentation-only passes, follow [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation) and consult the applicable Charter provisions; the full-file reading requirement for application source code remains unchanged.
+Use it before every implementation or documentation pass. It governs **how** work is done; the Maintainer’s Guide governs the current architecture, the Changelog governs history, and the Core Documentation Governance Protocol governs preservation, ownership and reading depth during core-documentation maintenance. Follow the [three-trigger documentation reading procedures](#documentation-reading-procedures) for fresh conversations, overarching development tasks and documentation passes. For documentation-only passes, follow [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation) and consult the applicable Charter provisions; the full-file reading requirement for application source code remains unchanged.
 
 ## The Golden Rule — When in Doubt, Ask Haley
 
@@ -30,6 +30,7 @@ Use it before every implementation or documentation pass. It governs **how** wor
 - [The Golden Rule — When in Doubt, Ask Haley](#the-golden-rule--when-in-doubt-ask-haley)
 - [Operational index — When you need to…](#operational-index--when-you-need-to)
 - [Required preflight and source-authority decision tree](#required-preflight-and-source-authority-decision-tree)
+- [Documentation reading procedures — three triggers](#documentation-reading-procedures)
 - [Non-negotiable operating rules](#1-non-negotiable-operating-rules)
 - [Delivery, testing, and commit protocol](#2-delivery-testing-and-commit-protocol)
 - [Recovery protocol](#3-recovery-protocol)
@@ -46,6 +47,7 @@ Use it before every implementation or documentation pass. It governs **how** wor
 | When you need to… | Go to |
 |---|---|
 | Begin a development or documentation pass | [Preflight checklist and outcome](#required-preflight-before-each-pass) and [bounded-pass rule](#12-bounded-pass-rule) |
+| Begin a new conversation or overarching development task | [Documentation reading procedures — three triggers](#documentation-reading-procedures) |
 | Resolve a genuine ambiguity with Haley | [Golden Rule](#the-golden-rule--when-in-doubt-ask-haley) |
 | Identify the authoritative source file | [Source-of-truth decision tree](#source-of-truth-decision-tree) and [applied-file continuity](#applied-file-continuity-rule) |
 | Read and safely modify source code | [Full-file review and safe replacement](#13-full-file-review-and-safe-replacement) |
@@ -67,7 +69,7 @@ This Charter owns mandatory process rules, source-of-truth continuity, delivery/
 Current synchronized checkpoint:
 
 ```text
-57d176c — Establish targeted documentation review and exact-source preservation protocol
+60327cc — Synchronize core documentation through visualization controls and fullscreen completion
 Branch: main (Git committer date 2026-12-13)
 Status: Researcher-supplied git status and dated log confirm local main synchronized with origin/main; working tree clean. Last application-source checkpoint: 0064c2f (2026-12-08).
 ```
@@ -84,7 +86,7 @@ For detailed milestone interpretation and full commit history, see [CHANGELOG.md
 | Check | Required determination | If unresolved |
 |---|---|---|
 | **Authority** | Which exact current local file, uploaded file, or verified commit governs each affected file? | Apply the Golden Rule; do not edit an uncertain source |
-| **Reading coverage** | Have the exact affected application source files been read in full for code edits, or has the documentation-specific review required by Section 4 and the Governance Protocol been completed? | Finish the required review; do not confuse raw-file access with substantive reading |
+| **Reading coverage** | Have all applicable [documentation reading triggers](#documentation-reading-procedures) been satisfied, with prior coverage still valid? For code edits, have the exact affected application source files been read in full? For documentation edits, has the Section 4 and Governance Protocol review been completed? | Finish the required review; do not confuse raw-file access with substantive reading |
 | **Permission** | What change has Haley authorized, and what remains a proposal or discussion? | Ask before implementing a materially different choice |
 | **Pass type** | Exactly one: behavior, visual, structural, or documentation | Clarify scope before mixing types |
 | **Boundaries** | In-scope files/regions and deliberately out-of-scope regions | Do not silently enlarge scope |
@@ -125,6 +127,70 @@ For detailed milestone interpretation and full commit history, see [CHANGELOG.md
 For each rule, **Intention** describes the safeguard; **Origin / context** explains what prompted it; **Trigger** identifies when it applies; **Prohibited shortcut** identifies a likely failure; **If blocked or uncertain** specifies what to do instead of guessing; and **Verification** describes evidence of compliance. **The original binding procedure immediately following each interpretation remains mandatory.** These explanations clarify its meaning but never relax its requirements. When an explanation and a binding step disagree, apply the Golden Rule and reconcile the operative wording; do not select the less protective interpretation merely because it is easier.
 
 **Proportionate reporting:** Complete the preflight reasoning on every pass, but communicate it at a level suited to the risk. Small authorized changes can have concise preflight and handoff statements; fragile or architectural changes warrant explicit detail. The protective checks are never optional merely because the written report is brief.
+
+<a id="documentation-reading-procedures"></a>
+
+## Documentation Reading Procedures — Three Triggers
+
+**Current rule (approved by Haley, 2026-12-13).** Distinguish fresh-conversation orientation, overarching development-task preparation and documentation maintenance. These reviews are cumulative, risk-proportionate and tied to different triggers. This framework supersedes the former requirement to reread all four core documents in full at the beginning of every new development conversation. The documentation-maintenance procedure established earlier on December 13 remains in force; the full-file application source-code rule in Section 1.3 is unchanged.
+
+**Intention:** Establish reliable project-wide procedural knowledge, task-specific technical understanding and accurate documentation maintenance without repeatedly rereading extensive unrelated material.
+
+**Origin / context:** The growing corpus was deliberately reorganized around navigation, current contracts and historical finding aids. Repeated incomplete exhaustive reading attempts exposed the cost of treating every reading trigger alike. The earlier targeted documentation rule addressed maintenance, but left the new-development-conversation blanket rereading rule in place. Haley approved a distinct three-trigger framework so that the depth and timing of preparation correspond to its purpose, without weakening source continuity, historical accountability or preservation.
+
+### A. Fresh-conversation orientation
+
+**Trigger:** At the beginning of every new conversation undertaking Peridot project work, before beginning the requested development or documentation task. This establishes project-wide familiarity; it is not a substitute for the task-specific review.
+
+| Material | Minimum substantive reading |
+|---|---|
+| Project Workflow Charter | Read the entire current Charter. Its binding operating rules govern subsequent project work. |
+| Maintainer's Guide | Read the complete introductory material, Quick Navigation, Level 1 Architecture at a Glance and Fresh-maintainer handoff. |
+| Changelog | Read the introductory material, Quick Navigation, current synchronized checkpoint, area and period indexes, and the recent development-history entries and milestone accounts relevant to the handoff. |
+| README | Read the introductory material and navigation, Sections 1–2 (project overview and principal capabilities), and Section 8 (Known Limitations). |
+| Core Documentation Governance Protocol | Read Purpose, Quick Navigation and the complete Section 2.2. Read the entire current Protocol if a documentation pass is also beginning. |
+| Prior conversation handoff | Read it in full when supplied. |
+| Planning documents and application source | Consult as applicable to establish current context; task-specific and exact-source review requirements below still apply. |
+
+Establish the latest user-confirmed repository checkpoint, active branch, source-of-truth folder, any subsequently applied/uncommitted changes, exact source availability, the authorized current task, outstanding work and relevant verification limitations. Inventory available material before requesting uploads. A handoff does not by itself authorize a deferred task or establish present file contents. If the recorded checkpoint is stale or current state is uncertain, apply the source-of-truth decision tree and Golden Rule.
+
+### B. Development-task review
+
+**Trigger:** Once at the beginning of a new overarching development task, feature, redesign, architectural change or substantial repair, before planning or implementing it. An overarching task can contain multiple bounded implementation passes. This documentary review is not automatically repeated before each constituent pass.
+
+| Material | Minimum substantive reading |
+|---|---|
+| Project Workflow Charter | Applicable mandatory operating rules and relevant decision records. |
+| Maintainer's Guide | Relevant Level 1 summaries, complete relevant Level 2 contracts and applicable Level 3 module, regression, fragile-zone, backlog and compatibility entries. |
+| Changelog | Relevant development history, earlier implementations, failed approaches, accepted decisions and verification limits. |
+| README | Relevant researcher-facing workflows, capabilities and limitations. |
+| Core Documentation Governance Protocol | Consult as applicable; full reading is not required solely for development unless a documentation pass is also undertaken. |
+| Planning documents | Relevant approved plans and design specifications, with historical proposals distinguished from current authority. |
+| Handoff and application source | Consult relevant handoff evidence and source for planning; read every exact current affected application source file in full before editing under Section 1.3. |
+
+Use the indexes, cross-references and search to identify the affected subsystems and their material dependencies. Read the selected sections and entries completely, including qualifications, tables and subordinate material. Establish the relevant research-data semantics, technical invariants, accepted design decisions, cross-system dependencies, regression risks and task-specific acceptance criteria.
+
+Expand or refresh the review if scope reaches another subsystem, a new dependency changes risk, a governing decision or contract is uncertain, relevant documentation changes, context is no longer reliable, or a regression requires investigation of historical failures. New review does not authorize scope expansion. A later independently authorized overarching task triggers its own review.
+
+The bounded-pass, source-authority, fragile-zone, exact application-source review and verification requirements continue to apply to **every implementation pass**. Prior documentary familiarity does not waive any of them.
+
+### C. Documentation-maintenance review
+
+**Trigger:** Before every authorized core-documentation update. Follow Section 4 and the [Core Documentation Governance Protocol, Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation) as the controlling detailed procedure.
+
+Read the entire current Governance Protocol for the documentation pass; read applicable Charter procedures and decision records, complete affected Maintainer's Guide entries, relevant Changelog checkpoint/history/indexes/milestones, and complete affected README sections. Establish exact current raw access to all four core documents and the Protocol, search the wider corpus systematically, read affected sections exhaustively, preserve unaffected content byte for byte, and verify every change mechanically and interpretively. Follow the Protocol's expanded review requirements where scope or risk warrants them; governance amendments normally require both the Charter and Protocol in full. Consult relevant planning or source material for factual verification where necessary. Documentation preparation does not authorize application changes.
+
+### D. Cumulative coverage, reuse and completion
+
+Apply all triggered reviews together. When a fresh conversation begins with a development task or documentation update, combine the overlapping reading instead of repeating it mechanically. Previously completed substantive documentary reading within the same conversation may satisfy overlapping or later requirements when the authoritative version is unchanged, the required sections were actually read in full, their content remains reliably available and the new scope is covered. Refresh only changed, uncertain, newly relevant or no-longer-reliable material. This reuse rule does not remove the Protocol's explicit full reading requirement for each documentation pass, the fresh-conversation full Charter requirement, or Section 1.3's full review of exact current affected application source files.
+
+At each of the three triggers, record concise coverage in the conversation: the authoritative document versions, actual documents and headings or line ranges substantively reviewed, relevant decisions and risks, and any unresolved reading or evidence gaps. For a full reading, use bounded sequential retrieval where necessary, check truncation and retrieve omitted ranges. Do not confuse access, search, a heading inventory, a checksum or programmatic extraction with substantive reading. A full-file claim must reflect actual full coverage. A coverage record is a working aid, not an additional standing file or substitute for completing the review.
+
+**If incomplete:** Continue retrieving and reviewing accessible required material. Incomplete reading is an intermediate working state, not a fourth preflight outcome or a reason to terminate the authorized task. If exact required material is genuinely inaccessible, identify the missing prerequisite and exhaust reasonable available retrieval paths; if a consequential ambiguity remains, apply the Golden Rule. Do not claim completed reading or proceed with edits that require an unfinished review.
+
+**Verification:** Before proceeding, identify which triggers apply, show that their combined minimum coverage and risk-based additions have been satisfied, and carry forward task-specific knowledge into subsequent passes. At each pass preflight, confirm applicable coverage remains valid, verify current exact source authority and complete the additional source or documentary review the pass requires. The goal is safe execution, not a reading report in place of the requested work.
+
+---
 
 ## 1. Non-Negotiable Operating Rules
 
@@ -558,7 +624,7 @@ Each core document—`README.md`, `MAINTAINERS_GUIDE.md`, `PROJECT_WORKFLOW_CHAR
 
 The Executive Summary is the **only region routinely eligible for non-additive prose revision without a separately authorized structural pass**. It is a stable orientation layer, not a miniature changelog: update it only when the document's purpose, audience, or high-level scope has materially changed. All remaining documentation remains additive, meticulous, and exhaustive by default. Exceptions are explicitly corrected obsolete/duplicated/misleading text **or** a Haley-authorized reorganization with a documented preservation audit under the Governance Protocol. Neither exception permits loss of unique historical rationale, technical contracts, or failure evidence.
 
-**Documentation review rule (approved 2026-12-13):** For every core-documentation pass, read the current Governance Protocol in full and follow [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation). Establish access to the complete exact current raw versions of all four core documents, consult applicable Charter provisions, orient using the existing headings and indexes, search the wider corpus for related or contradictory references, and read each affected section or discrete entry in full before editing it. Expand review when scope, uncertainty or preservation risk requires it, including the full reviews specified for exceptional passes in Section 2.2. Apply narrowly anchored changes to the exact raw documents and verify byte-for-byte preservation of unaffected material, semantic accuracy and relevant cross-document consistency. Record actual reading coverage and verification; continue retrieval if required reading remains incomplete. This explicitly supersedes the previous blanket requirement to read all four core documents in full before routine documentation edits, without relaxing source authority, historical or authored-text preservation, or application source-code review.
+**Documentation review rule (approved 2026-12-13):** For every core-documentation pass, read the current Governance Protocol in full and follow [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation). Establish access to the complete exact current raw versions of all four core documents, consult applicable Charter provisions, orient using the existing headings and indexes, search the wider corpus for related or contradictory references, and read each affected section or discrete entry in full before editing it. Expand review when scope, uncertainty or preservation risk requires it, including the full reviews specified for exceptional passes in Section 2.2. Apply narrowly anchored changes to the exact raw documents and verify byte-for-byte preservation of unaffected material, semantic accuracy and relevant cross-document consistency. Record actual reading coverage and verification; continue retrieval if required reading remains incomplete. This explicitly supersedes the previous blanket requirement to read all four core documents in full before routine documentation edits, without relaxing source authority, historical or authored-text preservation, or application source-code review. This is the documentation-maintenance trigger of the [three-trigger framework](#documentation-reading-procedures); it remains mandatory at every documentation pass, including one beginning in a fresh conversation.
 
 The historical Core Documentation Restructuring Plan remains available in `planning_documents/` as a record of the original restructuring, but is not a standing procedural authority. Consult historical planning documents when relevant to understanding an earlier decision or preserving its rationale.
 
@@ -1587,12 +1653,12 @@ Each implementation pass should end with:
 
 **Apply the Golden Rule:** When the prior session leaves genuinely material uncertainty about source authority or accepted scope, identify the exact missing fact and ask Haley; do not silently fill the gap with an old handoff note.
 
-A new chat should begin with the confirmed source-of-truth folder, active branch, and current synchronized checkpoint from the most recent clean sync ritual (see the single standardized checkpoint block near this document’s beginning). It should also receive the narrow current task, relevant current source files, and the applicable planning/contract documents. For documentation-only work in a new conversation, follow Section 4 and the Governance Protocol’s targeted reading procedure rather than rereading all four core documents exhaustively. For other development work, the existing new-conversation requirement to reread the four core documents remains unchanged; application source-code edits also require full review of each exact affected source file. Carry forward any outstanding temporary development files with their purpose, retirement condition, and status; use the existing conversation or planning record rather than creating a separate inventory.
+A new chat should begin with the confirmed source-of-truth folder, active branch, and current synchronized checkpoint from the most recent clean sync ritual (see the single standardized checkpoint block near this document’s beginning). It should also receive the narrow current task, relevant current source files, and the applicable planning/contract documents. Complete [fresh-conversation orientation](#documentation-reading-procedures) including the entire current Charter and any supplied handoff. Combine it with the applicable development-task or documentation-maintenance review. The earlier blanket new-conversation requirement to reread all four core documents in full is superseded (2026-12-13); application source-code edits still require full review of each exact affected source file. Carry forward any outstanding temporary development files with their purpose, retirement condition, and status; use the existing conversation or planning record rather than creating a separate inventory.
 
-**Historical handoff snapshot (superseded, retained for provenance):** At the `ea7cda8` checkpoint, local development on the user's Windows machine was started with `npm.cmd run dev`; local Charts II changes then remained intentionally uncommitted. This does not describe the current `d5d7a1b` checkpoint.
+**Historical handoff snapshot (superseded, retained for provenance):** At the `ea7cda8` checkpoint, local development on the user's Windows machine was started with `npm.cmd run dev`; local Charts II changes then remained intentionally uncommitted. This snapshot was already superseded by `d5d7a1b`; neither is the current checkout instruction. Refer to the standardized checkpoint and fresh Git evidence.
 
 For core documentation work, establish access to the complete exact current versions of all four core documents and the Governance Protocol before edits begin; reuse accessible authoritative files rather than requesting redundant uploads. Read the Governance Protocol in full and complete the Section 2.2 review and coverage record.
 
 ### Documentation-pass completion addition
 
-For core-documentation work, complete the Governance Protocol checklist before delivery: confirm reading coverage, checkpoint, ownership, exact preservation of unaffected material, semantic accuracy, navigation, and delivery conditions; record the documentation result in the Changelog; and do not silently delete historical or technical knowledge.
+For core-documentation work, complete the Governance Protocol checklist before delivery: confirm reading coverage, checkpoint, ownership, exact preservation of unaffected material, semantic accuracy, navigation, and delivery conditions; record the documentation result in the Changelog; and do not silently delete historical or technical knowledge. For the combined fresh-conversation, development-task and documentation-maintenance triggers, retain the concise actual coverage record required by the [three-trigger procedures](#documentation-reading-procedures).
