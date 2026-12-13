@@ -64,12 +64,12 @@ The guide is organized into three levels. **You do not need to read it straight 
 ## Current Synchronized Checkpoint
 
 ```text
-1c482fa — update celestial corner decal with slight crop
-Branch: main (Git committer date 2026-11-29)
-Status: User-supplied push, git status and dated log confirm local main synchronized with origin/main; working tree clean.
+57d176c — Establish targeted documentation review and exact-source preservation protocol
+Branch: main (Git committer date 2026-12-13)
+Status: Researcher-supplied git status and dated log confirm local main synchronized with origin/main; working tree clean. Last application-source checkpoint: 0064c2f (2026-12-08).
 ```
 
-The latest user-confirmed clean synchronized revision is `1c482fa` (Git committer date 2026-11-29). The researcher reported all final Node tests and the production build passed; exact totals were not supplied. The [Changelog](CHANGELOG.md#1-current-synchronized-checkpoint) owns detailed evidence and verification limits. A documentation baseline normally precedes the commit introducing that revision. No comprehensive accessibility or deployed-site verification is established.
+The latest user-confirmed clean synchronized revision is `57d176c` (Git committer date 2026-12-13); last application-source revision `0064c2f` (2026-12-08). The researcher accepted the final fullscreen implementation and reported a successful 7.77s production build. The [Changelog](CHANGELOG.md#1-current-synchronized-checkpoint) owns detailed evidence and verification limits, including the alternative-D3 test qualification. A documentation baseline normally precedes the commit introducing that revision. No comprehensive accessibility or deployed-site verification is established.
 
 <a id="1-current-architecture-snapshot"></a>
 
@@ -90,7 +90,7 @@ Coordinates page routing and preserves the active research session across public
 - **Function / purpose:** Owns public routing, workspace continuity and shell-level coordination.
 - **Primary modules:** `src/App.jsx`, `src/peridotWorkspaceConfig.js`, `src/PeridotGlobalHeader.jsx`, `src/PeridotSupportPopover.jsx`, `src/peridotSupportConfig.js`, workspace components
 - **Data / dependencies:** Active dataset, route state, workspace state, Inspector history
-- **Critical invariants:** Navigation must not silently unload the dataset or reset accepted workspace state. Support is a non-route utility with no research-state or payment-processing coupling.
+- **Critical invariants:** Navigation must not silently unload the dataset or reset accepted workspace state. Support is a non-route utility with no research-state or payment-processing coupling. Native fullscreen preserves the mounted research workspace and selection.
 - **Detailed reference:** [Shell and routing contract](#contract-application-shell-and-navigation)
 
 <a id="level1-data-import-and-generalized-mapping"></a>
@@ -126,7 +126,7 @@ Renders defensible source-backed spatial and relational connections, with indepe
 - **Function / purpose:** Projects explicit relationships into geographic and force-layout views.
 - **Primary modules:** `src/peridotEntityNetwork.js`, `src/mapStageComponents.jsx`, `src/mapInteractionHandlers.js`
 - **Data / dependencies:** Mapped places/entities, explicit relationships, chronology-visible observations
-- **Critical invariants:** Never invent endpoints or connections; show geographic edges only between visible, exact endpoint instances.
+- **Critical invariants:** Never invent endpoints or connections; show geographic edges only between visible, exact endpoint instances. Keep visual clustering separate from identity, settled Network geometry independent of viewport size, and appearance separate from evidence.
 - **Detailed reference:** [Map and Network contract](#contract-geographic-map-and-force-network)
 
 <a id="level1-timeline"></a>
@@ -138,7 +138,7 @@ Displays temporal events and periods through Chronological or researcher-priorit
 - **Function / purpose:** Positions assertions in time and offers evidence-backed comparative groupings.
 - **Primary modules:** `src/PeridotTimelineII.jsx`, `src/peridotTimelineGroupedLanes.js`, category modules
 - **Data / dependencies:** Mapped temporal assertions, categorical source attributes, applicable Search scope
-- **Critical invariants:** Preserve exact dates, source-backed category associations and one-lane-per-event Grouped assignment.
+- **Critical invariants:** Preserve exact dates, source-backed category associations and one-lane-per-event Grouped assignment. Uncategorized visibility must not hide secondary-only categories.
 - **Detailed reference:** [Timeline contract](#contract-timeline)
 
 <a id="level1-charts"></a>
@@ -150,7 +150,7 @@ Offers a recommendations-first catalogue, a configurable builder and chart-local
 - **Function / purpose:** Supports descriptive analyses through chart families, local controls and outputs.
 - **Primary modules:** `src/PeridotChartsIIFoundation.jsx`, `src/analyticsChartComponents.jsx`, `src/chartsII*` modules
 - **Data / dependencies:** Mapped categorical, numeric and temporal fields; chart-local filters
-- **Critical invariants:** Presentation cannot change calculations; local filters must not alter Explore or other views.
+- **Critical invariants:** Presentation cannot change calculations; local filters must not alter Explore or other views. Preserve scoped appearance identity and manual overrides.
 - **Detailed reference:** [Charts contract](#contract-charts)
 
 <a id="level1-explore-search"></a>
@@ -174,7 +174,7 @@ Presents compact selection summaries and deep evidence dossiers with linked-hist
 - **Function / purpose:** Provides evidence dossiers and reversible linked-data navigation.
 - **Primary modules:** `src/InspectorPanel.jsx`, `src/InspectorBodyRouter.jsx`, `src/InspectorChartMarkView.jsx`, `src/InspectorTimelineEventView.jsx`, `src/PeridotContributingRecordsLedger.jsx`, `src/PeridotInvestigateFurther.jsx`, `src/peridotInspectorSelectionEvidence.js`, `src/App.jsx`
 - **Data / dependencies:** Selected records/entities/places/relationships and applied linked evidence
-- **Critical invariants:** Preserve subject attribution, typed person/place endpoints, chart-local and temporal-mark source scope, draft-versus-applied Explore state, and canonical entity identity/research-trail history across navigation.
+- **Critical invariants:** Preserve subject attribution, typed person/place endpoints, chart-local and temporal-mark source scope, draft-versus-applied Explore state, and canonical entity identity/research-trail history across navigation. Fullscreen Escape and temporary width constraints must preserve selection and preferred width.
 - **Detailed reference:** [Inspector contract](#contract-inspector)
 
 <a id="level1-exports"></a>
@@ -186,7 +186,7 @@ Produces explicitly scoped map, network, chart and tabular outputs with attribut
 - **Function / purpose:** Preserves the intended visual and research scope in output artifacts.
 - **Primary modules:** `src/exportHelpers.js`, `src/chartsIIExport.js`, Visualize and Charts controls
 - **Data / dependencies:** Rendered marks/visible graph, charted data, provenance, raster basemap tiles
-- **Critical invariants:** Chart PNG must reflect live configuration; CARTO geographic export must embed tiles and credits.
+- **Critical invariants:** Chart PNG must reflect live configuration; CARTO geographic export must embed tiles and credits. Shared export applies to Map/Network, not Timeline; fullscreen is independent of export availability.
 - **Detailed reference:** [Export contract](#contract-exports)
 
 <a id="level1-themes-editorial-presentation-and-loading"></a>
@@ -223,7 +223,7 @@ Every contract follows the same ten-field order. **Not applicable** means the fi
 - **Invariants:** Preserve navigational continuity, avoid replacing the accepted Home with obsolete controls
 - **Fragile dependencies:** Shared state ownership and route transitions; About/Tutorials compatibility
 - **Verification:** Route through all public workspaces, inspect active dataset persistence
-- **Known limitations / deferred work:** Tutorial content remains deferred
+- **Known limitations / deferred work:** Tutorials Coming Soon; researcher owns video production, integration only on explicit request; capability-aware initial visualization and unsupported-view explanations remain pending.
 - **Historical context and related planning documents:** Changelog routing milestones; `planning_documents/PERIDOT_ROUTING_CONTRACT_AUDIT.md` (path recorded in original guide)
 
 #### Application boundaries and route model
@@ -239,8 +239,8 @@ Peridot uses a workspace-first route model with a **persistent global header**. 
 | Data | project start, source replacement, mapping, validation | `PeridotDataWorkspace.jsx`, `PeridotSampleSelectionPage.jsx`, `PeridotColumnMappingModal.jsx`, mapping/import helpers | preserve permissive database-first ingestion, explicit user mapping, and full-page mapping behavior |
 | Visualize | Map, Network, dedicated Timeline visualization, Charts, shared playback, Export | `PeridotVisualizationsWorkspace.jsx`, `PeridotTimelineII.jsx` | preserve stage sizing, mounted Inspector behavior, state persistence, Timeline viewport/navigation, and header/playback layering |
 | Explore | Browse, Advanced Query, Refine, applied research scope | `PeridotSearchWorkspace.jsx` | preserve draft/apply semantics, three-mode local navigation, result/facet/capability placement, and return-to-state Inspector handoff |
-| Tutorials | public help/tutorial destination | current tutorial routing/placeholder boundaries | destination is established; substantive Tutorials redesign remains deferred |
-| About | project context, creator, AI disclosure, open source, Feedback | `PeridotLearnMoreWorkspace.jsx`, `PeridotFeedbackForm.jsx` | preserve local About hierarchy, readable scroll containment, inline Feedback, and scholarly project context |
+| Tutorials | public help/tutorial destination | current tutorial routing/placeholder boundaries | Coming Soon; researcher-produced videos, integration only on explicit request |
+| About | project context, creator, Acknowledgments, open source, Feedback | `PeridotLearnMoreWorkspace.jsx`, `PeridotFeedbackForm.jsx` | preserve local About hierarchy, readable scroll containment, inline Feedback, and scholarly project context; disclosure retained but withdrawn |
 | Themes and Accessibility | internal appearance/settings workspace | `PeridotThemeWorkspace.jsx` | retain route/component even while public entry is hidden |
 | Inspector | compact selection summary and full dossier | Inspector modules + `App.jsx` | compact/full modes share selection and Back history |
 
@@ -264,6 +264,8 @@ Peridot uses a workspace-first route model with a **persistent global header**. 
 <a id="contract-ai-disclosure"></a>
 
 ##### AI Disclosure scholarly reading interface (accepted 2026-11-29)
+
+**Publication status:** Historical published interface; `54780c9` added Haley’s exact authored introduction and narration integration, `6be33e7` numbered it, and `b50b716` withdrew public navigation while retaining implementation. The contract below preserves the earlier accepted reading interface; it is not a current public route instruction. No editorial revision or restoration is authorized.
 
 - **Purpose and scope:** Publish the actual annotated reflective dialogue, with reader-oriented navigation independent of research-data workflows.
 - **Module ownership:** `PeridotLearnMoreWorkspace.jsx` mounts `PeridotAIDisclosure.jsx`; `PeridotAIDisclosure.css` controls the article-specific presentation; `peridotAIDisclosureTranscript.json` owns source runs, turns and notes; `assets/AI_Disclosure_Divider.png` is the decorative divider. The accepted JSX upload matches v29; stylesheet source available from v25 handoff. Committed blobs were not independently retrieved for this documentation pass.
@@ -313,17 +315,30 @@ Peridot uses a workspace-first route model with a **persistent global header**. 
 
 The tutorial is a retained guided overlay system rather than a separate workspace, but it is **not currently launched from Home**. Historically, `b7482cb` removed the floating invitation and added a disabled **Tutorial** placeholder beneath two Home data-entry actions. That placeholder was later superseded by the current Cartographic Editorial Home; Tutorials remains available as a global navigation destination, while substantive guided content is deferred.
 
-When tutorial work resumes, preserve the existing seven-stage implementation as the starting baseline unless an explicit redesign supersedes it: Visualizations → Timeline → Inspector → Explore → Browse / Apply → Working Set → Export. The existing draggable/minimized panel, Back/Continue, recovery, target-observation, and keyboard-accessibility behavior remains source/history to protect during revision; do not silently revive the old floating Home invitation.
+Historical guided-overlay compatibility: preserve the existing seven-stage implementation as source/history, not an active development priority: Visualizations → Timeline → Inspector → Explore → Browse / Apply → Working Set → Export. The existing draggable/minimized panel, Back/Continue, recovery, target-observation, and keyboard-accessibility behavior remains source/history to protect during revision; do not silently revive the old floating Home invitation. Haley will record and edit videos; integrate them only upon explicit request.
 
 Current minimum regression check: Home displays the single **Get Started** action linking to Data onboarding, the **New to Peridot?** banner guidance, and informational three-column banner, Tutorials remains a global navigation destination, and no obsolete floating tutorial invitation or disabled Home placeholder reappears. When the guided launcher is re-enabled, rerun the full seven-stage, drag, minimize/restore, keyboard, Inspector-close, anchor, and recovery regression suite.
+
+##### Native fullscreen workspace (accepted through `0064c2f`)
+
+- **Purpose and scope:** Native browser fullscreen for Visualize, not a second visualization instance.
+- **Module ownership:** Recorded files: `App.jsx`, `PeridotVisualizationsWorkspace.jsx`, `usePeridotFullscreen.js`, `peridotFullscreen.mjs`, `styles/components/panels.css`; exact source not independently inspected in this pass.
+- **Inputs and data contracts:** Browser fullscreen ownership, active workspace and shared content wrapper immediately after `PeridotGlobalHeader`.
+- **Outputs and consumers:** Fullscreen button, retained navigation, settings, chronology, Inspector and applicable export.
+- **Behavior and interaction:** Enter/exit via button, browser Escape synchronized; switching modes retains fullscreen; leaving Visualize requests exit. Disable unsupported API; explain rejected requests.
+- **Invariants:** Do not remount visualization or reset research state; normal editorial appearance preserved.
+- **Fragile dependencies:** Portal destinations, Inspector Escape ordering, resize geometry and active camera destinations.
+- **Verification:** Researcher accepted local interactions and final build; see [fullscreen milestone](CHANGELOG.md#milestone-fullscreen-20261208) for qualified test evidence.
+- **Known limitations / deferred work:** Independent browser, deployed-site and comprehensive accessibility checks not established.
+- **Historical context and related planning documents:** FS0–FS4, `5c98765` and `0064c2f`; no further implementation pending.
 
 ##### Current route and visualization model
 
 - Visualizations exposes one unified **Geographic Map**, a separate **Force-Directed Network**, and Chart Visualizations. The former Place Map / People Map split is superseded.
-- Geographic Map settings can label nodes as Places, People / entities, or both; choose one or more mapped geographic anchor roles; choose relationship-line event geography plus explicit fallback behavior; and reserve an Appearance section for later sizing/scaling work.
-- Map settings use a draft/Apply model. Reset affects draft state; graph recomputation occurs on Apply; Geographic and Force viewport state is preserved separately; Fit View is explicit.
+- Geographic Map settings can label nodes as Places, People / entities, or both; choose one or more mapped geographic anchor roles; choose relationship-line event geography plus explicit fallback behavior; and provide live Appearance and Clustering controls.
+- Semantic Map settings use a draft/Apply model. Reset affects draft state; graph recomputation occurs on Apply; Geographic and Force viewport state is preserved separately; Fit View is explicit. Appearance and clustering preview immediately; independent settings state is retained.
 - Geographic edges render only when both resolved endpoint node instances are currently visible. Never draw a floating edge to a hidden endpoint or manufacture Cartesian products across several visible anchors.
-- Timeline has **two distinct responsibilities** that must not be conflated: (1) the one active dedicated Timeline visualization (`PeridotTimelineII.jsx`) for chronological event/period display; and (2) the shared chronology dock for range selection and playback across Map/Network/Timeline/Charts. The original Timeline I event-card visualization has been retired from public navigation; its old contracts below are historical context rather than active feature claims. Scrubbing previews locally while dragging and commits canonical playback position on release. Export is a shared Visualizations header menu rather than a separate workspace.
+- Timeline has **two distinct responsibilities** that must not be conflated: (1) the one active dedicated Timeline visualization (`PeridotTimelineII.jsx`) for chronological event/period display; and (2) the shared chronology dock for range selection and playback across Map/Network/Timeline/Charts. The original Timeline I event-card visualization has been retired from public navigation; its old contracts below are historical context rather than active feature claims. Scrubbing previews locally while dragging and commits canonical playback position on release. Map/Network export is a shared header menu; Charts owns PNG export and Timeline has no dedicated image export.
 - Advanced Search is the primary Explore surface and owns global applied filtering.
 - Legacy rail and panel paths exist only as compatibility bridges where they preserve visualization-click Inspector behavior.
 - MapLibre work is archived; active `main` uses the D3/SVG path.
@@ -370,7 +385,7 @@ The following tracked planning documents remain relevant maintenance references:
 
 Peridot is a Vite/React/Tailwind research application organized around a workspace-first, multimodal exploration environment. `src/App.jsx` remains the top-level orchestration boundary, while dedicated workspaces and pure/helper modules own most UI, import, visualization, theme, search, Inspector, export, and generalized mapping behavior.
 
-The active public workflow now uses a persistent site-wide header rather than a hamburger-first route model. The Peridot logo returns to Home; **Data**, **Visualize**, and **Explore** occupy the primary task group; **Tutorials** and **About** occupy the project/help group. The header persists across public pages, and page navigation does not intentionally unload the active dataset or reset accepted workspace state. Visualize owns Map, Network, the sole active Timeline (implemented in `PeridotTimelineII.jsx`), Charts, and Export; Explore owns Browse, Advanced Query, and Refine; Data owns project start/edit plus the full-page mapping workspace; About owns About Peridot, Acknowledgments, Creator, AI Disclosure, Open Source, and Feedback. Themes and Accessibility remains implemented as an internal compatibility/development route but is not a public header destination. The historical Home tutorial placeholder remains retired; the active Home now has one Get Started entry action. Substantive guided Tutorials remain deferred.
+The active public workflow now uses a persistent site-wide header rather than a hamburger-first route model. The Peridot logo returns to Home; **Data**, **Visualize**, and **Explore** occupy the primary task group; **Tutorials** and **About** occupy the project/help group. The header persists across public pages, and page navigation does not intentionally unload the active dataset or reset accepted workspace state. Visualize owns Map, Network, the sole active Timeline (implemented in `PeridotTimelineII.jsx`), Charts, and Export; Explore owns Browse, Advanced Query, and Refine; Data owns project start/edit plus the full-page mapping workspace; About owns About Peridot, Acknowledgments, Creator, Open Source, and Feedback. Themes and Accessibility remains implemented as an internal compatibility/development route but is not a public header destination. The historical Home tutorial placeholder remains retired; the active Home now has one Get Started entry action. Disclosure is retained in source but withdrawn from public navigation. Tutorials remains Coming Soon; future videos are researcher-produced.
 
 
 [Back to Quick Navigation](#quick-navigation) · [Level 1 overview](#level-1--architecture-at-a-glance) · [Module ownership register](#module-ownership-register)
@@ -670,6 +685,16 @@ Canonical temporal semantics remain fully authoritative across active consumers.
 - **Known limitations / deferred work:** Large arbitrary-data performance not universally verified
 - **Historical context and related planning documents:** Changelog CARTO and Network milestones
 
+#### December Map and Network presentation, camera and layout contracts
+
+**Map:** settings panel constrained to viewport, scrollable interior, header/footer accessible, sections initially collapsed. Semantic anchors and relationship rules remain draft/Apply; live appearance and clustering do not change source semantics. Clustering enabled by default, distance 9 (reported range 1–100); disabling bypasses aggregation even at coincident coordinates. Symbol size/opacity must not change membership. Map and Network retain separate settings, with compatible shared rendering defaults. Recorded appearance defaults (relative, not pixels): node size 230%, opacity 90%; cluster size 210%, opacity 90%; edge width 175%, opacity 26.5%; label size 105%. Exact multipliers/minimum dimensions require source verification; see [Map milestone](CHANGELOG.md#milestone-map-controls-20261207). Preserve transparent hit targets.
+
+**Network:** collapsed Node labels, Clustering and Appearance sections; spacing 100% default, 10–200% in 10% steps plus 5% and 1%, quick compression/expansion and independent reset. Transform settled coordinates and quadratic edges, not force simulation; maintain graph/edge/clustering alignment. Recenter preserves magnification where appropriate; fit includes off-screen/disconnected nodes, edge geometry and margins, permits sufficiently low zoom and animates. Component-aware post-simulation placement moves distant peripheral components toward roughly 115% of principal radial extent without changing internal or principal geometry, inventing edges or introducing avoidable overlap. Comparable secondary-component safeguards and exact force parameters remain source-verification items; see [Network milestone](CHANGELOG.md#milestone-network-controls-20261207).
+
+**Follow playback:** enabled for new sessions according to development record; pan/zoom out to contain relevant graph, avoid gratuitous zoom-in, retarget on changing bounds, yield to deliberate manual navigation. `157e146` installed the previously missing integration after `4dfcceb`. Preserve settled geometry.
+
+**Resize:** geographic zoom compensates for base projection scale changes (old zoom × old projection scale / new projection scale), retaining center and effective magnification within existing bounds. Network layout uses a recorded fixed 1000 × 600 internal reference coordinate space independent of viewport, not an output resolution. Resizing alone does not rerun the force simulation; preserve spacing, edge curves, clustering and appearance. During active following abandon stale camera destinations and reevaluate graph containment without restarting chronology. Reported ownership includes `peridotNetworkSettings.mjs`, `peridotNetworkViewport.mjs`, `peridotViewportResize.mjs`, `App.jsx` and `mapStageComponents.jsx`; exact current implementation not independently source-verified. See [fullscreen milestone](CHANGELOG.md#milestone-fullscreen-20261208).
+
 #### Web Mercator, CARTO and Map export contract
 
 
@@ -707,8 +732,12 @@ Network semantics have now crossed the principal generalized boundary as well. G
 - **Invariants:** No invented event associations; exact date positions and one eligible grouped lane
 - **Fragile dependencies:** Shared-stage `min-w-0` conditional, sparse/dense layout, legacy model references
 - **Verification:** Timeline category/grouped-lane tests; chronology/orientation/browser regression
-- **Known limitations / deferred work:** categorized-only display option planned; event-density/coincident-event feature work removed from immediate agenda by researcher; event-to-event arcs deferred
+- **Known limitations / deferred work:** uncategorized-event visibility implemented at `8ee50e7`; event-density/coincident-event feature work removed from immediate agenda by researcher; event-to-event arcs deferred
 - **Historical context and related planning documents:** [Timeline II horizontal-scroll risk plan](../planning_documents/PERIDOT_TIMELINE_II_HORIZONTAL_SCROLL_LAYOUT_RISK_20261111.md) (named in current guide); Changelog `f5791f1`
+
+**Current visibility (`8ee50e7`):** checkbox defaults to showing uncategorized events; disabling hides only events with zero category memberships, not secondary-only categories or the entire No priority category lane. Hidden indicators must not remain active. Preserve underlying evidence, Inspector semantics and applied Explore scope.
+
+**Shared allocation (`a282729`):** 42 manually selectable colors; 41 automatic colors excluding charcoal `#3B3B3B`. Families: reds/oranges, pinks, yellows, greens, blue-greens, blues, indigo/purples, browns/grays, charcoal/uncategorized. First assignment random; prefer unused colors from a different family than previous assignment; relax adjacency before repeating a color, refill exhausted pool. Stable field/value identity; deactivation/reactivation and bulk reassignment release automatic colors and can reroll; manual overrides authoritative. See [shared color milestone](CHANGELOG.md#milestone-color-timeline-20261207).
 
 #### Categories: source-backed configuration
 
@@ -805,6 +834,8 @@ The shared bottom Timeline/playback control remains unchanged in role. It derive
 - **Verification:** Chart-specific test suite, manual appearance and export regressions
 - **Known limitations / deferred work:** Further dense-chart label/accessibility QA may be useful
 - **Historical context and related planning documents:** Changelog Charts II completion milestones; archived Charts I in source history
+
+**December appearance and fullscreen update:** Data & Interpretation, Filters and Appearance start collapsed. Shared automatic color allocation follows the Timeline contract; chart identities are scoped by family, grouping field and hierarchical series/category where applicable, remaining stable during ordinary filtering/rendering. Manual overrides persist; assignments need not match other modes. Heatmap uses deterministic charcoal single-hue intensity. Charts information popovers portal into the active fullscreen element as appropriate and reposition on resize/transition, preserving containment and cleanup. Existing responsive Builder/SVG/export geometry remains; fullscreen display dimensions do not establish intrinsic PNG resolution.
 
 #### Charts II: sole current Charts workspace
 
@@ -930,6 +961,8 @@ Detailed subsystem regression checks belong in the Maintainer’s Guide. Preserv
 
 <a id="contract-inspector"></a>
 
+**Fullscreen continuity (`0064c2f`):** Escape used to exit fullscreen must not also close selected evidence or interrupt its trail. Distinguish preferred Inspector width from temporarily permissible displayed width; restore preference when space permits. Browser Escape delivery varies. No dossier or selection semantics changed. Recorded integration includes `App.jsx` and `LeftControlPanel.jsx`; see the fullscreen milestone for evidence limits.
+
 - **Purpose and scope:** Presents compact selection summaries and deep evidence dossiers with linked-history navigation.
 - **Module ownership:** `src/App.jsx` owns selected target, folder/sheet state, research history and Explore handoff; `src/InspectorPanel.jsx` owns shared chrome, `src/InspectorBodyRouter.jsx` dispatches selected-object bodies; `src/InspectorNodeView.jsx`, `src/InspectorEdgeView.jsx`, `src/InspectorChartMarkView.jsx`, `src/InspectorTimelineEventView.jsx`, `src/PeridotContributingRecordsLedger.jsx`, `src/PeridotInvestigateFurther.jsx`, `src/peridotRecordStructure.js` and supporting views/helpers own specialized presentation and generalized evidence. Exact import graph requires current-source confirmation before edits.
 - **Inputs and data contracts:** Canonical selected records, people, places, temporal assertions, explicit mapped relationships, chart-result calculations and actual contributing source rows; active Explore draft and applied scopes remain distinct.
@@ -1025,6 +1058,8 @@ Inspector has likewise crossed the generalized semantic boundary. Compact and fu
 - **Verification:** Map PNG/SVG, chart PNG and scoped CSV checks
 - **Known limitations / deferred work:** Not applicable
 - **Historical context and related planning documents:** Changelog map export and Charts II PNG milestones
+
+**Current fullscreen export boundary:** Map/Network shared export remains accessible via fullscreen-aware portal placement; Charts retains Builder PNG. Timeline II no longer inherits Map/Network export handlers; no new Timeline export engine was implemented. Fullscreen availability is independent of export availability.
 
 #### Map, network and Charts export contract
 
@@ -1157,6 +1192,8 @@ Three reference formats are used: module, fragile-zone/regression, and compatibi
 <a id="9-module-ownership-index"></a>
 
 ### Module ownership register
+
+**December source ownership additions (development handoff inventory; exact import graph not independently verified):** `usePeridotFullscreen.js` / `peridotFullscreen.mjs` (native ownership and lifecycle helpers), `peridotViewportResize.mjs` (resize continuity), `peridotNetworkSettings.mjs` / `peridotNetworkViewport.mjs` (Network settings and viewport), with `App.jsx`, `PeridotVisualizationsWorkspace.jsx`, `LeftControlPanel.jsx`, `mapStageComponents.jsx`, `PeridotChartsIIFoundation.jsx` and `styles/components/panels.css` as recorded integration boundaries. Focused tests: `peridotFullscreen.test.mjs`, `peridotViewportResize.test.mjs`, `peridotNetworkViewport.test.mjs`, `chartsIIWorkspaceArchitecture.test.mjs`. See the Level 2 fullscreen, Map/Network, Charts and Inspector contracts before edits.
 
 *Use the register by subsystem. Individual entries below follow the same eight fields, with original implementation descriptions retained as notes. “Not verified” is intentionally distinct from “Not applicable”: exact exports and import dependencies require an exact-source inspection before any code change.*
 
@@ -1441,7 +1478,7 @@ Compatibility routing boundary for the old Explore workspace. Current Explore en
 **Detailed implementation notes (source-preserved):**
 
 
-Public **About** workspace with local destinations **About Peridot / Acknowledgments / Creator / AI Disclosure / Open Source / Feedback**. The old Project Information Hub / Return to visualizations framing is superseded. The current presentation is intentionally flat and scholarly: restrained rules/spacing, reduced page-title scale, and a workspace-owned vertical scrollbar when content exceeds the viewport. Creator keeps the portrait and expandable biography; AI Disclosure now publishes the speaker-attributed annotated dialogue (see [current contract](#contract-ai-disclosure)); Open Source exposes repository/core-documentation references; Feedback is rendered inline as a normal About page.
+Public **About** workspace with local destinations **About Peridot / Acknowledgments / Creator / Open Source / Feedback**. The old Project Information Hub / Return to visualizations framing is superseded. The current presentation is intentionally flat and scholarly: restrained rules/spacing, reduced page-title scale, and a workspace-owned vertical scrollbar when content exceeds the viewport. Creator keeps the portrait and expandable biography; AI Disclosure now publishes the speaker-attributed annotated dialogue (see [current contract](#contract-ai-disclosure)); Open Source exposes repository/core-documentation references; Feedback is rendered inline as a normal About page. The disclosure implementation is retained but public navigation was withdrawn on December 1.
 
 
 #### `src/PeridotFeedbackForm.jsx`
@@ -2965,6 +3002,16 @@ Pure export utilities and export row-builder helpers.
 
 ### Fragile zones and regression matrix
 
+| December fragile zone | Risk | Focused regression |
+|---|---|---|
+| Native fullscreen | lost portals, remount, stale ownership | enter/exit/Escape/rejection/unsupported API, mode switch and leave Visualize; settings, export, Charts popovers |
+| Inspector resize/Escape | lost selection or preferred width | exit fullscreen with evidence selected, narrow then restore viewport, preserve trail |
+| Geographic resize | changed effective magnification or center | Map/Routes resize round trip, tiles, attribution and bounds |
+| Network geometry/camera | rerun simulation or stale destination | spacing 1–200%, disconnected fit, manual navigation, resize during following, preserve chronology |
+| Appearance/clustering | identity or membership drift | live previews, coincident nodes with clustering off, independent settings, size/opacity independent of membership |
+| Timeline/Charts colors | accidental recoloring or semantic change | pool exhaustion, family adjacency, reactivation/bulk reroll, manual overrides, stable chart identity, charcoal heatmap |
+| Timeline visibility | secondary categories hidden incorrectly | default visible, toggle zero membership, preserve No priority category semantics and Inspector evidence |
+
 - **Affected behavior and modules:** See the original subsystem-by-subsystem matrix below
 - **Failure mechanism:** State coupling, stale source, accidental semantic changes and UI lifecycle/layout failures
 - **What can break:** Routing, chronology, mapping, data scope, visualization, Inspector, export, presentation
@@ -3051,13 +3098,16 @@ These areas still deserve narrow, explicit passes:
 
 ### Active technical backlog
 
-**Current priorities (2026-11-29):** Source cleanup, AI disclosure, narration and Acknowledgments are complete through `1c482fa`. Final local tests and build passed per researcher; deployed-site and comprehensive accessibility checks, including post-crop artwork clearance, remain separate. Other agreed follow-ups remain separately bounded:
+**Current priorities (2026-12-13):** Source changes through `0064c2f` and governance through `57d176c` are complete. Fullscreen, Map/Network controls, shared palette and uncategorized visibility are implemented; disclosure is preserved but withdrawn. Researcher accepted final fullscreen and build; deployed-site, comprehensive accessibility and artwork clearance remain separate. Other agreed follow-ups remain separately bounded:
 
-- Timeline: provide an option to show categorized events only (hide events with no category memberships). Secondary-only membership is still categorized; do not equate it with the Grouped `No priority category` lane. The researcher declined event-density/coincident-event feature work and a dedicated multi-orientation/large-dataset feature pass in this cycle; ordinary risk-based regression remains necessary. Event-to-event arcs remain deferred.
+- Timeline: categorized-only display is implemented at `8ee50e7`; retain visibility regression coverage. Secondary-only membership is still categorized; do not equate it with the Grouped `No priority category` lane. The researcher declined event-density/coincident-event feature work and a dedicated multi-orientation/large-dataset feature pass in this cycle; ordinary risk-based regression remains necessary. Event-to-event arcs remain deferred.
 - Visualization entry: choose the first well-supported visualization for a newly loaded dataset rather than defaulting blindly to Map; retain all visualization destinations and explain absent capabilities contextually with sample-data and mapping-review routes as appropriate. Preserve chosen mode on ordinary navigation. Selection rules and exact UI remain to be designed.
-- Palette: audit Timeline category and Charts series defaults for approved palette coverage and randomized assignment, stable within the relevant session/configuration and not re-randomized on render; preserve researcher overrides.
+- Palette: shared allocation implemented at `a282729`; retain regression checks for coverage, distinguishability, stable scoped identity, reroll and manual overrides.
 - Explore: generalized keyword/phrase search across original source fields, without artificial duplicate hits from normalized equivalents. Broader Explore redesign and visualization settings shortcut remain separate.
-- Network presentation/behavior work is substantial and deferred for a separate development sequence; Tutorials and remaining compatibility review likewise remain separate.
+- Network Pass 9: accessible methodological explanation of force geometry, connectivity versus scholarly importance, visual versus historical proximity, source relationships, clustering, peripheral placement, spacing and zoom. No final text/interface approved.
+- Network Pass 10: optional advanced force controls (repulsion, link distance/strength, collision and component placement); exact controls, bounds, defaults and recalculation behavior remain undecided.
+- Inspector: context-sensitive navigation to visualization settings without loss of selection or research trail.
+- Tutorials: researcher-produced videos only; integrate on explicit request. Remaining compatibility review remains separate.
 
 Charts II is implemented and Charts I retired. See the Changelog for completed milestones.
 
@@ -3147,9 +3197,9 @@ The longer backlog below is retained as an **historical planning record**, not a
 
 10. **Homepage/tutorial follow-up — deferred visual/content work.**
     - Preserve the current Home Upload your data / Explore sample data actions, the accepted parent-height geometry, and the existing persistent-header/logo-as-Home behavior.
-    - The dedicated **Tutorials** global destination exists, but substantive tutorial content/interaction remains deferred; the **former Home Tutorial placeholder was superseded by the Cartographic Editorial Home** and must not be described as a current Home button.
+    - The dedicated **Tutorials** global destination exists, but video creation is researcher-owned; integration awaits explicit request; the **former Home Tutorial placeholder was superseded by the Cartographic Editorial Home** and must not be described as a current Home button.
     - The Home artwork/layout foundation was accepted through `4e6fb11` and refined through `7280e30`/`60b8643`. Any future Home/Data entry integration is a separate content/interaction decision, not unfinished implementation of the current banner; do not combine it with Timeline/Network semantic passes.
-    - Tutorial attention choreography, panel placement, typography spacing, accessibility, semantic keyword highlighting, animation order/timing, and a final UX walkthrough remain later bounded work.
+    - Historical deferred guided-overlay work (not active): Tutorial attention choreography, panel placement, typography spacing, accessibility, semantic keyword highlighting, animation order/timing, and a final UX walkthrough remain later bounded work. Superseded as an assistant priority by researcher-owned videos; preserve source/history.
 
 11. **Inspector → Advanced Search actions and safe metadata filters**, after the current Timeline connection work unless a concrete Search need arises first.
 

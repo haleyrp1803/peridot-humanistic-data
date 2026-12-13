@@ -40,12 +40,12 @@ This document owns the verified current checkpoint, reverse-chronological develo
 ## 1. Current Synchronized Checkpoint
 
 ```text
-1c482fa — update celestial corner decal with slight crop
-Branch: main (Git committer date 2026-11-29)
-Status: User-supplied push, git status and dated log confirm local main synchronized with origin/main; working tree clean.
+57d176c — Establish targeted documentation review and exact-source preservation protocol
+Branch: main (Git committer date 2026-12-13)
+Status: Researcher-supplied git status and dated log confirm local main synchronized with origin/main; working tree clean. Last application-source checkpoint: 0064c2f (2026-12-08).
 ```
 
-**Current evidence (2026-11-29):** Researcher-supplied clean `git status` and dated `git log -5 --format="%h | %cd | %s" --date=short` establish `1c482fa` on main synchronized with origin/main and the five latest exact commit subjects/dates. Earlier supplied dated log establishes `560f1b3`. After this checkpoint the researcher reported all tests and the production build passed; numerical test totals were not supplied. Local browser acceptance was reported for narration, About refinements and Acknowledgments before the final artwork crop. Deployed-site verification and comprehensive assistive-technology testing are not established. Post-crop artwork clearance has not been independently remeasured.
+**Current evidence (2026-12-13):** Researcher-supplied clean `git status` and dated log establish `57d176c` on main aligned with origin/main. Last application-source checkpoint `0064c2f` was pushed clean on December 8; final local production build passed in 7.77s and the researcher accepted fullscreen interactions. The final local regression count is not supplied. Historical assistant reports 305/305 standard tests plus 7/7 force-layout tests using an alternative D3 runtime, not the exact installed dependency. Independent browser, deployment and comprehensive accessibility verification are not established.
 
 **Checkpoint interpretation:** This is the last confirmed baseline when this revision was prepared, not the unknown hash of its subsequent documentation commit. See the [Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#111a-exact-git-dates-and-documentation-commit-baseline-lag-current-rule-2026-11-27). Earlier observations are retained in [historical checkpoint evidence](#5-historical-checkpoint-evidence).
 
@@ -58,19 +58,19 @@ This index points to **detailed milestone narratives**, not a second history or 
 
 | Development area | Start with these milestone narratives |
 |---|---|
-| Charts / Analytics | [Expanded Evidence Workspace](#milestone-evidence-workspace-20261127); [Compact Inspector and chart provenance](#milestone-compact-inspector-20261125); [Charts II completion](#milestone-charts-ii); [earlier Charts foundations](#milestone-charts-foundations) |
-| Timeline / chronology | [Expanded Evidence Workspace](#milestone-evidence-workspace-20261127); [Grouped swimlanes](#milestone-timeline-grouped); [source-backed categories](#milestone-timeline-categories); [shared calendar navigation](#milestone-chronology); [Timeline II foundation](#milestone-timeline-foundation) |
-| Map / Network | [CARTO map and exports](#milestone-carto-map); [generalized Network](#milestone-generalized-network); [Map and Timeline interaction](#milestone-timeline-map) |
+| Charts / Analytics | [Shared colors and Builder controls](#milestone-color-timeline-20261207); [Expanded Evidence Workspace](#milestone-evidence-workspace-20261127); [Compact Inspector and chart provenance](#milestone-compact-inspector-20261125); [Charts II completion](#milestone-charts-ii); [earlier Charts foundations](#milestone-charts-foundations) |
+| Timeline / chronology | [December Timeline and shared colors](#milestone-color-timeline-20261207); [Expanded Evidence Workspace](#milestone-evidence-workspace-20261127); [Grouped swimlanes](#milestone-timeline-grouped); [source-backed categories](#milestone-timeline-categories); [shared calendar navigation](#milestone-chronology); [Timeline II foundation](#milestone-timeline-foundation) |
+| Map / Network | [Map controls](#milestone-map-controls-20261207); [Network controls](#milestone-network-controls-20261207); [Fullscreen](#milestone-fullscreen-20261208); [CARTO map and exports](#milestone-carto-map); [generalized Network](#milestone-generalized-network); [Map and Timeline interaction](#milestone-timeline-map) |
 | Data import / canonical model | [Workbook and normalization](#milestone-workbook); [generalized mapping foundations](#milestone-mapping-foundation); [canonical normalization](#milestone-canonical) |
-| Search / Inspector | [Expanded Evidence Workspace](#milestone-evidence-workspace-20261127); [Compact Inspector and chart provenance](#milestone-compact-inspector-20261125); [Generalized Search](#milestone-search); [Inspector / Identity](#milestone-inspector) |
-| Interface / design / About | [Narration and Acknowledgments](#milestone-reading-acknowledgments-20261129); [Annotated AI disclosure](#milestone-ai-disclosure-20261129); [Voluntary support](#milestone-voluntary-support-20261125); [About animations](#milestone-about-animations); [public gateways](#milestone-gateways); [Cartographic Editorial foundation](#milestone-editorial) |
-| Infrastructure / documentation / testing | [Targeted documentation review (2026-12-13)](#milestone-targeted-documentation-review-20261213); [Source cleanup and temporary-file lifecycle](#milestone-source-cleanup-20261128); [Evidence Workspace regression and Timeline test correction](#milestone-evidence-workspace-20261127); [Documentation architecture and governance revision](#milestone-documentation-reorganization); [Loader and first Map mount](#milestone-loader); [deployment and dependency maintenance](#milestone-dependencies); [earlier documentation governance](#milestone-governance) |
+| Search / Inspector | [Fullscreen Inspector continuity](#milestone-fullscreen-20261208); [Expanded Evidence Workspace](#milestone-evidence-workspace-20261127); [Compact Inspector and chart provenance](#milestone-compact-inspector-20261125); [Generalized Search](#milestone-search); [Inspector / Identity](#milestone-inspector) |
+| Interface / design / About | [Disclosure withdrawal](#milestone-disclosure-status-20261201); [Narration and Acknowledgments](#milestone-reading-acknowledgments-20261129); [Annotated AI disclosure](#milestone-ai-disclosure-20261129); [Voluntary support](#milestone-voluntary-support-20261125); [About animations](#milestone-about-animations); [public gateways](#milestone-gateways); [Cartographic Editorial foundation](#milestone-editorial) |
+| Infrastructure / documentation / testing | [Fullscreen verification](#milestone-fullscreen-20261208); [Targeted documentation review (2026-12-13)](#milestone-targeted-documentation-review-20261213); [Source cleanup and temporary-file lifecycle](#milestone-source-cleanup-20261128); [Evidence Workspace regression and Timeline test correction](#milestone-evidence-workspace-20261127); [Documentation architecture and governance revision](#milestone-documentation-reorganization); [Loader and first Map mount](#milestone-loader); [deployment and dependency maintenance](#milestone-dependencies); [earlier documentation governance](#milestone-governance) |
 
 The area labels in the commit-history table are **editorial finding aids**, not original Git metadata or assertions of implementation scope. The recorded subjects and historical notes remain unchanged.
 
 ### Jump to period
 
-[Date unverified](#history-undated) · [2026-11](#history-2026-11) · [2026-10](#history-2026-10) · [2026-09](#history-2026-09) · [2026-08](#history-2026-08) · [2026-07](#history-2026-07) · [2026-06](#history-2026-06) · [2026-05](#history-2026-05) · [2026-04](#history-2026-04)
+[Date unverified](#history-undated) · [2026-12](#history-2026-12) · [2026-11](#history-2026-11) · [2026-10](#history-2026-10) · [2026-09](#history-2026-09) · [2026-08](#history-2026-08) · [2026-07](#history-2026-07) · [2026-06](#history-2026-06) · [2026-05](#history-2026-05) · [2026-04](#history-2026-04)
 
 ## 3. Full Development History
 
@@ -87,6 +87,20 @@ A dash in the historical note means none was originally recorded; absence of a v
 
 | Date | Commit | Exact recorded message | Area (editorial) | Significance / detail |
 |---|---|---|---|---|
+| <a id="history-2026-12"></a>2026-12-13 | `57d176c` | Establish targeted documentation review and exact-source preservation protocol | Documentation / governance | Approved targeted reading, preservation and Charter reconciliation; clean synchronized status supplied. [Details](#milestone-targeted-documentation-review-20261213) |
+| 2026-12-08 | `0064c2f` | Complete fullscreen overlay, Inspector, camera and layout continuity | Fullscreen / integration | Overlay, Inspector, resize and camera continuity; final local build and acceptance. [Details](#milestone-fullscreen-20261208) |
+| 2026-12-08 | `5c98765` | Implement native fullscreen visualization workspace and shared export compatibility | Fullscreen / interface | Native fullscreen foundation and export routing; local acceptance. [Details](#milestone-fullscreen-20261208) |
+| 2026-12-07 | `157e146` | Complete Network playback camera following integration | Network / camera | Corrective integration of previously unapplied playback following; user confirmed working. [Details](#milestone-network-controls-20261207) |
+| 2026-12-07 | `4dfcceb` | Implement Network appearance, spacing, viewport navigation, playback following and component-aware layout | Network / layout | Appearance, spacing, viewport and peripheral layout; following was not yet installed despite subject. [Details](#milestone-network-controls-20261207) |
+| 2026-12-07 | `64514e9` | Implement live Map clustering controls and refine default aggregation distance | Map / clustering | Live clustering; accepted threshold 9. [Details](#milestone-map-controls-20261207) |
+| 2026-12-07 | `5bc67b4` | Implement live Map appearance controls and refine shared graph rendering defaults | Map / appearance | Live previews and compatible shared defaults. [Details](#milestone-map-controls-20261207) |
+| 2026-12-07 | `e0e51a7` | Fix Map settings panel containment and introduce progressive disclosure | Map / interface | Viewport-contained settings with collapsed sections. [Details](#milestone-map-controls-20261207) |
+| 2026-12-07 | `a282729` | Unify Timeline and Charts color allocation and stabilize appearance identities | Timeline / Charts | Shared allocation and stable identities; collapsed Builder sections. [Details](#milestone-color-timeline-20261207) |
+| 2026-12-02 | `8ee50e7` | Add option to hide uncategorized Timeline events | Timeline | Hide/show events with no category membership; visible by default. [Details](#milestone-color-timeline-20261207) |
+| 2026-12-01 | `b50b716` | Temporarily withdraw AI Disclosure from public navigation while preserving implementation | About / disclosure | Public navigation withdrawn; implementation retained. [Details](#milestone-disclosure-status-20261201) |
+| 2026-11-30 | `6be33e7` | Include introduction in AI disclosure section numbering | About / disclosure | Introduction incorporated into section numbering. [Details](#milestone-disclosure-status-20261201) |
+| 2026-11-30 | `54780c9` | Add personally authored introduction to AI disclosure and integrate narration | About / disclosure | Personally authored introduction integrated with narration. [Details](#milestone-disclosure-status-20261201) |
+| 2026-11-29 | `879dd71` | Synchronize core documentation through AI disclosure narration and Acknowledgments completion | Documentation / history | Prior synchronization through narration and Acknowledgments. [Details](#milestone-disclosure-status-20261201) |
 | 2026-11-29 | `1c482fa` | update celestial corner decal with slight crop | Assets / design | Researcher’s independent asset edit; post-crop clearance not independently remeasured. [Details](#milestone-reading-acknowledgments-20261129) |
 | 2026-11-29 | `3ff6988` | Add Acknowledgments page with responsive editorial columns and cascading animations | Interface / design | Accepted v08; geometry-aware responsive layout and individual name cascade. [Details](#milestone-reading-acknowledgments-20261129) |
 | 2026-11-29 | `15201b4` | Implement spatially coordinated AI disclosure entrance animations | Interface / design | Accepted viewport-aware cascade across three columns. [Details](#milestone-reading-acknowledgments-20261129) |
@@ -735,6 +749,892 @@ A dash in the historical note means none was originally recorded; absence of a v
 ## 4. Detailed Milestone Archive
 
 <details>
+<summary><a id="milestone-disclosure-status-20261201"></a><strong>Disclosure introduction, numbering and withdrawal (November 29–December 1)</strong></summary>
+
+### Disclosure introduction, numbering and withdrawal (November 29–December 1)
+
+The prior development handoff records these accepted decisions. `879dd71` is the preceding documentation commit.
+
+#### AI Disclosure: introduction and subsequent withdrawal
+
+#### Personally authored introduction
+
+At `54780c9`, Haley added a personally authored introduction to the existing annotated AI Disclosure.
+
+The introduction contextualized the reflective interview and its consideration of human–AI development, responsibility, intellectual contributions, human interlocutors, and care work.
+
+It was integrated into the existing narration and reading-assistance system.
+
+At `6be33e7`, the introduction was incorporated into the article's section numbering.
+
+Preserve Haley's authored text exactly wherever it appears. Do not reconstruct or paraphrase it as though it were a verbatim source.
+
+#### Withdrawal from public navigation
+
+At `b50b716`, Haley elected to temporarily withdraw the AI Disclosure from public navigation while preserving its implementation.
+
+This was not a deletion of the interview, reading interface, narration infrastructure, or historical record.
+
+Haley had been reconsidering the framing of AI collaboration and co-authorship after discussions with human colleagues. She may choose to revise the disclosure later, but no substantive revision or restoration is authorized at present.
+
+The documentation must distinguish:
+
+- The historical publication and accepted implementation of the article.
+- Its subsequent withdrawal from public navigation.
+- Its continued preservation in source.
+- Potential future editorial revision, which remains researcher-directed.
+
+Do not describe the interview as currently available through About → AI Disclosure.
+
+#### README authorship safeguard
+
+The existing README contains a paragraph personally authored by Haley that begins:
+
+> Peridot was created by Haley Price in direct and continuous collaboration with ChatGPT.
+
+That paragraph also directs readers to the AI Disclosure.
+
+Under the Governance Protocol, the entire authored paragraph must remain verbatim unless Haley explicitly requests a change.
+
+The agreed documentation approach is to preserve it and add a clearly separate editorial status note explaining that the article was temporarily withdrawn from public navigation.
+
+Other obsolete public-facing instructions concerning the disclosure can be corrected or labeled historical, while preserving meaningful information about the original article and reading-assistance implementation.
+
+Do not independently rewrite Haley's authored framing, assign new meanings to collaboration, or resolve the scholarly questions she is still considering.
+
+[Back to area index](#2-find-by-area-and-period)
+
+</details>
+
+<details>
+<summary><a id="milestone-color-timeline-20261207"></a><strong>Timeline visibility and shared color allocation (December 2–7)</strong></summary>
+
+### Timeline visibility and shared color allocation (December 2–7)
+
+Recorded accepted behavior; exact implementation details are handoff evidence, not newly inspected source.
+
+#### Timeline uncategorized-event visibility
+
+**Commit:** `8ee50e7`
+
+A new checkbox allows researchers to hide or show uncategorized Timeline events.
+
+Accepted behavior:
+
+- Uncategorized events remain visible by default.
+- The control excludes events with no assigned category membership when disabled.
+- It must not confuse uncategorized events with events assigned a non-priority category.
+- The existing Grouped Timeline distinction between secondary categories and the **No priority category** lane remains intact.
+- Visibility changes are presentation controls, not modifications of original data or applied Explore filters.
+- Inspector evidence and underlying record semantics remain preserved.
+- Hidden event indicators should not remain active in the visible presentation.
+
+Document the behavior in the Timeline contract and the appropriate researcher-facing README section.
+
+Do not revive the previously corrected assumption that every event without a starred category is uncategorized.
+
+#### Shared Timeline and Charts color allocation
+
+**Commit:** `a282729`
+
+Timeline and Charts now use a unified automatic color allocation system.
+
+#### Shared palette
+
+The accepted palette contains 42 manually selectable colors. The automatic allocation pool contains 41 colors, excluding charcoal.
+
+The charcoal value is `#3B3B3B`.
+
+Color families are:
+
+1. Reds and oranges.
+2. Pinks.
+3. Yellows.
+4. Greens.
+5. Blue-greens.
+6. Blues.
+7. Indigo and purples.
+8. Browns and grays.
+9. Charcoal/uncategorized.
+
+#### Allocation behavior
+
+The first automatically assigned color is random rather than defaulting to charcoal.
+
+Subsequent assignments preferentially use an unused color from a different family than the immediately preceding assignment.
+
+The available pool decreases as colors are allocated. When exhausted, it is replenished and allocation continues.
+
+Avoid unnecessary color repetition. Relax family adjacency constraints when required before prematurely repeating an individual color.
+
+Manual appearance overrides remain authoritative and should not be silently overwritten.
+
+#### Timeline identity and reactivation
+
+Timeline category appearance uses stable identities associated with the underlying field and value.
+
+However, deactivating and subsequently reactivating a category releases its prior automatic assignment and permits a new randomized allocation.
+
+Bulk unassignment followed by reassignment likewise rerolls automatic colors.
+
+This corrects an earlier overly sticky behavior in which researchers could not obtain a fresh color allocation by removing and re-adding categories.
+
+#### Charts identity and appearance
+
+Charts use stable scoped appearance identities so colors do not unnecessarily change during ordinary interaction, filtering or rendering.
+
+Relevant identities include chart family, grouping field and hierarchical category/series identity where applicable.
+
+Preserve chart-specific manual overrides and dataset-session continuity.
+
+The shared palette does not imply that all visualization modes must display identical assignments for every source value.
+
+#### Heatmaps
+
+Heatmaps deliberately use a deterministic charcoal single-hue intensity scale rather than choosing a random hue for each dataset.
+
+Haley explicitly preferred this default.
+
+#### Charts Builder progressive disclosure
+
+The three main Charts Builder configuration sections are initially collapsed so researchers can see the available options at a glance.
+
+This supersedes previous descriptions stating that Data & Interpretation is initially expanded.
+
+Document this change without altering chart calculation, filtering, provenance or export contracts.
+
+[Back to area index](#2-find-by-area-and-period)
+
+</details>
+
+<details>
+<summary><a id="milestone-map-controls-20261207"></a><strong>Map settings, live appearance and clustering (December 7)</strong></summary>
+
+### Map settings, live appearance and clustering (December 7)
+
+Development handoff evidence; numerical implementation details below are not independently source-verified.
+
+#### Map settings panel containment
+
+**Commit:** `e0e51a7`
+
+The Map settings popover previously extended beyond the available viewport and could obscure or clip controls.
+
+The accepted repair constrains the panel to the available viewport and gives its content an independent scrollable region.
+
+The settings header and footer remain accessible while the interior scrolls.
+
+All internal settings sections are initially collapsed.
+
+The relevant sections include:
+
+- Basemap.
+- Node labels.
+- Geographic anchors.
+- Relationship lines.
+- Clustering.
+- Appearance.
+
+The researcher can expand individual sections without unnecessarily exposing the entire configuration panel.
+
+Preserve the distinction between semantic settings that require Apply and presentation settings that provide immediate visual feedback.
+
+This was a bounded containment and progressive-disclosure improvement, not a redesign of the geographic data model.
+
+#### Live Map appearance controls and shared defaults
+
+**Commit:** `5bc67b4`
+
+Map appearance controls now support live visual previews.
+
+Accepted controls include:
+
+- Node size.
+- Node opacity.
+- Cluster size.
+- Cluster opacity.
+- Edge width.
+- Edge opacity.
+- Label size.
+
+Map and Network share compatible rendering defaults, while maintaining independent visualization settings state.
+
+The accepted appearance values recorded during development were:
+
+| Setting | Default |
+|---|---:|
+| Node size | 230% |
+| Node opacity | 90% |
+| Cluster size | 210% |
+| Cluster opacity | 90% |
+| Edge width | 175% |
+| Edge opacity | 26.5% |
+| Label size | 105% |
+
+These percentages are relative to internal rendering baselines rather than absolute pixel dimensions.
+
+The development record also identified the following effective multipliers and minimum dimensions:
+
+- Node multiplier: `0.6 × 2.3 = 1.38`.
+- Cluster multiplier: `0.6 × 2.1 = 1.26`.
+- Minimum node radius: approximately 5.75.
+- Minimum cluster radius: approximately 5.25.
+- Edge multiplier: `1.5 × 1.75 = 2.625`.
+- Minimum edge width: approximately 1.05.
+- Label size: `12 × 1.05 = 12.6`.
+- Label offset: `6 × 1.05 = 6.3`.
+
+Independent transparent interaction targets were retained, including minimum node and edge hit areas.
+
+These implementation-level values should be verified against the available current source before being promoted to authoritative technical specifications. They are supplied here from the recorded development context.
+
+Changing appearance should not alter the canonical graph, researcher-defined relationships or source evidence.
+
+Semantic anchor and relationship settings retain their draft/Apply workflow.
+
+#### Live Map clustering controls
+
+**Commit:** `64514e9`
+
+The clustering controls now support immediate visual feedback and a researcher-adjustable aggregation distance.
+
+Accepted defaults:
+
+- Clustering enabled.
+- Default aggregation distance/threshold: 9.
+- Recorded slider range: 1–100.
+
+The default distance was refined through interactive testing. Haley explicitly selected the final value of 9.
+
+Disabling clustering bypasses aggregation, including cases where nodes have coincident coordinates.
+
+Cluster membership must not change merely because the researcher changes symbol size or opacity.
+
+Keep clustering distinct from underlying entity recognition: visual aggregation does not merge canonical identities or source records.
+
+Map and Network maintain their own settings state.
+
+[Back to area index](#2-find-by-area-and-period)
+
+</details>
+
+<details>
+<summary><a id="milestone-network-controls-20261207"></a><strong>Network controls, component placement and playback correction (December 7)</strong></summary>
+
+### Network controls, component placement and playback correction (December 7)
+
+Development handoff evidence; the corrective integration at `157e146` is distinct from the earlier commit subject.
+
+#### Network appearance, spacing and navigation
+
+**Primary commit:** `4dfcceb`
+
+The Network visualization received its own expanded configuration and navigation controls.
+
+#### Network settings
+
+The settings panel includes:
+
+- Node labels.
+- Clustering.
+- Appearance.
+
+These sections are initially collapsed.
+
+Compatible Map and Network rendering defaults are shared, while each visualization retains its own session settings.
+
+#### Network spacing
+
+Network has a dedicated spacing control and quick compression/expansion actions.
+
+Accepted values are:
+
+```text
+1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100,
+110, 120, 130, 140, 150, 160, 170, 180, 190, 200
+```
+
+Default spacing is 100%.
+
+The normal range advances in 10% steps. Below 10%, it uses 10% → 5% → 1%, providing greater control over dense networks.
+
+Spacing transforms settled network coordinates and associated quadratic relationship curves. It does not initiate another force simulation.
+
+Preserve the relationship between node coordinates, edge geometry and clustering calculations.
+
+Spacing is distinct from viewport magnification:
+
+- Zoom changes how large the graph appears on screen.
+- Spacing changes the distance between settled graph elements.
+- Node and edge appearance remain separately configurable.
+- Neither operation changes the mapped relationships themselves.
+
+The spacing control has its own reset mechanism. Resetting the ordinary settings menu should not unexpectedly reset spacing.
+
+#### Network viewport navigation
+
+The accepted controls include recentering and zoom-to-fit behavior.
+
+Recentering moves the visible network toward the viewport center without necessarily changing its current magnification.
+
+Fit behavior considers the relevant visible nodes, including off-screen and disconnected nodes, relationship geometry and appropriate viewport margins.
+
+The implementation allows sufficiently low zoom values for large or widely dispersed networks rather than forcing an inappropriate minimum that leaves portions inaccessible.
+
+Viewport transitions are animated.
+
+Relevant modules recorded during development include:
+
+```text
+src/App.jsx
+src/mapStageComponents.jsx
+src/peridotNetworkSettings.mjs
+src/peridotNetworkViewport.mjs
+src/peridotNetworkViewport.test.mjs
+```
+
+Confirm exact ownership against current source before adding detailed function-level contracts.
+
+#### Network component-aware peripheral placement
+
+Also included in `4dfcceb`.
+
+Haley identified a practical problem with the original force layout: disconnected and peripheral components could appear very far from the principal connected network, consuming substantial screen space and making the graph difficult to investigate.
+
+Several approaches were considered, including more substantial global inward attraction.
+
+The accepted solution retained the original force-layout relationships and introduced component-aware peripheral placement.
+
+#### Accepted approach
+
+After the force simulation settles:
+
+- Identify the principal connected component.
+- Determine its radial extent.
+- Reposition sufficiently distant peripheral components closer to the principal network.
+- Preserve each moved component's internal geometry.
+- Preserve the principal component's geometry.
+- Avoid introducing relationships that do not exist in the mapped source.
+- Retain sensible angular separation and avoid avoidable overlap.
+
+Haley preferred a target around 110–115% of the principal component's radial extent. The implementation used approximately 115%.
+
+The recorded development implementation also included safeguards for comparably large secondary components, compact components and angular overlap.
+
+A significant recorded condition was to skip the peripheral adjustment if the second-largest component contained at least approximately 75% as many nodes as the largest component. Verify the precise condition in current source before recording it as an authoritative invariant.
+
+#### Force parameters
+
+The existing force-layout implementation was retained rather than replaced with a new layout algorithm.
+
+Recorded technical details include:
+
+- Deterministic circular initialization.
+- 300 synchronous force iterations.
+- Repulsive charge approximately −220.
+- Relationship-weight-sensitive link distance and strength.
+- Collision padding.
+- Weak inward positional forces.
+- Component-aware post-simulation placement.
+
+Recorded formulas included:
+
+```text
+Link distance: max(50, 120 − 8 × (weight − 1))
+Link strength: min(0.9, 0.18 + 0.08 × weight)
+```
+
+Weak inward X/Y positional force strength was approximately `0.025`.
+
+These are historical implementation details to verify against the latest source before incorporating them into the current technical contract.
+
+Haley visually tested the revised component-aware layout with the correspondence and family-tree datasets and accepted it.
+
+No advanced researcher-facing force parameter editor has yet been implemented.
+
+#### Network playback camera following
+
+**Commits:**
+
+```text
+4dfcceb | 2026-12-07 | Implement Network appearance, spacing, viewport navigation, playback following and component-aware layout
+157e146 | 2026-12-07 | Complete Network playback camera following integration
+```
+
+The Network now includes a **Follow playback** option.
+
+Accepted behavior:
+
+- Follow the network as chronology playback reveals relevant nodes and relationships.
+- Pan or zoom out when needed to keep the relevant visible graph within the viewport.
+- Avoid gratuitous automatic zooming in.
+- Respect manual viewport navigation.
+- Stop automatically following when the researcher deliberately takes control of the viewport.
+- Retarget ongoing camera movement when the relevant graph bounds change.
+- Preserve settled force geometry while chronology changes graph visibility.
+
+The control defaults to enabled for a new dataset session, according to the recorded implementation.
+
+#### Important historical correction
+
+The subject of `4dfcceb` includes playback following, but the initial playback-following bundle had not actually been installed in Haley's local source before that commit.
+
+Subsequent inspection identified that the necessary App state, UI control and helper integration were absent.
+
+The original following replacement bundle was then installed, and Haley explicitly confirmed that the feature worked.
+
+The corrective integration was committed at `157e146`.
+
+The Changelog must preserve this distinction rather than reporting that the complete playback-following feature was already functional at `4dfcceb`.
+
+This is an important source-continuity and verification lesson, not simply a redundant second commit.
+
+[Back to area index](#2-find-by-area-and-period)
+
+</details>
+
+<details>
+<summary><a id="milestone-fullscreen-20261208"></a><strong>Native fullscreen architecture and verification (December 8)</strong></summary>
+
+### Native fullscreen architecture and verification (December 8)
+
+Historical development handoff: reported tests, source inventories and user acceptance are retained with their original limitations.
+
+#### Native fullscreen: architectural audit FS0
+
+Following the Map and Network refinements, Haley requested native fullscreen support for the visualization workspace.
+
+The objective was to obtain substantially more usable research space without abandoning Peridot's editorial interface in standard mode.
+
+The fullscreen implementation was divided into five passes:
+
+- FS0: Architectural audit.
+- FS1: Native fullscreen foundation.
+- FS2: Overlay and Inspector compatibility.
+- FS3: Camera and layout continuity.
+- FS4: Final integration verification.
+
+#### Accepted design
+
+Use the browser's native Fullscreen API rather than simulate fullscreen solely by hiding interface banners.
+
+The fullscreen element is the shared application content wrapper immediately following `PeridotGlobalHeader` in `App.jsx`.
+
+This wrapper contains the existing `LeftControlPanel`, `AppMainWorkspace`, transition overlay and relevant conditional interface elements.
+
+The boundary was selected because fullscreening the plotting region alone would exclude the Inspector and other necessary research tools.
+
+Retain:
+
+- Visualization navigation.
+- Existing settings controls.
+- Viewport navigation.
+- Shared chronology.
+- Applicable export controls.
+- Compact Inspector.
+- Expanded Evidence Workspace.
+- Active visualization and research-session state.
+
+Do not create a duplicate visualization instance or intentionally remount the workspace merely to enter fullscreen.
+
+#### Issues identified in the audit
+
+The audit identified several consequential implementation boundaries:
+
+1. Active menus portal-mounted into `document.body` could disappear in native fullscreen.
+2. Timeline II incorrectly inherited shared Map/Network export handlers.
+3. Geographic resizing preserved geographic center but not necessarily effective magnification.
+4. Network force geometry depended unnecessarily on viewport dimensions.
+5. The Inspector's Escape handler could conflict with native fullscreen exit.
+6. Temporary viewport constraints could permanently overwrite the Inspector's preferred width.
+7. Existing Timeline and Charts responsive layout infrastructure did not require wholesale replacement.
+
+The audit was eventually enabled by Haley supplying a fresh source archive after the assistant experienced repeated source-review difficulties.
+
+The assistant did not complete the originally required exhaustive line-by-line review of every large affected source file. This limitation was disclosed in the audit and implementation handoffs. Do not retroactively describe the process as fully compliant with the full-file review requirement.
+
+#### FS1 — Native fullscreen foundation
+
+**Commit:**
+
+```text
+5c98765 | 2026-12-08 | Implement native fullscreen visualization workspace and shared export compatibility
+```
+
+**Replacement bundle:** `Peridot_Fullscreen_Foundation_v01.zip`
+
+#### Accepted implementation
+
+A fullscreen button was placed beside the existing Export control.
+
+The button enters or exits the native fullscreen state and reflects browser-reported fullscreen ownership.
+
+Behavior:
+
+- Enter fullscreen from the visualization workspace.
+- Exit through the interface button.
+- Synchronize state when the browser exits fullscreen through Escape.
+- Preserve fullscreen while switching visualization modes.
+- Request fullscreen exit when navigating outside Visualize.
+- Disable the control when the API is unavailable.
+- Provide an explanatory status if a fullscreen request is rejected.
+
+The normal editorial interface remains intact when fullscreen is not active.
+
+Haley responded particularly positively to the additional visualization space and accepted the appearance.
+
+Subsequent passes were explicitly constrained to preserving this accepted visual design.
+
+#### Shared Export compatibility
+
+Shared export menu portal compatibility was brought forward from FS2 into FS1.
+
+This allowed the existing geographic and network export controls to remain accessible during initial fullscreen testing.
+
+Timeline II's inappropriate inherited Map/Network export menu was suppressed.
+
+Fullscreen availability was deliberately kept independent of export availability.
+
+Charts continues to use its own Builder PNG export.
+
+Do not describe Timeline II as having a new image-export engine: no genuine Timeline-specific export implementation was added.
+
+#### Source files
+
+FS1 contained seven replacement/new source and test files:
+
+```text
+src/App.jsx
+src/PeridotVisualizationsWorkspace.jsx
+src/styles/components/panels.css
+src/usePeridotFullscreen.js
+src/peridotFullscreen.mjs
+src/peridotFullscreen.test.mjs
+src/chartsIIWorkspaceArchitecture.test.mjs
+```
+
+#### Verification
+
+The assistant reported:
+
+- 295/295 standard executable regression tests passed.
+- Four new fullscreen helper tests.
+- JavaScript and JSX transpilation passed.
+- Archive integrity checked.
+- Updated export-routing assertion passed.
+
+Seven D3-dependent layout tests were excluded from that standard run because the exact installed dependency was unavailable in the assistant's environment.
+
+Haley reported the local production build passed and accepted the interface through visual-interactive testing.
+
+Native fullscreen was not independently browser-tested by the assistant.
+
+The commit was pushed, and Haley confirmed a clean synchronized working tree at `5c98765`.
+
+#### FS2 — Overlay and Inspector compatibility
+
+FS2 and FS3 were implemented together.
+
+**Replacement bundle:** `Peridot_Fullscreen_Continuity_v01.zip`
+
+**Final commit:**
+
+```text
+0064c2f | 2026-12-08 | Complete fullscreen overlay, Inspector, camera and layout continuity
+```
+
+#### Charts II information popovers
+
+Charts II information popovers previously rendered into `document.body`, outside the active fullscreen element.
+
+The implementation made their destination fullscreen-aware and added appropriate repositioning behavior during fullscreen transitions and viewport resizing.
+
+Preserve:
+
+- Existing popover appearance.
+- Anchor-relative positioning.
+- Viewport containment.
+- Listener cleanup.
+- Availability in both standard and fullscreen modes.
+
+#### Inspector Escape behavior
+
+The Inspector's global Escape handling was coordinated with native fullscreen exit.
+
+Pressing Escape to leave fullscreen should not simultaneously dismiss the selected Inspector evidence or interrupt its research trail.
+
+Browser-specific Escape-event delivery remains a relevant regression consideration.
+
+#### Inspector preferred width
+
+The implementation distinguishes the researcher's preferred Inspector width from the temporarily permissible displayed width.
+
+A narrower viewport may constrain the displayed panel without permanently overwriting the preferred value.
+
+Returning to a sufficiently wide viewport can restore that preference.
+
+No Inspector content, dossier semantics, or research navigation redesign was introduced.
+
+#### FS3 — Camera and layout continuity
+
+#### Geographic Map and Routes
+
+The geographic resize path now compensates for changes in the base Web Mercator projection scale.
+
+Previously, the resize logic preserved the geographic coordinates beneath the viewport center but retained the old viewport zoom multiplier even when the underlying projection scale changed.
+
+The accepted compensation is conceptually:
+
+```text
+new viewport zoom = old viewport zoom × old projection scale / new projection scale
+```
+
+This preserves effective geographic magnification and center where permitted by the existing geographic constraints.
+
+Entering fullscreen should therefore expose more surrounding territory rather than unnecessarily magnifying the already visible territory.
+
+Existing zoom limits, geographic latitude constraints and geographic tile calculations remain authoritative.
+
+#### Network fixed coordinate system
+
+Network force geometry was decoupled from viewport dimensions.
+
+The assistant selected a fixed reference coordinate space of 1,000 × 600.
+
+This is an internal layout coordinate system, not an imposed plotting boundary or output resolution.
+
+The settled layout is calculated from the committed research scope and can then be presented in different viewport dimensions without restarting the force simulation solely because the viewport changed.
+
+Preserve:
+
+- Existing force parameters.
+- Component-aware peripheral placement.
+- Network spacing.
+- Relationship-curve geometry.
+- Independent viewport zoom.
+- Screen-space clustering where relevant.
+- Researcher-selected appearance.
+
+Fullscreen, ordinary browser resizing and changes in the available visualization area should not alone require recalculating the force simulation.
+
+#### Playback during resize
+
+A resize during active Network playback can invalidate an animation destination calculated for the old viewport.
+
+The implementation abandons stale camera destinations and reevaluates the visible graph against the new viewport dimensions.
+
+Camera containment during active following takes priority over preserving the exact prior framing.
+
+Chronology playback itself is not stopped or restarted merely because of the resize.
+
+#### Timeline and Charts
+
+The existing responsive plotting infrastructure was retained.
+
+Timeline continues to measure its viewport and control dimensions independently of its temporal state.
+
+Charts continues to use its responsive Builder layout and existing SVG/export geometry.
+
+No new chart export resolution contract was introduced. Fullscreen display size is not assumed to determine the intrinsic exported PNG resolution.
+
+#### FS2–3 source inventory
+
+The seven modified/new files were:
+
+```text
+src/App.jsx
+src/LeftControlPanel.jsx
+src/PeridotChartsIIFoundation.jsx
+src/peridotFullscreen.mjs
+src/peridotFullscreen.test.mjs
+src/peridotViewportResize.mjs
+src/peridotViewportResize.test.mjs
+```
+
+No stylesheets were modified during FS2–3.
+
+The accepted visual appearance from FS1 remained unchanged.
+
+#### FS4 — Final integration verification
+
+FS4 required no additional source modifications.
+
+The assistant reported reconstructing the accepted source from the fresh December 8 source archive and the two fullscreen replacement bundles.
+
+The reconstructed source was reported to match the previous FS2–3 working directory.
+
+#### Reported automated verification
+
+| Test group | Result |
+|---|---:|
+| Standard executable regression suite | 305/305 passed |
+| Additional force-layout tests using an alternative local D3 runtime | 7/7 passed |
+| Combined reported results | 312/312 |
+
+Ten additional regression tests were introduced during FS2–3.
+
+The seven force-layout tests were not executed using Peridot's exact installed D3 dependency in the assistant's environment. Preserve this qualification.
+
+Reported coverage included:
+
+- Fullscreen API entry, exit and ownership.
+- Unsupported fullscreen behavior.
+- Rejected fullscreen requests.
+- Geographic magnification and center preservation.
+- Network camera resize round trips.
+- Fixed Network coordinate dimensions.
+- Spacing geometry preservation.
+- Playback following after viewport contraction.
+- Fullscreen portal destinations.
+- Inspector Escape handling.
+- Inspector preferred width.
+- Export-routing boundaries.
+- Source transpilation and archive integrity.
+
+#### Researcher verification
+
+Haley accepted the implementation through local visual-interactive testing.
+
+The targeted acceptance areas were:
+
+- Map and Routes fullscreen resizing.
+- Network resizing at different spacing percentages.
+- Active playback with following enabled.
+- Charts II information popovers.
+- Inspector Escape behavior.
+- Inspector preferred width.
+- Switching visualization modes.
+- Export continuity.
+
+Haley stated that the implementation looked good and authorized completion.
+
+Do not invent individual browser test logs or measurements beyond her reported acceptance.
+
+The final production build passed in 7.77 seconds.
+
+The exact final user-local regression-test count was not included in Haley's terminal output. Do not conflate the assistant's reported combined 312/312 results with a separately verified user-local 312/312 run.
+
+#### Verification limits
+
+Distinguish:
+
+- Historical assistant-reported automated tests.
+- Researcher-confirmed local visual-interactive acceptance.
+- Researcher-confirmed production build.
+- Researcher-confirmed Git commit and push.
+- Unverified independent browser testing.
+- Unverified deployed-site behavior.
+- Unverified comprehensive accessibility testing.
+
+The assistant's historical reports of source review and test execution should be attributed as reported evidence unless independently reproduced in the receiving conversation.
+
+The fullscreen milestone is closed. Do not restart fullscreen implementation without a newly identified issue or explicit request.
+
+[Back to area index](#2-find-by-area-and-period)
+
+</details>
+
+<details>
+<summary><a id="milestone-deferred-20261213"></a><strong>December deferred work and tutorial scope (December 13)</strong></summary>
+
+### December deferred work and tutorial scope (December 13)
+
+Historical decision record; current actionable backlog belongs to the Maintainer’s Guide.
+
+#### Deferred development backlog
+
+On December 13, Haley explicitly requested that the rest of the planned development work for the session be backlogged.
+
+These tasks are not authorized for immediate implementation.
+
+#### Pass 9 — Network layout explanation
+
+Provide researchers with an accessible methodological explanation of force-directed network geometry.
+
+The eventual explanation should distinguish:
+
+- Mapped relationships from algorithmic layout.
+- Visual proximity from historical proximity.
+- Graph connectivity from scholarly importance.
+- Force parameters from source evidence.
+- Visual clustering from canonical identity.
+- The role of component-aware peripheral placement.
+- Spacing and zoom as independent presentation controls.
+
+Haley wanted this explanation to be accessible to humanities researchers without assuming technical training.
+
+No finalized interface or explanatory text has been approved.
+
+#### Pass 10 — Advanced force-layout controls
+
+Consider optional researcher-facing customization of selected force-layout parameters.
+
+Potential subjects include repulsion, link distance, link strength, collision padding and component placement.
+
+The precise control set, parameter bounds, defaults, methodological explanations and recalculation behavior remain to be designed and approved.
+
+Do not implement these controls as part of the documentation pass.
+
+#### Capability-aware initial visualization and empty states
+
+Haley's accepted direction is:
+
+- Initially open the first visualization that can meaningfully represent the active dataset.
+- Keep all visualization destinations accessible.
+- If a researcher selects an unsupported visualization, explain why the active dataset cannot support it.
+- Avoid silently blocking access or presenting an unexplained empty plotting area.
+- Distinguish unsupported data capability from a valid empty chronology or filter result.
+
+This remains pending.
+
+#### Explore workspace and generalized search
+
+Pending work includes generalized keyword and phrase searching, refinement of the existing structured query workflow, and improvements to Explore's content organization.
+
+Preserve existing draft-versus-applied filtering semantics, canonical evidence attribution, and Inspector handoffs.
+
+#### Inspector context-sensitive settings navigation
+
+Provide relevant routes from a selected visualization mark or Inspector context to the settings that affect that presentation.
+
+The exact interaction remains pending.
+
+Preserve the Inspector's evidence ownership and research trail rather than turning it into an unrelated settings panel.
+
+#### Other existing backlog entries
+
+The Maintainer's Guide already contains earlier outstanding technical work.
+
+Do not delete, replace or silently reprioritize that broader backlog merely because this handoff focuses on the most recent conversation.
+
+Incorporate the five deferred items above into the existing backlog with accurate status and no implication that they supersede all previously recorded work.
+
+#### Tutorials: scope correction
+
+Haley clarified that future tutorials will be videos she records and edits herself.
+
+Tutorial production is no longer an assigned assistant development task.
+
+The assistant should only integrate completed videos into Peridot when Haley explicitly requests that work.
+
+The current public Tutorials destination remains a Coming Soon page.
+
+The historical seven-stage guided tutorial implementation remains useful source/history and must not be deleted or silently reactivated.
+
+Documentation should distinguish:
+
+- Historical guided-overlay implementation.
+- Current public placeholder.
+- Researcher-owned video production.
+- Future integration only on explicit request.
+
+Do not retain a substantive guided-tutorial redesign as an active assistant backlog priority.
+
+[Back to area index](#2-find-by-area-and-period)
+
+</details>
+
+<details>
 <summary><a id="milestone-targeted-documentation-review-20261213"></a><strong>Targeted documentation review and exact-source preservation — decision approved 2026-12-13</strong></summary>
 
 ### Targeted documentation review and exact-source preservation — decision approved 2026-12-13
@@ -743,7 +1643,7 @@ A dash in the historical note means none was originally recorded; absence of a v
 
 **Decision and rationale:** Haley approved replacing the blanket exhaustive reading requirement for routine documentation maintenance with a risk-proportionate procedure: read the Governance Protocol in full, locate and read affected sections in full, consult applicable Charter provisions, search the wider corpus systematically, preserve unrelated material exactly and verify every change. Complete exact current raw-file access remains mandatory. Expanded or full review is required where risk and scope warrant it; application source-code full-file review remains unchanged. The earlier rule's rationale (preventing stale-source replacement and information loss) is retained rather than discarded. The controlling procedure is [Governance Protocol Section 2.2](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#22-targeted-documentation-review-and-exact-source-preservation).
 
-**Documentation and acceptance status:** The assistant prepared the Governance Protocol and Maintainer’s Guide replacements in an initial bundle. Haley explicitly approved the new Governance Protocol section, then clarified that the Charter was originally intended in place of the Guide and authorized synchronization of the Charter, README and Changelog. These three replacements reconcile the operative Charter wording, provide a contributor-facing README reference and preserve the decision here. Local application, acceptance of the three new replacements and Git commit/synchronization have not been confirmed. No new commit hash or committer date is asserted; the historical commit register and existing checkpoint are unchanged. This is a documentation-only decision, not an application implementation or browser/build verification claim.
+**Documentation and acceptance status:** The assistant prepared the Governance Protocol and Maintainer’s Guide replacements in an initial bundle. Haley explicitly approved the new Governance Protocol section, then clarified that the Charter was originally intended in place of the Guide and authorized synchronization of the Charter, README and Changelog. These three replacements reconcile the operative Charter wording, provide a contributor-facing README reference and preserve the decision here. Local application, acceptance of the three new replacements and Git commit/synchronization have not been confirmed. No new commit hash or committer date is asserted; the historical commit register and existing checkpoint are unchanged. This is a documentation-only decision, not an application implementation or browser/build verification claim. **Subsequent confirmation (December 13):** The researcher confirmed clean synchronized `57d176c`; the governance update is committed. The preceding sentences describe the historical draft status.
 
 [Back to area index](#2-find-by-area-and-period)
 
@@ -2004,6 +2904,13 @@ The following milestone narratives are retained as historical records. They rema
 </details>
 
 ## 5. Historical Checkpoint Evidence
+
+<details>
+<summary><strong>November 29 checkpoint (superseded)</strong></summary>
+
+**Historical evidence (2026-11-29):** Researcher-supplied clean `git status` and dated `git log -5 --format="%h | %cd | %s" --date=short` establish `1c482fa` on main synchronized with origin/main and the five latest exact commit subjects/dates. Earlier supplied dated log establishes `560f1b3`. After this checkpoint the researcher reported all tests and the production build passed; numerical test totals were not supplied. Local browser acceptance was reported for narration, About refinements and Acknowledgments before the final artwork crop. Deployed-site verification and comprehensive assistive-technology testing are not established. Post-crop artwork clearance has not been independently remeasured.
+
+</details>
 
 **Historical evidence at `d305450` (2026-11-29):** The researcher supplied successful `git push` from `08efb8b` to `d305450`, a clean `git status` with local `main` up to date with `origin/main`, and `git log -5 --format="%h | %cd | %s" --date=short`. This establishes the exact committer dates of the five newest displayed commits. An earlier dated log also establishes `546fed0` as 2026-11-27. The latest local production build was reported passed by the researcher; browser screenshots and explicit approvals establish the disclosure's visual acceptance. Deployment and comprehensive accessibility verification are not established. The cleanup reconstruction passed 217/217 Node tests before disclosure integration; this is not a post-disclosure suite result.
 

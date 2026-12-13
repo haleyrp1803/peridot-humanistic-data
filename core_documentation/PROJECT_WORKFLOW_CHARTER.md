@@ -67,9 +67,9 @@ This Charter owns mandatory process rules, source-of-truth continuity, delivery/
 Current synchronized checkpoint:
 
 ```text
-1c482fa — update celestial corner decal with slight crop
-Branch: main (Git committer date 2026-11-29)
-Status: User-supplied push, git status and dated log confirm local main synchronized with origin/main; working tree clean.
+57d176c — Establish targeted documentation review and exact-source preservation protocol
+Branch: main (Git committer date 2026-12-13)
+Status: Researcher-supplied git status and dated log confirm local main synchronized with origin/main; working tree clean. Last application-source checkpoint: 0064c2f (2026-12-08).
 ```
 
 For detailed milestone interpretation and full commit history, see [CHANGELOG.md](CHANGELOG.md). The exact Git date and self-referential documentation-baseline policy is governed by the [Core Documentation Governance Protocol](PERIDOT_CORE_DOCUMENTATION_GOVERNANCE_PROTOCOL.md#111a-exact-git-dates-and-documentation-commit-baseline-lag-current-rule-2026-11-27); this embedded checkpoint is not a claim about future documentation commits.
@@ -1110,13 +1110,35 @@ Preserve worker/fallback/reduced-motion behavior, the exact Forest Study design,
 - First launch has no active dataset. **Use sample data** must require an explicit sample choice rather than silently activating a fallback. The Sample Datasets tab remains accessible and supports sample replacement.
 - Data mapping is a full-page Data workspace, not a modal/wizard shell. Its local section navigation is directly accessible. A first Relations/Time/Places mapping-UI redesign was committed at `f3cf4fb`; other stages and shared Identity presentation still require follow-up.
 - The Cartographic Editorial Home and its three-column informational banner originated at `4e6fb11` and were refined at `7280e30`, `2117659`, and `60b8643`; these two Home actions were subsequently superseded in `ee4c3ff` by one Get Started action leading to the four-tab Data entry surface. Further Home interaction changes must not be smuggled into unrelated data-model passes.
-- Tutorials is now a first-class navigation destination, but substantive tutorial revision remains deferred; do not restore the old floating invitation.
-- About is the scholarly project-information destination and contains About Peridot, Acknowledgments, Creator, AI Disclosure, Open Source, and Feedback.
+- Tutorials is a first-class Coming Soon destination; Haley records and edits future videos, integration only by explicit request. Retain guided-overlay source/history without reactivation.
+- About is the scholarly project-information destination and contains About Peridot, Acknowledgments, Creator, Open Source, and Feedback. The AI Disclosure implementation remains preserved but public navigation was withdrawn at `b50b716`.
 - MapLibre migrated-overlay work is archived. Active `main` continues the D3/SVG path.
+
+#### Fullscreen workspace and viewport continuity (December 8, 2026)
+
+**Status:** Current — accepted at `5c98765` and `0064c2f`. **Related authority:** [Guide fullscreen contract](MAINTAINERS_GUIDE.md#contract-application-shell-and-navigation); [Changelog](CHANGELOG.md#milestone-fullscreen-20261208).
+
+- **Decision:** Use native fullscreen for the shared workspace and preserve research-session continuity.
+- **Context:** More plotting space was required without abandoning editorial presentation or evidence tools.
+- **Chosen approach:** Fullscreen shared wrapper after global header; retain Inspector, chronology, controls and applicable exports. Fullscreen-aware portals; preserve preferred Inspector width through temporary constraints; geographic effective magnification compensation; viewport-independent settled Network geometry.
+- **Rejected alternative:** Simulated banner hiding, plotting-only fullscreen, remounting visualization, or viewport-driven force recalculation.
+- **Reason:** More usable research space without resetting evidence or analytical state; display dimensions are not data semantics.
+- **Maintenance consequence:** Preserve Escape priority, browser ownership, independent export routing (Map/Network shared, Charts own PNG, no Timeline-specific export), camera continuity and local preferences; retest transitions and resize during playback.
+
+#### Tutorial production ownership (December 2026)
+
+**Status:** Current. **Related authority:** [December deferred work](CHANGELOG.md#milestone-deferred-20261213).
+
+- **Decision:** Haley produces and edits tutorial videos.
+- **Context:** Public Tutorials is Coming Soon; historical guided overlay remains in source.
+- **Chosen approach:** Integrate finished videos only when explicitly requested.
+- **Rejected alternative:** Assistant-led substantive guided-tutorial redesign as an active backlog task.
+- **Reason:** Researcher controls pedagogical content and production.
+- **Maintenance consequence:** Preserve historical overlay and placeholder; do not reactivate or implement tutorial content without authorization.
 
 #### AI Disclosure editorial and publication governance (2026-11-29)
 
-**Status:** Current — accepted at `d305450`. **Related authority:** [Disclosure contract](MAINTAINERS_GUIDE.md#contract-ai-disclosure); [historical milestone](CHANGELOG.md#milestone-ai-disclosure-20261129).
+**Status:** Historical publication decision — accepted at `d305450`; public navigation withdrawn at `b50b716`. Authorship and preservation requirements remain current. **Related authority:** [Disclosure contract](MAINTAINERS_GUIDE.md#contract-ai-disclosure); [historical milestone](CHANGELOG.md#milestone-ai-disclosure-20261129).
 
 - **Decision:** Publish the reflective dialogue itself, with transparent speaker attribution and editorial annotations, rather than a generated replacement account or the complete production conversation.
 - **Context:** The disclosure evolved from a proposed revision of separate accounts into a genuine reciprocal interview, including disagreements and corrections about authorship, labor, care and the provenance of ideas.
